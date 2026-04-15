@@ -88,7 +88,7 @@ function SearchBar() {
         borderRadius: "10px",
         border: "1px solid",
         borderColor,
-        backgroundColor: bgColor,
+        backgroundColor: "surface.overlay",
         transition: "all 0.22s ease",
         boxShadow: focused
           ? `0 0 0 3px ${alpha(theme.palette.primary.main, 0.12)}`
@@ -100,7 +100,7 @@ function SearchBar() {
       <SearchIcon
         sx={{
           fontSize: 18,
-          color: focused ? "primary.main" : "text.secondary",
+          color: "text.secondary",
           transition: "color 0.2s ease",
           flexShrink: 0,
         }}
@@ -176,13 +176,13 @@ function ActionButton({ label, onClick, children, pulse = false }: Readonly<Acti
           border: "1px solid",
           borderColor: isDark ? "rgba(255,255,255,0.07)" : "rgba(0,0,0,0.08)",
           color: "text.secondary",
-          backgroundColor: isDark ? "rgba(255,255,255,0.03)" : "rgba(0,0,0,0.02)",
+          backgroundColor: "surface.overlay",
           transition: "all 0.2s ease",
           position: "relative",
           "&:hover": {
             color: "primary.main",
             borderColor: alpha(theme.palette.primary.main, 0.35),
-            backgroundColor: alpha(theme.palette.primary.main, 0.07),
+            backgroundColor: alpha(theme.palette.background.paper, 0.9),
             transform: "translateY(-1px)",
             boxShadow: `0 4px 12px ${alpha(theme.palette.primary.main, 0.2)}`,
           },
@@ -236,7 +236,7 @@ function CoolFeatureButton() {
           borderRadius: "9px",
           border: "1px solid",
           borderColor,
-          background: `linear-gradient(135deg, ${bgStart}, ${bgEnd})`,
+          backgroundColor: "surface.overlay",
           cursor: "pointer",
           transition: "all 0.25s ease",
           transform: hovered ? "translateY(-1px)" : "none",
@@ -329,12 +329,12 @@ function UserMenu({ user }: Readonly<UserMenuProps>) {
           borderRadius: "10px",
           border: "1px solid",
           borderColor: triggerBorderColor,
-          backgroundColor: triggerBg,
+          backgroundColor: "surface.overlay",
           cursor: "pointer",
           transition: "all 0.2s ease",
           "&:hover": {
             borderColor: alpha(theme.palette.primary.main, 0.3),
-            backgroundColor: alpha(theme.palette.primary.main, 0.05),
+            backgroundColor: alpha(theme.palette.background.paper, 0.90),
           },
           "&:focus-visible": {
             outline: `2px solid ${theme.palette.primary.main}`,
@@ -398,7 +398,7 @@ function UserMenu({ user }: Readonly<UserMenuProps>) {
               borderRadius: "12px",
               border: "1px solid",
               borderColor: isDark ? "rgba(255,255,255,0.08)" : "rgba(0,0,0,0.09)",
-              backgroundColor: menuBg,
+              backgroundColor: "background.paper",
               backgroundImage: "none",
               boxShadow: menuShadow,
               overflow: "hidden",
@@ -443,7 +443,7 @@ function UserMenu({ user }: Readonly<UserMenuProps>) {
                 fontSize: "0.875rem",
                 color: "text.primary",
                 "&:hover": {
-                  backgroundColor: alpha(theme.palette.primary.main, 0.07),
+                  backgroundColor: alpha(theme.palette.surface.overlay, 0.90),
                   color: "primary.main",
                   "& .MuiListItemIcon-root": { color: "primary.main" },
                 },
@@ -519,7 +519,7 @@ export default function Header() {
         zIndex: theme.zIndex.appBar,
         height: HEADER_HEIGHT,
         backgroundImage: "none",
-        backgroundColor: appBarBg,
+        backgroundColor: "background.paper",
         backdropFilter: "blur(16px)",
         WebkitBackdropFilter: "blur(16px)",
         borderBottom: "1px solid",

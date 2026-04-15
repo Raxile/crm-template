@@ -11,13 +11,15 @@ export default function Footer() {
       sx={{
         mt: "auto",
         py: 2.5,
+        px: 3,
         borderTop: "1px solid",
         borderColor: "divider",
         display: "flex",
         alignItems: "center",
         justifyContent: "center",
-        backgroundColor: "background.default",
+        bgcolor: "background.paper",
         transition: "background-color 0.3s ease, border-color 0.3s ease",
+        flexShrink: 0,
       }}
     >
       <Typography

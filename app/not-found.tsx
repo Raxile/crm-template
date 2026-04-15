@@ -1,16 +1,17 @@
-// not-found.tsx is a Server Component by default.
-// The root app/not-found.tsx also handles all globally unmatched URLs.
+"use client";
 
-import { Box, Button, Typography } from "@mui/material";
+// Must be a Client Component to access theme colors via useTheme().
+// Still acts as the global catch-all 404 for all unmatched URLs.
+
+import { Box, Button, Typography, alpha } from "@mui/material";
+import { useTheme } from "@mui/material/styles";
 import Link from "next/link";
 import HomeIcon from "@mui/icons-material/Home";
 import BackButton from "../components/ui/BackButton";
 
-export const metadata = {
-  title: "404 — Page Not Found",
-};
-
 export default function NotFound() {
+  const theme = useTheme();
+
   return (
     <Box
       sx={{
@@ -23,7 +24,7 @@ export default function NotFound() {
       }}
     >
       <Box sx={{ maxWidth: 480 }}>
-        {/* Large 404 numeral */}
+        {/* Large 404 numeral — uses real theme primary/secondary */}
         <Typography
           component="p"
           sx={{
@@ -31,7 +32,7 @@ export default function NotFound() {
             fontWeight: 800,
             lineHeight: 1,
             letterSpacing: "-0.04em",
-            background: "linear-gradient(135deg, #6C63FF 0%, #00D4AA 100%)",
+            background: `linear-gradient(135deg, ${theme.palette.primary.main} 0%, ${theme.palette.secondary.main} 100%)`,
             WebkitBackgroundClip: "text",
             WebkitTextFillColor: "transparent",
             backgroundClip: "text",
@@ -55,16 +56,26 @@ export default function NotFound() {
           Check the URL or navigate back to the dashboard.
         </Typography>
 
-        <Box sx={{ display: "flex", gap: 1.5, justifyContent: "center", flexWrap: "wrap" }}>
-        <Link  href="/">
-          <Button
-            variant="contained"
-            color="primary"
-            startIcon={<HomeIcon />}
-            size="large"
-          >
-            Go to Dashboard
-          </Button>
+        <Box
+          sx={{
+            display: "flex",
+            gap: 1.5,
+            justifyContent: "center",
+            flexWrap: "wrap",
+          }}
+        >
+          <Link href="/">
+            <Button
+              variant="contained"
+              color="primary"
+              startIcon={<HomeIcon />}
+              size="large"
+              sx={{
+                boxShadow: `0 4px 20px ${alpha(theme.palette.primary.main, 0.35)}`,
+              }}
+            >
+              Go to Dashboard
+            </Button>
           </Link>
           <BackButton />
         </Box>

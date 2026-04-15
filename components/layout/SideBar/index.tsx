@@ -27,6 +27,15 @@ import type { SidebarItem, SidebarSection } from "./constants/sidebar.config";
 import { useSidebar } from "./hooks/useSidebar";
 import Logo from "@/components/ui/Logo";
 
+
+const isExactActive = (current: string, target: string) => {
+  return current === target;
+};
+
+const isParentActive = (current: string, target: string) => {
+  return current.startsWith(target + "/");
+};
+
 // ─── Constants ────────────────────────────────────────────────────────────────
 
 const EXPANDED_WIDTH = 248;
@@ -88,8 +97,7 @@ function SectionLabel({ title, collapsed }: Readonly<{ title?: string; collapsed
     <Box
       sx={{
         px: 2.5,
-        pt: 2,
-        pb: 0.5,
+        py: 0.5,
         overflow: "hidden",
         height: collapsed ? 0 : "auto",
         opacity: collapsed ? 0 : 1,
@@ -114,36 +122,6 @@ function SectionLabel({ title, collapsed }: Readonly<{ title?: string; collapsed
   );
 }
 
-// ─── Item Badge ───────────────────────────────────────────────────────────────
-
-function ItemBadge({ badge }: Readonly<{ badge: number | string }>) {
-  const theme = useTheme();
-  const isNumber = typeof badge === "number";
-
-  return (
-    <Box
-      sx={{
-        px: 0.75,
-        py: 0.1,
-        borderRadius: "6px",
-        backgroundColor: isNumber
-          ? alpha(theme.palette.error.main, 0.15)
-          : alpha(theme.palette.secondary.main, 0.15),
-        color: isNumber ? "error.main" : "secondary.main",
-        fontSize: "0.62rem",
-        fontWeight: 700,
-        lineHeight: 1.6,
-        letterSpacing: "0.02em",
-        flexShrink: 0,
-        minWidth: 18,
-        textAlign: "center",
-      }}
-    >
-      {isNumber && badge > 99 ? "99+" : badge}
-    </Box>
-  );
-}
-
 // ─── Nav Item (leaf) ─────────────────────────────────────────────────────────
 
 interface NavItemProps {
@@ -160,7 +138,7 @@ function NavItem({ item, collapsed, depth = 0, active, onActivate }: Readonly<Na
 
   const button = (
     <ListItemButton
-      onClick={() => onActivate(item.id)}
+      onClick={() => onActivate(item.path)}
       selected={active}
       aria-label={item.label}
       aria-current={active ? "page" : undefined}
@@ -242,7 +220,6 @@ function NavItem({ item, collapsed, depth = 0, active, onActivate }: Readonly<Na
             }}
             sx={{ my: 0, flex: 1 }}
           />
-          {item.badge !== undefined && <ItemBadge badge={item.badge} />}
         </>
       )}
     </ListItemButton>
@@ -283,8 +260,8 @@ function CollapsedGroupPopover({
   const handleOpen = (e: React.MouseEvent<HTMLElement>) => setAnchor(e.currentTarget);
   const handleClose = () => setAnchor(null);
 
-  const handleChildClick = (id: string) => {
-    onActivate(id);
+  const handleChildClick = (path: string) => {
+    onActivate(path);
     handleClose();
   };
 
@@ -402,11 +379,11 @@ function CollapsedGroupPopover({
         {/* Child links */}
         <List disablePadding sx={{ py: 0.75 }}>
           {item.children?.map((child) => {
-            const isChildActive = child.id === activeId;
+            const isChildActive =  isExactActive(activeId, child.path);
             return (
               <ListItem key={child.id} disablePadding>
                 <ListItemButton
-                  onClick={() => handleChildClick(child.id)}
+                  onClick={() => handleChildClick(child.path)}
                   selected={isChildActive}
                   aria-current={isChildActive ? "page" : undefined}
                   sx={{
@@ -452,7 +429,6 @@ function CollapsedGroupPopover({
                     }}
                     sx={{ my: 0 }}
                   />
-                  {child.badge !== undefined && <ItemBadge badge={child.badge} />}
                 </ListItemButton>
               </ListItem>
             );
@@ -483,7 +459,7 @@ function NavGroup({
   onActivate,
 }: Readonly<NavGroupProps>) {
   const theme = useTheme();
-  const hasActiveChild = item.children?.some((c) => c.id === activeId) ?? false;
+  const hasActiveChild = item.children?.some((c) => isExactActive(activeId, c.path)) ?? false;
   const isActive = hasActiveChild;
 
   // When collapsed → delegate to popover variant
@@ -553,7 +529,6 @@ function NavGroup({
           }}
           sx={{ my: 0, flex: 1 }}
         />
-        {item.badge !== undefined && <ItemBadge badge={item.badge} />}
         <Box
           sx={{
             color: "text.secondary",
@@ -575,7 +550,7 @@ function NavGroup({
               item={child}
               collapsed={false}
               depth={1}
-              active={child.id === activeId}
+              active={isExactActive(activeId, child.path)}
               onActivate={onActivate}
             />
           ))}
@@ -630,7 +605,7 @@ function NavSection({
               key={item.id}
               item={item}
               collapsed={collapsed}
-              active={item.id === activeId}
+              active={isExactActive(activeId, item.path)}
               onActivate={onActivate}
             />
           );

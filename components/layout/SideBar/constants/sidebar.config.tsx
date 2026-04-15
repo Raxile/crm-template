@@ -1,33 +1,28 @@
 import type { ReactNode } from "react";
+
 import DashboardIcon from "@mui/icons-material/Dashboard";
+import PeopleIcon from "@mui/icons-material/People";
+import GroupWorkIcon from "@mui/icons-material/GroupWork";
+import CampaignIcon from "@mui/icons-material/Campaign";
+import CardGiftcardIcon from "@mui/icons-material/CardGiftcard";
+import WarningAmberIcon from "@mui/icons-material/WarningAmber";
+import DescriptionIcon from "@mui/icons-material/Description";
+import AccountBalanceWalletIcon from "@mui/icons-material/AccountBalanceWallet";
+import ReceiptLongIcon from "@mui/icons-material/ReceiptLong";
+import SecurityIcon from "@mui/icons-material/Security";
+import GavelIcon from "@mui/icons-material/Gavel";
+import VerifiedUserIcon from "@mui/icons-material/VerifiedUser";
 import AnalyticsIcon from "@mui/icons-material/Analytics";
 import ShowChartIcon from "@mui/icons-material/ShowChart";
-import BarChartIcon from "@mui/icons-material/BarChart";
-import PieChartIcon from "@mui/icons-material/PieChart";
-import CasinoIcon from "@mui/icons-material/Casino";
-import EmojiEventsIcon from "@mui/icons-material/EmojiEvents";
-import LeaderboardIcon from "@mui/icons-material/Leaderboard";
-import LocalAtmIcon from "@mui/icons-material/LocalAtm";
-import CreditCardIcon from "@mui/icons-material/CreditCard";
-import AccountBalanceIcon from "@mui/icons-material/AccountBalance";
-import SwapHorizIcon from "@mui/icons-material/SwapHoriz";
-import ReceiptIcon from "@mui/icons-material/Receipt";
-import PeopleIcon from "@mui/icons-material/People";
-import ManageAccountsIcon from "@mui/icons-material/ManageAccounts";
-import AdminPanelSettingsIcon from "@mui/icons-material/AdminPanelSettings";
-import SecurityIcon from "@mui/icons-material/Security";
-import TuneIcon from "@mui/icons-material/Tune";
-import NotificationsIcon from "@mui/icons-material/Notifications";
-import HelpIcon from "@mui/icons-material/Help";
+import InsightsIcon from "@mui/icons-material/Insights";
+import SettingsIcon from "@mui/icons-material/Settings";
 
-// ─── Types ────────────────────────────────────────────────────────────────────
-
+// ─── TYPES ─────────────────────────────
 export interface SidebarItem {
   id: string;
   label: string;
   icon: ReactNode;
-  path?: string;
-  badge?: number | string;
+  path: string;
   children?: SidebarItem[];
 }
 
@@ -37,17 +32,131 @@ export interface SidebarSection {
   items: SidebarItem[];
 }
 
-// ─── Navigation Config ────────────────────────────────────────────────────────
-
+// ─── CONFIG ────────────────────────────
 export const SIDEBAR_CONFIG: SidebarSection[] = [
   {
-    id: "main",
+    id: "dashboard",
     items: [
       {
         id: "dashboard",
         label: "Dashboard",
         icon: <DashboardIcon />,
-        path: "/dashboard",
+        path: "/",
+      },
+    ],
+  },
+
+  {
+    id: "players",
+    title: "Player Intelligence",
+    items: [
+      {
+        id: "players",
+        label: "Players",
+        icon: <PeopleIcon />,
+        path: "/players",
+      },
+    ],
+  },
+
+  {
+    id: "segments",
+    title: "Segmentation",
+    items: [
+      {
+        id: "segments",
+        label: "Segments",
+        icon: <GroupWorkIcon />,
+        path: "/segments",
+      },
+    ],
+  },
+
+  {
+    id: "campaigns",
+    title: "Campaigns",
+    items: [
+      {
+        id: "campaigns",
+        label: "Campaigns",
+        icon: <CampaignIcon />,
+        path: "/campaigns",
+      },
+    ],
+  },
+
+  {
+    id: "bonuses",
+    title: "Bonus Management",
+    items: [
+      {
+        id: "bonuses",
+        label: "Bonuses",
+        icon: <CardGiftcardIcon />,
+        path: "/bonuses",
+      },
+      {
+        id: "bonus-abuse",
+        label: "Abuse Queue",
+        icon: <WarningAmberIcon />,
+        path: "/bonuses/abuse-queue",
+      },
+    ],
+  },
+
+  {
+    id: "templates",
+    title: "Templates",
+    items: [
+      {
+        id: "templates",
+        label: "Templates",
+        icon: <DescriptionIcon />,
+        path: "/templates",
+      },
+    ],
+  },
+
+  {
+    id: "finance",
+    title: "FinTech",
+    items: [
+      {
+        id: "transactions",
+        label: "Transactions",
+        icon: <AccountBalanceWalletIcon />,
+        path: "/transactions",
+      },
+      {
+        id: "ledger",
+        label: "Ledger",
+        icon: <ReceiptLongIcon />,
+        path: "/ledger",
+      },
+    ],
+  },
+
+  {
+    id: "compliance",
+    title: "Compliance",
+    items: [
+      {
+        id: "kyc",
+        label: "KYC",
+        icon: <VerifiedUserIcon />,
+        path: "/compliance/kyc",
+      },
+      {
+        id: "aml",
+        label: "AML Alerts",
+        icon: <SecurityIcon />,
+        path: "/compliance/aml",
+      },
+      {
+        id: "audit",
+        label: "Audit Logs",
+        icon: <GavelIcon />,
+        path: "/compliance/audit-logs",
       },
     ],
   },
@@ -58,132 +167,21 @@ export const SIDEBAR_CONFIG: SidebarSection[] = [
     items: [
       {
         id: "analytics",
-        label: "Analytics",
+        label: "Overview",
         icon: <AnalyticsIcon />,
-        children: [
-          {
-            id: "analytics-overview",
-            label: "Overview",
-            icon: <ShowChartIcon />,
-            path: "/analytics/overview",
-          },
-          {
-            id: "analytics-revenue",
-            label: "Revenue",
-            icon: <BarChartIcon />,
-            path: "/analytics/revenue",
-          },
-          {
-            id: "analytics-breakdown",
-            label: "Breakdown",
-            icon: <PieChartIcon />,
-            path: "/analytics/breakdown",
-          },
-        ],
-      },
-    ],
-  },
-
-  {
-    id: "gaming",
-    title: "Gaming",
-    items: [
-      {
-        id: "games",
-        label: "Games",
-        icon: <CasinoIcon />,
-        children: [
-          {
-            id: "games-all",
-            label: "All Games",
-            icon: <CasinoIcon />,
-            path: "/games",
-          },
-          {
-            id: "games-leaderboard",
-            label: "Leaderboard",
-            icon: <LeaderboardIcon />,
-            path: "/games/leaderboard",
-          },
-          {
-            id: "games-tournaments",
-            label: "Tournaments",
-            icon: <EmojiEventsIcon />,
-            path: "/games/tournaments",
-            badge: "Live",
-          },
-        ],
-      },
-    ],
-  },
-
-  {
-    id: "finance",
-    title: "Finance",
-    items: [
-      {
-        id: "payments",
-        label: "Payments",
-        icon: <CreditCardIcon />,
-        children: [
-          {
-            id: "payments-deposits",
-            label: "Deposits",
-            icon: <AccountBalanceIcon />,
-            path: "/payments/deposits",
-          },
-          {
-            id: "payments-withdrawals",
-            label: "Withdrawals",
-            icon: <LocalAtmIcon />,
-            path: "/payments/withdrawals",
-          },
-          {
-            id: "payments-transactions",
-            label: "Transactions",
-            icon: <SwapHorizIcon />,
-            path: "/payments/transactions",
-          },
-          {
-            id: "payments-reports",
-            label: "Reports",
-            icon: <ReceiptIcon />,
-            path: "/payments/reports",
-          },
-        ],
-      },
-    ],
-  },
-
-  {
-    id: "users",
-    title: "Users",
-    items: [
-      {
-        id: "players",
-        label: "Players",
-        icon: <PeopleIcon />,
-        path: "/players",
-        badge: 4,
+        path: "/analytics",
       },
       {
-        id: "user-management",
-        label: "Management",
-        icon: <ManageAccountsIcon />,
-        children: [
-          {
-            id: "management-roles",
-            label: "Roles & Permissions",
-            icon: <AdminPanelSettingsIcon />,
-            path: "/management/roles",
-          },
-          {
-            id: "management-security",
-            label: "Security",
-            icon: <SecurityIcon />,
-            path: "/management/security",
-          },
-        ],
+        id: "revenue",
+        label: "Revenue",
+        icon: <ShowChartIcon />,
+        path: "/analytics/revenue",
+      },
+      {
+        id: "cohorts",
+        label: "Cohorts",
+        icon: <InsightsIcon />,
+        path: "/analytics/cohorts",
       },
     ],
   },
@@ -195,21 +193,8 @@ export const SIDEBAR_CONFIG: SidebarSection[] = [
       {
         id: "settings",
         label: "Settings",
-        icon: <TuneIcon />,
+        icon: <SettingsIcon />,
         path: "/settings",
-      },
-      {
-        id: "notifications",
-        label: "Notifications",
-        icon: <NotificationsIcon />,
-        path: "/notifications",
-        badge: 7,
-      },
-      {
-        id: "help",
-        label: "Help & Support",
-        icon: <HelpIcon />,
-        path: "/help",
       },
     ],
   },
