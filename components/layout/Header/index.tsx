@@ -17,7 +17,6 @@ import {
   Tooltip,
   alpha,
   useTheme,
-  useMediaQuery,
 } from "@mui/material";
 import SearchIcon from "@mui/icons-material/Search";
 import NotificationsIcon from "@mui/icons-material/Notifications";
@@ -29,7 +28,6 @@ import SettingsIcon from "@mui/icons-material/Settings";
 import LogoutIcon from "@mui/icons-material/Logout";
 import KeyboardArrowDownIcon from "@mui/icons-material/KeyboardArrowDown";
 import { useColorMode } from "../theme/ThemeRegistry";
-import Logo from "@/components/ui/Logo";
 
 // ─── Types ────────────────────────────────────────────────────────────────────
 
@@ -59,8 +57,6 @@ const MOCK_USER: UserInfo = {
   email: "alex@dashboard.io",
   notificationCount: 7,
 };
-
-
 
 
 
@@ -496,7 +492,6 @@ export default function Header() {
   const { mode, toggleColorMode } = useColorMode();
   const [scrolled, setScrolled] = useState(false);
   const isDark = mode === "dark";
-  const isMobile = useMediaQuery(theme.breakpoints.down("md"));
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 12);
