@@ -3,6 +3,8 @@ import Header from "../components/layout/Header";
 import SideBarProvider from "../components/layout/SideBar/SideBarProvider";
 import ThemeRegistry from "../components/layout/theme/ThemeRegistry";
 import ToastProvider from "../providers/ToastProvider";
+import { Box } from '@mui/material';
+
 
 export default function RootLayout({
   children,
@@ -16,7 +18,9 @@ export default function RootLayout({
           <ToastProvider>
             <SideBarProvider>
               <Header />
+              <Box sx={{px: 1.5}}>
               {children}
+              </Box>
               <Footer />
             </SideBarProvider>
           </ToastProvider>
