@@ -77,10 +77,10 @@ export const SIDEBAR_CONFIG: SidebarSection[] = [
     title: "Campaigns",
     items: [
       {
-        id: "campaigns",
-        label: "Campaigns",
+        id: "campaign-engine",
+        label: "Campaign Engine",
         icon: <CampaignIcon />,
-        path: "/campaigns",
+        path: "/campaign-engine",
       },
     ],
   },
