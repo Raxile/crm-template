@@ -107,7 +107,7 @@ const StepIconRoot = styled("div")<StepIconRootProps>(
         color: theme.palette.text.secondary,
         border: `2px solid ${theme.palette.divider}`,
       }),
-  })
+  }),
 );
 
 function CustomStepIcon(props: {
@@ -118,7 +118,11 @@ function CustomStepIcon(props: {
   const { active, completed, icon } = props;
   return (
     <StepIconRoot ownerState={{ active, completed }}>
-      {completed ? <i className="ri-check-line" style={{ fontSize: "1rem" }} /> : icon}
+      {completed ? (
+        <i className="ri-check-line" style={{ fontSize: "1rem" }} />
+      ) : (
+        icon
+      )}
     </StepIconRoot>
   );
 }
@@ -165,11 +169,18 @@ const WizardStepper: React.FC<WizardStepperProps> = ({
   const theme = useTheme();
   const isMobile = useMediaQuery(theme.breakpoints.down("md"));
 
-  const progress = steps.length > 1 ? (activeStep / (steps.length - 1)) * 100 : 100;
+  const progress =
+    steps.length > 1 ? (activeStep / (steps.length - 1)) * 100 : 100;
 
-  const handleNext = () => { if (canProceed && onNext) onNext(); };
-  const handleBack = () => { if (onBack) onBack(); };
-  const handleFinish = () => { if (onFinish) onFinish(); };
+  const handleNext = () => {
+    if (canProceed && onNext) onNext();
+  };
+  const handleBack = () => {
+    if (onBack) onBack();
+  };
+  const handleFinish = () => {
+    if (onFinish) onFinish();
+  };
 
   const actionButtons = (
     <Box sx={{ display: "flex", gap: 1.5, alignItems: "center" }}>
@@ -227,7 +238,9 @@ const WizardStepper: React.FC<WizardStepperProps> = ({
             background: canProceed
               ? `linear-gradient(135deg, ${theme.palette.secondary.main}, ${theme.palette.secondary.dark})`
               : undefined,
-            color: canProceed ? theme.palette.secondary.contrastText : undefined,
+            color: canProceed
+              ? theme.palette.secondary.contrastText
+              : undefined,
             boxShadow: canProceed
               ? `0 4px 18px ${alpha(theme.palette.secondary.main, 0.4)}`
               : undefined,
@@ -275,19 +288,27 @@ const WizardStepper: React.FC<WizardStepperProps> = ({
               return (
                 <Step key={step.label}>
                   <StepLabel
-                    slots={{ stepIcon: () => <CustomStepIcon active={isActive} completed={isCompleted} icon={step.icon ?? index + 1} /> }}
-                    onClick={onStepChange ? () => onStepChange(index) : undefined}
+                    StepIconComponent={(p) => (
+                      <CustomStepIcon
+                        active={p.active}
+                        completed={p.completed}
+                        icon={step.icon ?? index + 1}
+                      />
+                    )}
+                    onClick={
+                      onStepChange ? () => onStepChange(index) : undefined
+                    }
                     sx={{ cursor: onStepChange ? "pointer" : "default" }}
                   >
                     <Typography
                       variant="subtitle2"
+                      fontWeight={isActive ? 700 : 500}
                       sx={{
-                        fontWeight: isActive ? 700 : 500,
                         color: isActive
                           ? theme.palette.primary.main
                           : isCompleted
-                          ? theme.palette.secondary.main
-                          : theme.palette.text.secondary,
+                            ? theme.palette.secondary.main
+                            : theme.palette.text.secondary,
                         transition: "color 0.3s ease",
                       }}
                     >
@@ -369,11 +390,26 @@ const WizardStepper: React.FC<WizardStepperProps> = ({
                 return (
                   <Step key={step.label}>
                     <StepLabel
-                      slots={{ stepIcon: () => <CustomStepIcon active={isActive} completed={isCompleted} icon={step.icon ?? index + 1} /> }}
-                      onClick={onStepChange ? () => onStepChange(index) : undefined}
+                      StepIconComponent={(p) => (
+                        <CustomStepIcon
+                          active={p.active}
+                          completed={p.completed}
+                          icon={step.icon ?? index + 1}
+                        />
+                      )}
+                      onClick={
+                        onStepChange ? () => onStepChange(index) : undefined
+                      }
                       sx={{ cursor: onStepChange ? "pointer" : "default" }}
                     >
-                      <Box sx={{ display: "flex", alignItems: "center", justifyContent: "center", gap: 0.75 }}>
+                      <Box
+                        sx={{
+                          display: "flex",
+                          alignItems: "center",
+                          justifyContent: "center",
+                          gap: 0.75,
+                        }}
+                      >
                         {isActive && (
                           <Box
                             sx={{
@@ -385,22 +421,28 @@ const WizardStepper: React.FC<WizardStepperProps> = ({
                               boxShadow: `0 0 0 0 ${alpha(theme.palette.primary.main, 0.7)}`,
                               animation: "pulse 2s infinite",
                               "@keyframes pulse": {
-                                "0%": { boxShadow: `0 0 0 0 ${alpha(theme.palette.primary.main, 0.7)}` },
-                                "70%": { boxShadow: `0 0 0 8px ${alpha(theme.palette.primary.main, 0)}` },
-                                "100%": { boxShadow: `0 0 0 0 ${alpha(theme.palette.primary.main, 0)}` },
+                                "0%": {
+                                  boxShadow: `0 0 0 0 ${alpha(theme.palette.primary.main, 0.7)}`,
+                                },
+                                "70%": {
+                                  boxShadow: `0 0 0 8px ${alpha(theme.palette.primary.main, 0)}`,
+                                },
+                                "100%": {
+                                  boxShadow: `0 0 0 0 ${alpha(theme.palette.primary.main, 0)}`,
+                                },
                               },
                             }}
                           />
                         )}
                         <Typography
                           variant="subtitle2"
+                          fontWeight={isActive ? 700 : 500}
                           sx={{
-                            fontWeight: isActive ? 700 : 500,
                             color: isActive
                               ? theme.palette.primary.main
                               : isCompleted
-                              ? theme.palette.secondary.main
-                              : theme.palette.text.secondary,
+                                ? theme.palette.secondary.main
+                                : theme.palette.text.secondary,
                             transition: "color 0.3s ease",
                           }}
                         >
@@ -438,8 +480,6 @@ const WizardStepper: React.FC<WizardStepperProps> = ({
               transition: "box-shadow 0.3s ease, border-color 0.3s ease",
             }}
           >
-           
-
             {/* Scrollable content */}
             <Box
               sx={{
@@ -483,8 +523,8 @@ const WizardStepper: React.FC<WizardStepperProps> = ({
                         i === activeStep
                           ? `linear-gradient(90deg, ${theme.palette.primary.main}, ${theme.palette.secondary.main})`
                           : i < activeStep
-                          ? theme.palette.secondary.main
-                          : theme.palette.divider,
+                            ? theme.palette.secondary.main
+                            : theme.palette.divider,
                       opacity: i < activeStep ? 0.6 : 1,
                     }}
                   />

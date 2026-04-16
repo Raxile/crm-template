@@ -74,11 +74,7 @@ const PageHeader: React.FC<PageHeaderProps> = ({
           </Stack>
 
           {description && (
-            <Typography
-              variant="body2"
-              color="text.secondary"
-              sx={{ mt: 0.5 }}
-            >
+            <Typography variant="body2" color="text.secondary" sx={{ mt: 0.5 }}>
               {description}
             </Typography>
           )}
