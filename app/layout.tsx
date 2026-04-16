@@ -18,7 +18,7 @@ export default function RootLayout({
           <ToastProvider>
             <SideBarProvider>
               <Header />
-              <Box sx={{px: 1.5}}>
+              <Box sx={{px: 1.5,height:"100%",backgroundColor:"surface.overlay"}}>
               {children}
               </Box>
               <Footer />

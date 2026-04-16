@@ -60,14 +60,14 @@ export const SIDEBAR_CONFIG: SidebarSection[] = [
   },
 
   {
-    id: "segments",
+    id: "segment-engine",
     title: "Segmentation",
     items: [
       {
-        id: "segments",
-        label: "Segments",
+        id: "segment-engine",
+        label: "Segment Engine",
         icon: <GroupWorkIcon />,
-        path: "/segments",
+        path: "/segment-engine",
       },
     ],
   },

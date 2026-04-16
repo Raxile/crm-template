@@ -52,103 +52,91 @@ declare module '@mui/material/styles' {
 
 const DARK = {
   bg: {
-    default:  '#0C0F1D',  // page canvas  — deep navy
-    paper:    '#131929',  // card surface — one step lighter
-    elevated: '#1A2236',  // floating panels — clearly distinct
+    default: '#0C0F1D',
+    paper: '#131929',
+    elevated: '#1A2236',
   },
-
-  // Custom surface tokens
   surface: {
-    default: '#131929',   // same as paper — base card
-    raised:  '#1A2236',   // sidesheets, dropdowns
-    overlay: '#1E2A40',   // menus, modals — topmost layer
+    default: '#0F1424',   // deeper base (better contrast)
+    raised: '#1B2338',    // cards (slightly lifted)
+    overlay: '#222E48',   // modals / popovers (more elevation)
   },
-
-  // Semantic border scale — each step is ~2× opacity of previous
   border: {
-    subtle:  'rgba(255,255,255,0.07)',  // dividers
-    default: 'rgba(255,255,255,0.13)',  // standard — clearly visible
-    strong:  'rgba(255,255,255,0.24)',  // hover, active states
-    // focus is derived from primary.main at render time
+    subtle: 'rgba(255,255,255,0.07)',
+    default: 'rgba(255,255,255,0.13)',
+    strong: 'rgba(255,255,255,0.24)',
   },
-
-  sidebar: '#090C18',
-  header:  'rgba(12,15,29,0.80)',   // glassmorphic — bg.default at 80 %
-
-  primary:   { main: '#6C63FF', light: '#9D97FF', dark: '#4A43CC', contrast: '#FFFFFF' },
+  sidebar: '#0D0D0F',                        // ← changed (was #090C18)
+  header: 'rgba(12,15,29,0.80)',
+  primary: { main: '#6C63FF', light: '#9D97FF', dark: '#4A43CC', contrast: '#FFFFFF' },
   secondary: { main: '#00D4AA', light: '#33DDBB', dark: '#009977', contrast: '#001A14' },
-  success:   { main: '#00E676', light: '#33EB91', dark: '#00A152', contrast: '#001A0D' },
-  error:     { main: '#FF4560', light: '#FF7A8F', dark: '#CC1234', contrast: '#FFFFFF' },
-  warning:   { main: '#FFB300', light: '#FFD54F', dark: '#E65100', contrast: '#1A0D00' },
-  info:      { main: '#29B6F6', light: '#73CFFA', dark: '#0086C3', contrast: '#001929' },
-
+  success: { main: '#00E676', light: '#33EB91', dark: '#00A152', contrast: '#001A0D' },
+  error: { main: '#FF4560', light: '#FF7A8F', dark: '#CC1234', contrast: '#FFFFFF' },
+  warning: { main: '#FFB300', light: '#FFD54F', dark: '#E65100', contrast: '#1A0D00' },
+  info: { main: '#29B6F6', light: '#73CFFA', dark: '#0086C3', contrast: '#001929' },
   text: {
-    primary:   '#E8ECF4',   // warm white — readable without glare
-    secondary: '#8892AA',   // muted but clearly legible
-    disabled:  '#404870',   // low contrast, for truly inactive states
+    primary: '#E8ECF4',
+    secondary: '#8892AA',
+    disabled: '#404870',
   },
-
-  divider: 'rgba(255,255,255,0.07)',   // matches border.subtle
+  divider: 'rgba(255,255,255,0.07)',
   chart: ['#6C63FF', '#00D4AA', '#FF4560', '#FFB300', '#29B6F6', '#AB47BC'],
-
   action: {
-    hover:            'rgba(108,99,255,0.10)',
-    selected:         'rgba(108,99,255,0.18)',
-    hoverOpacity:      0.10,
-    selectedOpacity:   0.18,
-    disabledOpacity:   0.36,
-    focusOpacity:      0.14,
-    activatedOpacity:  0.24,
+    hover: 'rgba(108,99,255,0.10)',
+    selected: 'rgba(108,99,255,0.18)',
+    hoverOpacity: 0.10,
+    selectedOpacity: 0.18,
+    disabledOpacity: 0.36,
+    focusOpacity: 0.14,
+    activatedOpacity: 0.24,
   },
 } as const;
 
 const LIGHT = {
   bg: {
-    default:  '#EFF2FA',   // cool blue-grey canvas — not pure white
-    paper:    '#FFFFFF',   // cards sit higher than the page
-    elevated: '#F7F9FF',   // tinted elevated surface
+    default: '#E6EBF5',     // clearly darker base
+    paper: '#F4F7FF',       // main surface
+    elevated: '#DEE6FA',    // noticeable elevation
   },
-
   surface: {
-    default: '#EFF2FA',    // page canvas
-    raised:  '#FFFFFF',    // card/panel surface
-    overlay: '#FFFFFF',    // menus, popovers
+    default: '#E3E9F5',   // darker base (push background down)
+    raised: '#F4F7FF',    // clearly lifted cards
+    overlay: '#FBFDFF',   // brightest but NOT pure white
   },
-
   border: {
-    subtle:  'rgba(17,24,39,0.08)',   // dividers — soft but present
-    default: 'rgba(17,24,39,0.14)',   // standard — clearly visible, WCAG safe
-    strong:  'rgba(17,24,39,0.24)',   // hover, active, prominent
-    // focus is derived from primary.main at render time
+    subtle: 'rgba(17,24,39,0.10)',
+    default: 'rgba(17,24,39,0.18)',
+    strong: 'rgba(17,24,39,0.28)',
   },
+  sidebar: '#DCE3F5',       // now clearly different from bg
+  header: 'rgba(244,247,255,0.85)',
 
-  sidebar: '#111827',    // dark sidebar — classic SaaS contrast pattern
-  header:  'rgba(255,255,255,0.92)',
-
-  primary:   { main: '#5B54E8', light: '#8B86EF', dark: '#3A34C4', contrast: '#FFFFFF' },
+  primary: { main: '#5B54E8', light: '#8B86EF', dark: '#3A34C4', contrast: '#FFFFFF' },
   secondary: { main: '#00B89A', light: '#33C9AE', dark: '#007A67', contrast: '#FFFFFF' },
-  success:   { main: '#00C853', light: '#33D375', dark: '#007A32', contrast: '#FFFFFF' },
-  error:     { main: '#E53935', light: '#EF6D6A', dark: '#B71C1C', contrast: '#FFFFFF' },
-  warning:   { main: '#F57C00', light: '#F89D3F', dark: '#BF360C', contrast: '#FFFFFF' },
-  info:      { main: '#0288D1', light: '#35A4DC', dark: '#01579B', contrast: '#FFFFFF' },
+
+  success: { main: '#00C853', light: '#33D375', dark: '#007A32', contrast: '#FFFFFF' },
+  error: { main: '#E53935', light: '#EF6D6A', dark: '#B71C1C', contrast: '#FFFFFF' },
+  warning: { main: '#F57C00', light: '#F89D3F', dark: '#BF360C', contrast: '#FFFFFF' },
+  info: { main: '#0288D1', light: '#35A4DC', dark: '#01579B', contrast: '#FFFFFF' },
 
   text: {
-    primary:   '#111827',   // near-black for maximum readability
-    secondary: '#6B7A9F',   // clearly secondary but not too dim
-    disabled:  '#B0BAD3',   // very low contrast — strictly for disabled
+    primary: '#0B1220',     // stronger contrast
+    secondary: '#4E5D7A',
+    disabled: '#9AA6C0',
   },
 
-  divider: 'rgba(17,24,39,0.08)',
+  divider: 'rgba(17,24,39,0.10)',
+
   chart: ['#5B54E8', '#00B89A', '#E53935', '#F57C00', '#0288D1', '#8E24AA'],
 
   action: {
-    hover:            'rgba(91,84,232,0.07)',
-    selected:         'rgba(91,84,232,0.12)',
-    hoverOpacity:      0.07,
-    selectedOpacity:   0.12,
-    disabledOpacity:   0.36,
-    focusOpacity:      0.12,
-    activatedOpacity:  0.20,
+    hover: 'rgba(91,84,232,0.10)',
+    selected: 'rgba(91,84,232,0.18)',
+    hoverOpacity: 0.10,
+    selectedOpacity: 0.18,
+    disabledOpacity: 0.36,
+    focusOpacity: 0.12,
+    activatedOpacity: 0.20,
   },
 } as const;
 
@@ -160,42 +148,42 @@ export function getDesignTokens(mode: PaletteMode): ThemeOptions {
   return {
     palette: {
       mode,
-      primary:   t.primary,
+      primary: t.primary,
       secondary: t.secondary,
-      success:   t.success,
-      error:     t.error,
-      warning:   t.warning,
-      info:      t.info,
+      success: t.success,
+      error: t.error,
+      warning: t.warning,
+      info: t.info,
 
       background: { default: t.bg.default, paper: t.bg.paper },
-      text:    t.text,
+      text: t.text,
       divider: t.divider,
 
       action: {
-        hover:            t.action.hover,
-        selected:         t.action.selected,
-        hoverOpacity:     t.action.hoverOpacity,
-        selectedOpacity:  t.action.selectedOpacity,
-        disabledOpacity:  t.action.disabledOpacity,
-        focusOpacity:     t.action.focusOpacity,
+        hover: t.action.hover,
+        selected: t.action.selected,
+        hoverOpacity: t.action.hoverOpacity,
+        selectedOpacity: t.action.selectedOpacity,
+        disabledOpacity: t.action.disabledOpacity,
+        focusOpacity: t.action.focusOpacity,
         activatedOpacity: t.action.activatedOpacity,
       },
 
       // ── Custom tokens ────────────────────────────────────────────────────
-      sidebar:    t.sidebar,
-      header:     t.header,
+      sidebar: t.sidebar,
+      header: t.header,
       cardBorder: t.border.default,
 
       border: {
-        subtle:  t.border.subtle,
+        subtle: t.border.subtle,
         default: t.border.default,
-        strong:  t.border.strong,
-        focus:   t.primary.main,
+        strong: t.border.strong,
+        focus: t.primary.main,
       },
 
       surface: {
         default: t.surface.default,
-        raised:  t.surface.raised,
+        raised: t.surface.raised,
         overlay: t.surface.overlay,
       },
 
@@ -207,23 +195,23 @@ export function getDesignTokens(mode: PaletteMode): ThemeOptions {
     typography: {
       fontFamily: '"Inter", "Roboto", "Helvetica Neue", Arial, sans-serif',
       fontWeightMedium: 500,
-      fontWeightBold:   700,
+      fontWeightBold: 700,
 
-      h1: { fontSize: '2.5rem',   fontWeight: 700, lineHeight: 1.2,  letterSpacing: '-0.02em' },
-      h2: { fontSize: '2rem',     fontWeight: 700, lineHeight: 1.25, letterSpacing: '-0.015em' },
-      h3: { fontSize: '1.625rem', fontWeight: 600, lineHeight: 1.3,  letterSpacing: '-0.01em' },
+      h1: { fontSize: '2.5rem', fontWeight: 700, lineHeight: 1.2, letterSpacing: '-0.02em' },
+      h2: { fontSize: '2rem', fontWeight: 700, lineHeight: 1.25, letterSpacing: '-0.015em' },
+      h3: { fontSize: '1.625rem', fontWeight: 600, lineHeight: 1.3, letterSpacing: '-0.01em' },
       h4: { fontSize: '1.375rem', fontWeight: 600, lineHeight: 1.35 },
       h5: { fontSize: '1.125rem', fontWeight: 600, lineHeight: 1.4 },
       h6: { fontSize: '0.975rem', fontWeight: 600, lineHeight: 1.45 },
 
       subtitle1: { fontSize: '0.938rem', fontWeight: 500, lineHeight: 1.5 },
       subtitle2: { fontSize: '0.813rem', fontWeight: 500, lineHeight: 1.55 },
-      body1:     { fontSize: '0.938rem', lineHeight: 1.6 },
-      body2:     { fontSize: '0.813rem', lineHeight: 1.6 },
+      body1: { fontSize: '0.938rem', lineHeight: 1.6 },
+      body2: { fontSize: '0.813rem', lineHeight: 1.6 },
 
-      caption:  { fontSize: '0.75rem',  lineHeight: 1.5, letterSpacing: '0.02em' },
+      caption: { fontSize: '0.75rem', lineHeight: 1.5, letterSpacing: '0.02em' },
       overline: { fontSize: '0.688rem', fontWeight: 600, lineHeight: 1.5, letterSpacing: '0.08em', textTransform: 'uppercase' },
-      button:   { fontSize: '0.875rem', fontWeight: 600, textTransform: 'none', letterSpacing: '0.01em' },
+      button: { fontSize: '0.875rem', fontWeight: 600, textTransform: 'none', letterSpacing: '0.01em' },
     },
 
     // ─── Shape ────────────────────────────────────────────────────────────────
@@ -236,11 +224,11 @@ export function getDesignTokens(mode: PaletteMode): ThemeOptions {
 
     shadows: [
       'none',
-      mode === 'dark' ? '0 1px 4px rgba(0,0,0,0.55)'   : '0 1px 4px rgba(17,24,39,0.07)',
-      mode === 'dark' ? '0 2px 8px rgba(0,0,0,0.60)'   : '0 2px 8px rgba(17,24,39,0.09)',
-      mode === 'dark' ? '0 4px 16px rgba(0,0,0,0.65)'  : '0 4px 16px rgba(17,24,39,0.10)',
-      mode === 'dark' ? '0 6px 24px rgba(0,0,0,0.70)'  : '0 6px 24px rgba(17,24,39,0.12)',
-      mode === 'dark' ? '0 8px 32px rgba(0,0,0,0.75)'  : '0 8px 32px rgba(17,24,39,0.14)',
+      mode === 'dark' ? '0 1px 4px rgba(0,0,0,0.55)' : '0 1px 4px rgba(17,24,39,0.07)',
+      mode === 'dark' ? '0 2px 8px rgba(0,0,0,0.60)' : '0 2px 8px rgba(17,24,39,0.09)',
+      mode === 'dark' ? '0 4px 16px rgba(0,0,0,0.65)' : '0 4px 16px rgba(17,24,39,0.10)',
+      mode === 'dark' ? '0 6px 24px rgba(0,0,0,0.70)' : '0 6px 24px rgba(17,24,39,0.12)',
+      mode === 'dark' ? '0 8px 32px rgba(0,0,0,0.75)' : '0 8px 32px rgba(17,24,39,0.14)',
       ...new Array(19).fill('none'),
     ] as ThemeOptions['shadows'],
 
@@ -251,11 +239,11 @@ export function getDesignTokens(mode: PaletteMode): ThemeOptions {
       // ── MuiCssBaseline ───────────────────────────────────────────────────
       MuiCssBaseline: {
         styleOverrides: {
-          '*':   { boxSizing: 'border-box' },
-          html:  { scrollBehavior: 'smooth' },
-          body:  { backgroundColor: t.bg.default, color: t.text.primary, overflowX: 'hidden' },
+          '*': { boxSizing: 'border-box' },
+          html: { scrollBehavior: 'smooth' },
+          body: { backgroundColor: t.bg.default, color: t.text.primary, overflowX: 'hidden' },
           // Scrollbar uses border.default so it's consistent with UI borders
-          '::-webkit-scrollbar':       { width: 6, height: 6 },
+          '::-webkit-scrollbar': { width: 6, height: 6 },
           '::-webkit-scrollbar-track': { background: t.bg.elevated },
           '::-webkit-scrollbar-thumb': {
             borderRadius: 8,
@@ -292,9 +280,9 @@ export function getDesignTokens(mode: PaletteMode): ThemeOptions {
               },
             }),
           }),
-          sizeSmall:  { padding: '5px 14px',  fontSize: '0.8125rem' },
+          sizeSmall: { padding: '5px 14px', fontSize: '0.8125rem' },
           sizeMedium: { padding: '8px 20px' },
-          sizeLarge:  { padding: '11px 28px', fontSize: '0.9375rem' },
+          sizeLarge: { padding: '11px 28px', fontSize: '0.9375rem' },
         },
       },
 
@@ -608,7 +596,7 @@ export function getDesignTokens(mode: PaletteMode): ThemeOptions {
       // ── MuiSwitch ────────────────────────────────────────────────────────
       MuiSwitch: {
         styleOverrides: {
-          root:  { padding: 8 },
+          root: { padding: 8 },
           track: {
             borderRadius: 12,
             backgroundColor: t.border.strong,
