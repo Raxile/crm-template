@@ -110,9 +110,9 @@ export const SIDEBAR_CONFIG: SidebarSection[] = [
     items: [
       {
         id: "templates",
-        label: "Templates",
+        label: "Templates Management",
         icon: <DescriptionIcon />,
-        path: "/templates",
+        path: "/template-management",
       },
     ],
   },
