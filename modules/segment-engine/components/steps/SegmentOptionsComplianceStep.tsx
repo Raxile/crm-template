@@ -6,8 +6,15 @@ import {
   Divider,
 } from "@mui/material";
 import React from "react";
+import { SegmentFormData } from "../../hooks/useWizardForm";
 
-const OPTIONS = [
+type ToggleItem = {
+  key: keyof SegmentFormData;
+  title: string;
+  description: string;
+};
+
+const OPTIONS: ToggleItem[] = [
   {
     key: "dryRun",
     title: "Dry-run size estimate",
@@ -25,7 +32,7 @@ const OPTIONS = [
   },
 ];
 
-const COMPLIANCE = [
+const COMPLIANCE: ToggleItem[] = [
   {
     key: "excludeSelfExcluded",
     title: "Exclude self-excluded players",
@@ -44,12 +51,18 @@ const COMPLIANCE = [
   },
 ];
 
-const SegmentOptionsComplianceStep = ({ formData, onChange }) => {
-  const handleToggle = (key: string) => {
+const SegmentOptionsComplianceStep = ({
+  formData,
+  onChange,
+}: {
+  formData: SegmentFormData;
+  onChange: (field: keyof SegmentFormData, value: string | number | boolean) => void;
+}) => {
+  const handleToggle = (key: keyof SegmentFormData) => {
     onChange(key, !formData[key]);
   };
 
-  const renderToggle = (item) => (
+  const renderToggle = (item: ToggleItem) => (
     <Box
       key={item.key}
       sx={{
@@ -69,7 +82,7 @@ const SegmentOptionsComplianceStep = ({ formData, onChange }) => {
         }
         label={
           <Box>
-            <Typography variant="body1" fontWeight={500}>
+            <Typography variant="body1" sx={{ fontWeight: "medium" }}>
               {item.title}
             </Typography>
             <Typography variant="body2" color="text.secondary">
@@ -83,7 +96,13 @@ const SegmentOptionsComplianceStep = ({ formData, onChange }) => {
   );
 
   return (
-    <Box display="flex" flexDirection="column" gap={3}>
+    <Box
+      sx={{
+        display: "flex",
+        flexDirection: "column",
+        gap: 3,
+      }}
+    >
       {/* OPTIONS */}
       <Box>
         <Typography variant="h6" sx={{ mb: 2 }}>

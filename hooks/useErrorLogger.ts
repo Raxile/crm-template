@@ -19,9 +19,9 @@ export function useErrorLogger() {
   const logError = useCallback((error: Error & { digest?: string }, context?: string) => {
     const payload: ErrorLogPayload = {
       message: error.message,
-      stack: error.stack,
-      digest: error.digest,
-      context,
+      ...(error.stack && { stack: error.stack }),
+      ...(error.digest && { digest: error.digest }),
+      ...(context && { context }),
     };
 
     if (process.env.NODE_ENV === "development") {

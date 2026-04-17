@@ -27,7 +27,6 @@ import type { SidebarItem, SidebarSection } from "./constants/sidebar.config";
 import { useSidebar } from "./hooks/useSidebar";
 import Logo from "@/components/ui/Logo";
 
-
 const isExactActive = (current: string, target: string) => {
   return current === target;
 };
@@ -41,10 +40,12 @@ const isParentActive = (current: string, target: string) => {
 const EXPANDED_WIDTH = 248;
 const COLLAPSED_WIDTH = 68;
 
-
 // ─── Collapse Toggle ──────────────────────────────────────────────────────────
 
-function CollapseToggle({ collapsed, onToggle }: Readonly<{ collapsed: boolean; onToggle: () => void }>) {
+function CollapseToggle({
+  collapsed,
+  onToggle,
+}: Readonly<{ collapsed: boolean; onToggle: () => void }>) {
   const theme = useTheme();
 
   return (
@@ -59,7 +60,11 @@ function CollapseToggle({ collapsed, onToggle }: Readonly<{ collapsed: boolean; 
         transition: "justify-content 0.25s ease",
       }}
     >
-      <Tooltip title={collapsed ? "Expand sidebar" : "Collapse sidebar"} placement="right" arrow>
+      <Tooltip
+        title={collapsed ? "Expand sidebar" : "Collapse sidebar"}
+        placement="right"
+        arrow
+      >
         <IconButton
           onClick={onToggle}
           aria-label={collapsed ? "Expand sidebar" : "Collapse sidebar"}
@@ -81,7 +86,11 @@ function CollapseToggle({ collapsed, onToggle }: Readonly<{ collapsed: boolean; 
             },
           }}
         >
-          {collapsed ? <MenuIcon sx={{ fontSize: 17 }} /> : <MenuOpenIcon sx={{ fontSize: 17 }} />}
+          {collapsed ? (
+            <MenuIcon sx={{ fontSize: 17 }} />
+          ) : (
+            <MenuOpenIcon sx={{ fontSize: 17 }} />
+          )}
         </IconButton>
       </Tooltip>
     </Box>
@@ -90,7 +99,10 @@ function CollapseToggle({ collapsed, onToggle }: Readonly<{ collapsed: boolean; 
 
 // ─── Section Label ────────────────────────────────────────────────────────────
 
-function SectionLabel({ title, collapsed }: Readonly<{ title?: string; collapsed: boolean }>) {
+function SectionLabel({
+  title,
+  collapsed,
+}: Readonly<{ title?: string; collapsed: boolean }>) {
   if (!title) return null;
 
   return (
@@ -132,7 +144,13 @@ interface NavItemProps {
   onActivate: (id: string) => void;
 }
 
-function NavItem({ item, collapsed, depth = 0, active, onActivate }: Readonly<NavItemProps>) {
+function NavItem({
+  item,
+  collapsed,
+  depth = 0,
+  active,
+  onActivate,
+}: Readonly<NavItemProps>) {
   const theme = useTheme();
   const isChild = depth > 0;
 
@@ -166,7 +184,9 @@ function NavItem({ item, collapsed, depth = 0, active, onActivate }: Readonly<Na
         },
         "&.Mui-selected": {
           backgroundColor: alpha(theme.palette.primary.main, 0.12),
-          "&:hover": { backgroundColor: alpha(theme.palette.primary.main, 0.16) },
+          "&:hover": {
+            backgroundColor: alpha(theme.palette.primary.main, 0.16),
+          },
         },
         // Active left accent bar
         "&::before": active
@@ -235,7 +255,11 @@ function NavItem({ item, collapsed, depth = 0, active, onActivate }: Readonly<Na
     );
   }
 
-  return <ListItem disablePadding sx={{ display: "block" }}>{button}</ListItem>;
+  return (
+    <ListItem disablePadding sx={{ display: "block" }}>
+      {button}
+    </ListItem>
+  );
 }
 
 // ─── Collapsed Group Popover ──────────────────────────────────────────────────
@@ -257,7 +281,8 @@ function CollapsedGroupPopover({
   const hasActiveChild = item.children?.some((c) => c.id === activeId) ?? false;
   const isDark = theme.palette.mode === "dark";
 
-  const handleOpen = (e: React.MouseEvent<HTMLElement>) => setAnchor(e.currentTarget);
+  const handleOpen = (e: React.MouseEvent<HTMLElement>) =>
+    setAnchor(e.currentTarget);
   const handleClose = () => setAnchor(null);
 
   const handleChildClick = (path: string) => {
@@ -288,8 +313,8 @@ function CollapsedGroupPopover({
             backgroundColor: open
               ? alpha(theme.palette.primary.main, 0.14)
               : hasActiveChild
-              ? alpha(theme.palette.primary.main, 0.08)
-              : "transparent",
+                ? alpha(theme.palette.primary.main, 0.08)
+                : "transparent",
             "&:hover": {
               backgroundColor: alpha(theme.palette.primary.main, 0.09),
               "& .nav-icon": { transform: "scale(1.1)" },
@@ -330,7 +355,9 @@ function CollapsedGroupPopover({
               minWidth: 200,
               borderRadius: "12px",
               border: "1px solid",
-              borderColor: isDark ? "rgba(255,255,255,0.08)" : "rgba(0,0,0,0.09)",
+              borderColor: isDark
+                ? "rgba(255,255,255,0.08)"
+                : "rgba(0,0,0,0.09)",
               backgroundColor: isDark ? "#0E1228" : "#fff",
               backgroundImage: "none",
               boxShadow: isDark
@@ -379,7 +406,7 @@ function CollapsedGroupPopover({
         {/* Child links */}
         <List disablePadding sx={{ py: 0.75 }}>
           {item.children?.map((child) => {
-            const isChildActive =  isExactActive(activeId, child.path);
+            const isChildActive = isExactActive(activeId, child.path);
             return (
               <ListItem key={child.id} disablePadding>
                 <ListItemButton
@@ -402,7 +429,12 @@ function CollapsedGroupPopover({
                     },
                     "&.Mui-selected": {
                       backgroundColor: alpha(theme.palette.primary.main, 0.1),
-                      "&:hover": { backgroundColor: alpha(theme.palette.primary.main, 0.14) },
+                      "&:hover": {
+                        backgroundColor: alpha(
+                          theme.palette.primary.main,
+                          0.14,
+                        ),
+                      },
                     },
                   }}
                 >
@@ -459,7 +491,8 @@ function NavGroup({
   onActivate,
 }: Readonly<NavGroupProps>) {
   const theme = useTheme();
-  const hasActiveChild = item.children?.some((c) => isExactActive(activeId, c.path)) ?? false;
+  const hasActiveChild =
+    item.children?.some((c) => isExactActive(activeId, c.path)) ?? false;
   const isActive = hasActiveChild;
 
   // When collapsed → delegate to popover variant
@@ -581,7 +614,10 @@ function NavSection({
 }: Readonly<NavSectionProps>) {
   return (
     <Box component="nav" aria-label={section.title ?? section.id}>
-      <SectionLabel title={section.title} collapsed={collapsed} />
+      <SectionLabel
+        {...(section.title ? { title: section.title } : {})}
+        collapsed={collapsed}
+      />
       <List disablePadding sx={{ px: 0 }}>
         {section.items.map((item) => {
           const hasChildren = (item.children?.length ?? 0) > 0;
@@ -620,8 +656,14 @@ function NavSection({
 export default function Sidebar() {
   const theme = useTheme();
   const isMobile = useMediaQuery(theme.breakpoints.down("md"));
-  const { collapsed, expandedIds, activeId, toggleCollapsed, toggleExpanded, setActiveId } =
-    useSidebar();
+  const {
+    collapsed,
+    expandedIds,
+    activeId,
+    toggleCollapsed,
+    toggleExpanded,
+    setActiveId,
+  } = useSidebar();
 
   const drawerWidth = collapsed ? COLLAPSED_WIDTH : EXPANDED_WIDTH;
 
@@ -705,7 +747,14 @@ export default function Sidebar() {
           }}
         >
           <ChevronRightIcon sx={{ fontSize: 12, color: "text.secondary" }} />
-          <Typography variant="caption" sx={{ fontSize: "0.65rem", color: "text.secondary", letterSpacing: "0.05em" }}>
+          <Typography
+            variant="caption"
+            sx={{
+              fontSize: "0.65rem",
+              color: "text.secondary",
+              letterSpacing: "0.05em",
+            }}
+          >
             NexAdmin v1.0.0
           </Typography>
         </Box>

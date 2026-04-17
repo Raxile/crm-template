@@ -83,7 +83,7 @@ const CampaignBasicsStep: React.FC<StepProps> = ({ formData, onChange }) => {
           Campaign Type
         </Typography>
 
-        <Stack direction="row" spacing={1} flexWrap="wrap">
+        <Stack direction="row" spacing={1} sx={{ flexWrap: "wrap" }}>
           {CAMPAIGN_TYPES.map((type) => (
             <Chip
               key={type}

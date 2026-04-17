@@ -39,6 +39,8 @@ const CampaignWizard = () => {
         return <CampaignABTestStep formData={formData} onChange={onChange} />;
       case 4:
         return <CampaignScheduleStep formData={formData} onChange={onChange} />;
+      default:
+        return null;
     }
   };
   return (

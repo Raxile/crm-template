@@ -1,5 +1,6 @@
 import { Box, TextField, MenuItem } from "@mui/material";
 import React from "react";
+import { SegmentFormData } from "../../hooks/useWizardForm";
 
 const PURPOSE_OPTIONS = [
   "Retention",
@@ -27,7 +28,13 @@ const PRODUCT_VERTICAL_OPTIONS = [
   "All",
 ];
 
-const SegmentIdentity = ({ formData, onChange }) => {
+const SegmentIdentity = ({
+  formData,
+  onChange,
+}: {
+  formData: SegmentFormData;
+  onChange: (field: keyof SegmentFormData, value: string) => void;
+}) => {
   return (
     <Box
       sx={{

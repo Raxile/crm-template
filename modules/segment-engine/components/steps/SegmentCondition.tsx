@@ -32,6 +32,7 @@ import {
   type ConditionDimension,
   type LogicOperator,
 } from '../../constant/step3Fields';
+import { SegmentFormData } from '../../hooks/useWizardForm';
 
 // ─────────────────────────────────────────────────────────────────────────────
 // Helpers
@@ -322,14 +323,14 @@ function ConditionBuilderField({
   onChange,
 }: {
   field: WizardField;
-  onChange: (key: string, value: string) => void;
+  onChange: (key: keyof SegmentFormData, value: string) => void;
 }) {
   const cfg = field.conditionConfig!;
   const [group, setGroup] = useState<ConditionGroup>(cfg.defaultGroup);
 
   const handleUpdate = (updated: ConditionGroup) => {
     setGroup(updated);
-    onChange(field.name, JSON.stringify(updated));
+    onChange(field.name as keyof SegmentFormData, JSON.stringify(updated));
   };
 
   return (
@@ -356,10 +357,11 @@ function FieldRenderer({
   onChange,
 }: {
   field: WizardField;
-  value: string | number;
-  onChange: (key: string, value: string | number) => void;
+  value: string | number | boolean;
+  onChange: (key: keyof SegmentFormData, value: string | number | boolean) => void;
 }) {
-  const { name, label, type, placeholder, description, options, defaultValue, validation } = field;
+  const { name: _name, label, type, placeholder, description, options, defaultValue, validation } = field;
+  const name = _name as keyof SegmentFormData;
   const strVal = value !== undefined && value !== '' ? String(value) : '';
   const numVal = typeof value === 'number' ? value : '';
 
@@ -536,7 +538,8 @@ function FieldRenderer({
 
 function RuleBasedConditions({
   formData, onChange,
-}: { formData: Record<string, string | number>; onChange: (k: string, v: string | number) => void }) {
+}: { formData: SegmentFormData; onChange: (k: keyof SegmentFormData, v: string | number | boolean) => void }) {
+  const data = formData as Record<string, string | number | boolean>;
   const allFields = STEP_3_RULE_BASED_FIELDS;
   const builderField = allFields[0];
   const quickFields  = allFields.slice(1);
@@ -549,7 +552,7 @@ function RuleBasedConditions({
         <Typography variant="subtitle2" sx={{ mb: 1, fontWeight: 600 }}>
           {builderField.label}
         </Typography>
-        <FieldRenderer field={builderField} value={formData[builderField.name] ?? ''}
+        <FieldRenderer field={builderField} value={data[builderField.name] ?? ''}
           onChange={onChange} />
       </Box>
 
@@ -565,7 +568,7 @@ function RuleBasedConditions({
         <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', sm: '1fr 1fr' }, gap: 2 }}>
           {quickFields.map((field) => (
             <FieldRenderer key={field.name} field={field}
-              value={formData[field.name] ?? ''} onChange={onChange} />
+              value={data[field.name] ?? ''} onChange={onChange} />
           ))}
         </Box>
       </Box>
@@ -579,7 +582,8 @@ function RuleBasedConditions({
 
 function DynamicConditions({
   formData, onChange,
-}: { formData: Record<string, string | number>; onChange: (k: string, v: string | number) => void }) {
+}: { formData: SegmentFormData; onChange: (k: keyof SegmentFormData, v: string | number | boolean) => void }) {
+  const data = formData as Record<string, string | number | boolean>;
   const mainFields   = STEP_3_DYNAMIC_FIELDS.filter((f) => f.type !== 'toggle');
   const toggleField  = STEP_3_DYNAMIC_FIELDS.find((f)  => f.type === 'toggle');
 
@@ -588,14 +592,14 @@ function DynamicConditions({
       <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', sm: '1fr 1fr' }, gap: 2.5 }}>
         {mainFields.map((field) => (
           <FieldRenderer key={field.name} field={field}
-            value={formData[field.name] ?? ''} onChange={onChange} />
+            value={data[field.name] ?? ''} onChange={onChange} />
         ))}
       </Box>
 
       {toggleField && (
         <>
           <Divider />
-          <FieldRenderer field={toggleField} value={formData[toggleField.name] ?? ''}
+          <FieldRenderer field={toggleField} value={data[toggleField.name] ?? ''}
             onChange={onChange} />
         </>
       )}
@@ -609,7 +613,8 @@ function DynamicConditions({
 
 function AiConditions({
   formData, onChange,
-}: { formData: Record<string, string | number>; onChange: (k: string, v: string | number) => void }) {
+}: { formData: SegmentFormData; onChange: (k: keyof SegmentFormData, v: string | number | boolean) => void }) {
+  const data = formData as Record<string, string | number | boolean>;
   const modelField   = STEP_3_AI_FIELDS.find((f)  => f.name === 'ai_model')!;
   const configFields = STEP_3_AI_FIELDS.filter((f) => f.name !== 'ai_model' && f.type !== 'toggle');
   const toggleField  = STEP_3_AI_FIELDS.find((f)  => f.type === 'toggle');
@@ -620,7 +625,7 @@ function AiConditions({
         <Typography variant="subtitle2" sx={{ mb: 0.5, fontWeight: 600 }}>
           {modelField.label}
         </Typography>
-        <FieldRenderer field={modelField} value={formData[modelField.name] ?? ''}
+        <FieldRenderer field={modelField} value={data[modelField.name] ?? ''}
           onChange={onChange} />
       </Box>
 
@@ -633,7 +638,7 @@ function AiConditions({
         <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', sm: '1fr 1fr' }, gap: 2.5 }}>
           {configFields.map((field) => (
             <FieldRenderer key={field.name} field={field}
-              value={formData[field.name] ?? ''} onChange={onChange} />
+              value={data[field.name] ?? ''} onChange={onChange} />
           ))}
         </Box>
       </Box>
@@ -641,7 +646,7 @@ function AiConditions({
       {toggleField && (
         <>
           <Divider />
-          <FieldRenderer field={toggleField} value={formData[toggleField.name] ?? ''}
+          <FieldRenderer field={toggleField} value={data[toggleField.name] ?? ''}
             onChange={onChange} />
         </>
       )}
@@ -676,8 +681,8 @@ const SegmentCondition = ({
   formData,
   onChange,
 }: {
-  formData: Record<string, string | number>;
-  onChange: (key: string, value: string | number) => void;
+  formData: SegmentFormData;
+  onChange: (key: keyof SegmentFormData, value: string | number | boolean) => void;
 }) => {
   const segmentType = formData.segmentType as string | undefined;
 

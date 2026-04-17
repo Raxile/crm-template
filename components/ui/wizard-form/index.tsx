@@ -15,6 +15,7 @@ import {
   LinearProgress,
 } from "@mui/material";
 import { styled, alpha } from "@mui/material/styles";
+import { StepIconProps } from "@mui/material/StepIcon";
 
 // ─── Types ────────────────────────────────────────────────────────────────────
 
@@ -117,7 +118,12 @@ function CustomStepIcon(props: {
 }) {
   const { active, completed, icon } = props;
   return (
-    <StepIconRoot ownerState={{ active, completed }}>
+    <StepIconRoot
+      ownerState={{
+        ...(active !== undefined && { active }),
+        ...(completed !== undefined && { completed }),
+      }}
+    >
       {completed ? (
         <i className="ri-check-line" style={{ fontSize: "1rem" }} />
       ) : (
@@ -288,13 +294,15 @@ const WizardStepper: React.FC<WizardStepperProps> = ({
               return (
                 <Step key={step.label}>
                   <StepLabel
-                    StepIconComponent={(p) => (
-                      <CustomStepIcon
-                        active={p.active}
-                        completed={p.completed}
-                        icon={step.icon ?? index + 1}
-                      />
-                    )}
+                    slots={{
+                      stepIcon: (p) => (
+                        <CustomStepIcon
+                          active={p.active}
+                          completed={p.completed}
+                          icon={step.icon ?? index + 1}
+                        />
+                      ),
+                    }}
                     onClick={
                       onStepChange ? () => onStepChange(index) : undefined
                     }
@@ -302,8 +310,8 @@ const WizardStepper: React.FC<WizardStepperProps> = ({
                   >
                     <Typography
                       variant="subtitle2"
-                      fontWeight={isActive ? 700 : 500}
                       sx={{
+                        fontWeight: isActive ? 700 : 500,
                         color: isActive
                           ? theme.palette.primary.main
                           : isCompleted
@@ -390,13 +398,19 @@ const WizardStepper: React.FC<WizardStepperProps> = ({
                 return (
                   <Step key={step.label}>
                     <StepLabel
-                      StepIconComponent={(p) => (
-                        <CustomStepIcon
-                          active={p.active}
-                          completed={p.completed}
-                          icon={step.icon ?? index + 1}
-                        />
-                      )}
+                      slots={{
+                        stepIcon: (p: StepIconProps) => (
+                          <CustomStepIcon
+                            {...(p.active !== undefined && {
+                              active: p.active,
+                            })}
+                            {...(p.completed !== undefined && {
+                              completed: p.completed,
+                            })}
+                            icon={step.icon ?? index + 1}
+                          />
+                        ),
+                      }}
                       onClick={
                         onStepChange ? () => onStepChange(index) : undefined
                       }
@@ -436,8 +450,8 @@ const WizardStepper: React.FC<WizardStepperProps> = ({
                         )}
                         <Typography
                           variant="subtitle2"
-                          fontWeight={isActive ? 700 : 500}
                           sx={{
+                            fontWeight: isActive ? 700 : 500,
                             color: isActive
                               ? theme.palette.primary.main
                               : isCompleted

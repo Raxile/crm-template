@@ -1,5 +1,6 @@
 import React from "react";
 import { Box, Stack, Chip, Typography, Alert } from "@mui/material";
+import { SegmentFormData } from "../../hooks/useWizardForm";
 
 const SEGMENT_TYPE_OPTIONS = [
   {
@@ -22,12 +23,18 @@ const SEGMENT_TYPE_OPTIONS = [
   },
 ];
 
-const SegmentType = ({ formData, onChange }) => {
+const SegmentType = ({
+  formData,
+  onChange,
+}: {
+  formData: SegmentFormData;
+  onChange: (field: keyof SegmentFormData, value: string) => void;
+}) => {
   const value = formData.segmentType;
   return (
     <Box>
       <Typography sx={{ mb: 1, fontWeight: 500 }}>Segment Type</Typography>
-      <Stack direction="row" spacing={1} flexWrap="wrap">
+      <Stack direction="row" spacing={1} sx={{ flexWrap: "wrap" }}>
         {SEGMENT_TYPE_OPTIONS.map((option) => {
           const isSelected = value === option.value;
 

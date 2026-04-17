@@ -11,7 +11,7 @@ const Players = ()=>{
           justifyContent: "center",
         }}
       >
-        <Typography variant="h4" fontWeight={600}>
+        <Typography variant="h4" sx={{fontWeight:600}}>
           Players
         </Typography>
       </Box>

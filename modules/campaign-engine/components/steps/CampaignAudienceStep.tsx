@@ -71,7 +71,7 @@ const CampaignAudienceStep: React.FC<StepProps> = ({ formData, onChange }) => {
           Segment
         </Typography>
 
-        <Stack direction="row" spacing={1} flexWrap="wrap">
+        <Stack direction="row" spacing={1} sx={{ flexWrap: "wrap" }}>
           {SEGMENT_OPTIONS.map((seg) => (
             <Chip
               key={seg}
@@ -187,7 +187,7 @@ const CampaignAudienceStep: React.FC<StepProps> = ({ formData, onChange }) => {
           Exclusion List
         </Typography>
 
-        <Stack direction="row" spacing={1} flexWrap="wrap">
+        <Stack direction="row" spacing={1} sx={{ flexWrap: "wrap" }}>
           {EXCLUSION_OPTIONS.map((opt) => (
             <Chip
               key={opt}

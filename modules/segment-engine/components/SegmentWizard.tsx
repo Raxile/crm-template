@@ -45,6 +45,8 @@ const SegmentWizard = () => {
             onChange={onChange}
           />
         );
+      default:
+        return null;
     }
   };
   return (

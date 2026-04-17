@@ -26,7 +26,6 @@ export interface DatePickerProps {
   fullWidth?: boolean;
   variant?: "outlined" | "filled" | "standard";
   size?: "small" | "medium";
-  placeholder?: string;
   format?: string;
   minDate?: string;
   maxDate?: string;
@@ -46,7 +45,6 @@ const DatePicker: React.FC<DatePickerProps> = ({
   fullWidth = true,
   variant = "outlined",
   size = "small",
-  placeholder,
   format = "YYYY-MM-DD",
   minDate,
   maxDate,
@@ -104,8 +102,8 @@ const DatePicker: React.FC<DatePickerProps> = ({
         onChange={handleChange}
         disabled={disabled}
         format={format}
-        minDate={minDate ? dayjs(minDate) : undefined}
-        maxDate={maxDate ? dayjs(maxDate) : undefined}
+        {...(minDate ? { minDate: dayjs(minDate) } : {})}
+        {...(maxDate ? { maxDate: dayjs(maxDate) } : {})}
         slotProps={{
           textField: {
             name,
@@ -113,9 +111,8 @@ const DatePicker: React.FC<DatePickerProps> = ({
             fullWidth,
             variant,
             size,
-            placeholder,
             error: !!error,
-            helperText: error ? helperText : helperText,
+            helperText,
             sx: inputStyles,
           },
         }}

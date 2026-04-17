@@ -37,9 +37,17 @@ const CampaignScheduleStep: React.FC<StepProps> = ({ formData, onChange }) => {
     onChange("dripSteps", newSteps);
   };
 
-  const updateDripStep = (index: number, key: keyof DripStep, value: string | number) => {
+  const updateDripStep = (
+    index: number,
+    key: keyof DripStep,
+    value: string | number,
+  ) => {
     const updated: DripStep[] = [...dripSteps];
-    updated[index] = { ...updated[index], [key]: value };
+    updated[index] = {
+      ...updated[index],
+      [key]: value,
+    } as DripStep;
+
     onChange("dripSteps", updated);
   };
 

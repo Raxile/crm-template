@@ -52,9 +52,16 @@ const CampaignABTestStep: React.FC<StepProps> = ({ formData, onChange }) => {
     onChange("variants", newVariants);
   };
 
-  const updateVariant = (index: number, key: keyof ABVariant, value: string | number) => {
+  const updateVariant = (
+    index: number,
+    key: keyof ABVariant,
+    value: string | number,
+  ) => {
     const updated: ABVariant[] = [...variants];
-    updated[index] = { ...updated[index], [key]: value };
+    updated[index] = {
+      ...updated[index],
+      [key]: value,
+    } as ABVariant;
     onChange("variants", updated);
   };
 

@@ -8,6 +8,7 @@ import {
   MenuItem,
 } from "@mui/material";
 import React from "react";
+import { SegmentFormData } from "../../hooks/useWizardForm";
 
 const REFRESH_OPTIONS = ["Realtime", "Hourly", "Daily", "Manual"];
 
@@ -33,7 +34,13 @@ const COUNTRY_OPTIONS = [
   "Australia",
 ];
 
-const SegmentDeliveryStep = ({ formData, onChange }) => {
+const SegmentDeliveryStep = ({
+  formData,
+  onChange,
+}: {
+  formData: SegmentFormData;
+  onChange: (field: keyof SegmentFormData, value: string | number | boolean) => void;
+}) => {
   const handleRefreshChange = (value: string) => {
     onChange("refreshType", value);
   };
@@ -54,8 +61,7 @@ const SegmentDeliveryStep = ({ formData, onChange }) => {
         <Typography variant="subtitle2" sx={{ mb: 1 }}>
           Refresh Schedule
         </Typography>
-
-        <Stack direction="row" spacing={1} flexWrap="wrap">
+        <Stack direction="row" spacing={1} useFlexGap sx={{ flexWrap: "wrap" }}>
           {REFRESH_OPTIONS.map((option) => (
             <Chip
               key={option}

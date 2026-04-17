@@ -58,7 +58,7 @@ const CampaignChannelsStep: React.FC<StepProps> = ({ formData, onChange }) => {
           Channels
         </Typography>
 
-        <Stack direction="row" spacing={1} flexWrap="wrap">
+        <Stack direction="row" spacing={1} sx={{ flexWrap: "wrap" }}>
           {CHANNEL_OPTIONS.map((ch) => (
             <Chip
               key={ch}
