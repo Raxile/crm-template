@@ -95,12 +95,12 @@ export const SIDEBAR_CONFIG: SidebarSection[] = [
         icon: <CardGiftcardIcon />,
         path: "/bonuses",
       },
-      {
-        id: "bonus-abuse",
-        label: "Abuse Queue",
-        icon: <WarningAmberIcon />,
-        path: "/bonuses/abuse-queue",
-      },
+      // {
+      //   id: "bonus-abuse",
+      //   label: "Abuse Queue",
+      //   icon: <WarningAmberIcon />,
+      //   path: "/bonuses/abuse-queue",
+      // },
     ],
   },
 
@@ -110,9 +110,9 @@ export const SIDEBAR_CONFIG: SidebarSection[] = [
     items: [
       {
         id: "templates",
-        label: "Templates",
+        label: "Templates Management",
         icon: <DescriptionIcon />,
-        path: "/templates",
+        path: "/template-management",
       },
     ],
   },
