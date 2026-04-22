@@ -3,8 +3,7 @@ import { useTheme } from "@mui/material/styles";
 import { tigLogo } from "@/assets/png";
 import Image from "next/image";
 
-const TRANSITION =
-  "all 0.25s cubic-bezier(0.4,0,0.2,1)";
+const TRANSITION = "all 0.25s cubic-bezier(0.4,0,0.2,1)";
 
 function Logo({ collapsed }: Readonly<{ collapsed: boolean }>) {
   const theme = useTheme();
@@ -77,9 +76,16 @@ function Logo({ collapsed }: Readonly<{ collapsed: boolean }>) {
             fontSize: "1rem",
             letterSpacing: "-0.03em",
             lineHeight: 1.1,
-            background: "#000080",
-            WebkitBackgroundClip: "text",
-            WebkitTextFillColor: "transparent",
+
+            ...(theme.palette.mode === "dark"
+              ? {
+                  color: "#fff",
+                }
+              : {
+                  background: "#000080",
+                  WebkitBackgroundClip: "text",
+                  WebkitTextFillColor: "transparent",
+                }),
           }}
         >
           TRUEIGTECH
@@ -90,7 +96,7 @@ function Logo({ collapsed }: Readonly<{ collapsed: boolean }>) {
             fontSize: "0.6rem",
             letterSpacing: "0.18em",
             textTransform: "uppercase",
-            color: alpha(theme.palette.text.secondary, 0.8),
+            color: theme.palette.text.secondary,
             mt: 0.3,
           }}
         >

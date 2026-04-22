@@ -670,6 +670,7 @@ export function getDesignTokens(mode: PaletteMode): ThemeOptions {
           },
         },
       },
+
     },
   };
 }
