@@ -1,25 +1,24 @@
-import React from "react";
-import { Box, Stack, Chip, Typography, Alert } from "@mui/material";
-import { SegmentFormData } from "../../hooks/useWizardForm";
+import React from 'react';
+import { Box, Stack, Chip, Typography, Alert } from '@mui/material';
+import { type SegmentFormData } from '../../hooks/useWizardForm';
 
 const SEGMENT_TYPE_OPTIONS = [
   {
-    label: "Rule Based",
-    value: "rule_based",
+    label: 'Rule Based',
+    value: 'rule_based',
     description:
-      "Static filters. Users are included based on fixed conditions (e.g. country = India).",
+      'Static filters. Users are included based on fixed conditions (e.g. country = India).',
   },
   {
-    label: "Dynamic Real Time",
-    value: "real_time",
+    label: 'Dynamic Real Time',
+    value: 'real_time',
     description:
-      "Auto-updates instantly based on user actions/events (e.g. last login, purchases).",
+      'Auto-updates instantly based on user actions/events (e.g. last login, purchases).',
   },
   {
-    label: "AI Based",
-    value: "ai_based",
-    description:
-      "Predictive segmentation using ML (e.g. churn risk, high-value users).",
+    label: 'AI Based',
+    value: 'ai_based',
+    description: 'Predictive segmentation using ML (e.g. churn risk, high-value users).',
   },
 ];
 
@@ -34,7 +33,7 @@ const SegmentType = ({
   return (
     <Box>
       <Typography sx={{ mb: 1, fontWeight: 500 }}>Segment Type</Typography>
-      <Stack direction="row" spacing={1} sx={{ flexWrap: "wrap" }}>
+      <Stack direction="row" spacing={1} sx={{ flexWrap: 'wrap' }}>
         {SEGMENT_TYPE_OPTIONS.map((option) => {
           const isSelected = value === option.value;
 
@@ -43,9 +42,9 @@ const SegmentType = ({
               key={option.value}
               label={option.label}
               clickable
-              onClick={() => onChange("segmentType", option.value)}
-              color={isSelected ? "primary" : "default"}
-              variant={isSelected ? "filled" : "outlined"}
+              onClick={() => onChange('segmentType', option.value)}
+              color={isSelected ? 'primary' : 'default'}
+              variant={isSelected ? 'filled' : 'outlined'}
               sx={{
                 fontWeight: isSelected ? 600 : 400,
               }}

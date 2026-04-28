@@ -1,5 +1,5 @@
-import { useRouter, usePathname } from "next/navigation";
-import { createContext, useContext, useState, useCallback } from "react";
+import { useRouter, usePathname } from 'next/navigation';
+import { createContext, useContext, useState, useCallback } from 'react';
 
 // ─── Types ────────────────────────────────────────────────────────────────────
 
@@ -17,10 +17,10 @@ export interface SidebarContextValue {
 export const SidebarContext = createContext<SidebarContextValue>({
   collapsed: false,
   expandedIds: new Set(),
-  activeId: "dashboard",
-  toggleCollapsed: () => { },
-  toggleExpanded: () => { },
-  setActiveId: () => { },
+  activeId: 'dashboard',
+  toggleCollapsed: () => {},
+  toggleExpanded: () => {},
+  setActiveId: () => {},
 });
 
 export const useSidebar = () => useContext(SidebarContext);
@@ -28,10 +28,10 @@ export const useSidebar = () => useContext(SidebarContext);
 // ─── Hook ─────────────────────────────────────────────────────────────────────
 
 export function useSidebarState(): SidebarContextValue {
-  const router = useRouter()
+  const router = useRouter();
   const [collapsed, setCollapsed] = useState(false);
-  const [expandedIds, setExpandedIds] = useState<Set<string>>(new Set(["analytics"]));
-  const activeId = usePathname()
+  const [expandedIds, setExpandedIds] = useState<Set<string>>(new Set(['analytics']));
+  const activeId = usePathname();
 
   const toggleCollapsed = useCallback(() => {
     setCollapsed((prev) => {
@@ -53,9 +53,12 @@ export function useSidebarState(): SidebarContextValue {
     });
   }, []);
 
-  const handleSetActiveId = useCallback((id: string) => {
-    router.push(id)
-  }, [router]);
+  const handleSetActiveId = useCallback(
+    (id: string) => {
+      router.push(id);
+    },
+    [router],
+  );
 
   return {
     collapsed,

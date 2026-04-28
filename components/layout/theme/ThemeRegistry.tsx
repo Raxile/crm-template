@@ -66,10 +66,13 @@ export default function ThemeRegistry({ children }: Readonly<{ children: React.R
   // ── Color mode toggle ──────────────────────────────────────────────────────
   const [mode, setMode] = useState<PaletteMode>('light');
 
-  const colorModeValue = useMemo<ColorModeContextValue>(() => ({
-    mode,
-    toggleColorMode: () => setMode((prev) => (prev === 'dark' ? 'light' : 'dark')),
-  }), [mode]);
+  const colorModeValue = useMemo<ColorModeContextValue>(
+    () => ({
+      mode,
+      toggleColorMode: () => setMode((prev) => (prev === 'dark' ? 'light' : 'dark')),
+    }),
+    [mode],
+  );
 
   const theme = useMemo(() => createTheme(getDesignTokens(mode)), [mode]);
 

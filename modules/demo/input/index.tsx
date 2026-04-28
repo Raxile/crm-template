@@ -1,41 +1,35 @@
-"use client";
+'use client';
 
-import { useForm, Controller } from "react-hook-form";
-import { zodResolver } from "@hookform/resolvers/zod";
-import { z } from "zod";
-import Box from "@mui/material/Box";
-import Button from "@mui/material/Button";
-import Stack from "@mui/material/Stack";
-import Typography from "@mui/material/Typography";
-import Divider from "@mui/material/Divider";
-import Alert from "@mui/material/Alert";
-import EmailIcon from "@mui/icons-material/Email";
-import SearchIcon from "@mui/icons-material/Search";
-import { useTheme } from "@mui/material/styles";
+import { useForm, Controller } from 'react-hook-form';
+import { zodResolver } from '@hookform/resolvers/zod';
+import { z } from 'zod';
+import Box from '@mui/material/Box';
+import Button from '@mui/material/Button';
+import Stack from '@mui/material/Stack';
+import Typography from '@mui/material/Typography';
+import Divider from '@mui/material/Divider';
+import Alert from '@mui/material/Alert';
+import EmailIcon from '@mui/icons-material/Email';
+import SearchIcon from '@mui/icons-material/Search';
+import { useTheme } from '@mui/material/styles';
 
-import {
-  CommonInput,
-  FormWrapper,
-  FormField,
-} from "@/components/ui/form-elements";
-import DemoSection from "../_shared/DemoSection";
+import { CommonInput, FormWrapper, FormField } from '@/components/ui/form-elements';
+import DemoSection from '../_shared/DemoSection';
 
 // ── Zod schema ────────────────────────────────────────────────────────────────
 
 const schema = z.object({
   username: z
     .string()
-    .min(3, "Username must be at least 3 characters")
-    .max(20, "Username must be at most 20 characters"),
-  email: z.string().min(1, "Email is required").email("Invalid email address"),
-  password: z
-    .string()
-    .min(8, "Password must be at least 8 characters"),
+    .min(3, 'Username must be at least 3 characters')
+    .max(20, 'Username must be at most 20 characters'),
+  email: z.string().min(1, 'Email is required').email('Invalid email address'),
+  password: z.string().min(8, 'Password must be at least 8 characters'),
   age: z
     .string()
-    .refine((v) => !v || !isNaN(Number(v)), "Must be a number")
-    .refine((v) => !v || Number(v) >= 18, "Must be 18 or older"),
-  bio: z.string().max(200, "Bio must be at most 200 characters").optional(),
+    .refine((v) => !v || !isNaN(Number(v)), 'Must be a number')
+    .refine((v) => !v || Number(v) >= 18, 'Must be 18 or older'),
+  bio: z.string().max(200, 'Bio must be at most 200 characters').optional(),
   search: z.string().optional(),
 });
 
@@ -47,18 +41,21 @@ export default function InputDemo() {
   const theme = useTheme();
   const methods = useForm<FormValues>({
     resolver: zodResolver(schema),
-    defaultValues: { username: "", email: "", password: "", age: "", bio: "", search: "" },
+    defaultValues: { username: '', email: '', password: '', age: '', bio: '', search: '' },
   });
 
-  const { control, formState: { errors, isSubmitting, isSubmitSuccessful } } = methods;
+  const {
+    control,
+    formState: { errors, isSubmitting, isSubmitSuccessful },
+  } = methods;
 
   const onSubmit = async (data: FormValues) => {
     await new Promise((r) => setTimeout(r, 1200));
-    console.log("Submitted:", data);
+    console.log('Submitted:', data);
   };
 
   return (
-    <Box sx={{ maxWidth: 720, mx: "auto", py: 5, px: 3 }}>
+    <Box sx={{ maxWidth: 720, mx: 'auto', py: 5, px: 3 }}>
       <Typography variant="h4" sx={{ fontWeight: 700, mb: 1 }}>
         CommonInput
       </Typography>
@@ -73,7 +70,7 @@ export default function InputDemo() {
 
       {/* ── 2. Prefix / suffix ── */}
       <DemoSection title="Prefix & suffix icons">
-        <Stack direction="row" sx={{ gap: 2, flexWrap: "wrap" }}>
+        <Stack direction="row" sx={{ gap: 2, flexWrap: 'wrap' }}>
           <CommonInput
             name="demo-email"
             label="Email"
@@ -140,7 +137,7 @@ export default function InputDemo() {
               prefix={<SearchIcon sx={{ fontSize: 18 }} />}
               showClear
               debounceMs={300}
-              onDebouncedChange={(v) => console.log("Debounced:", v)}
+              onDebouncedChange={(v) => console.log('Debounced:', v)}
             />
           )}
         />
@@ -152,9 +149,7 @@ export default function InputDemo() {
       <DemoSection title="React Hook Form + Zod validation">
         <FormWrapper methods={methods} onSubmit={onSubmit} loading={isSubmitting}>
           <Stack sx={{ gap: 2.5 }}>
-            {isSubmitSuccessful && (
-              <Alert severity="success">Form submitted successfully!</Alert>
-            )}
+            {isSubmitSuccessful && <Alert severity="success">Form submitted successfully!</Alert>}
 
             <Stack direction="row" sx={{ gap: 2 }}>
               <FormField sx={{ flex: 1 }}>
@@ -235,7 +230,7 @@ export default function InputDemo() {
                   multiline
                   rows={3}
                   error={!!errors.bio}
-                  helperText={errors.bio?.message ?? "Max 200 characters"}
+                  helperText={errors.bio?.message ?? 'Max 200 characters'}
                 />
               )}
             />

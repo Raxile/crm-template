@@ -1,10 +1,8 @@
-import React from 'react'
-import SegmentEngine from "@/modules/segment-engine"
+import React from 'react';
+import SegmentEngine from '@/modules/segment-engine';
 
 const SegmentEnginePage = () => {
-  return (
-   <SegmentEngine />
-  )
-}
+  return <SegmentEngine />;
+};
 
-export default SegmentEnginePage
+export default SegmentEnginePage;

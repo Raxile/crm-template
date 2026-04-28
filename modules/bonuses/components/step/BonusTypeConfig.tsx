@@ -1,43 +1,20 @@
-import {
-  Box,
-  TextField,
-  MenuItem,
-  Chip,
-  Stack,
-  Switch,
-  FormControlLabel,
-} from "@mui/material";
-import React from "react";
-import { BonusFormData } from "../../hooks/useWizardForm";
-
-type BonusType =
-  | "WELCOME"
-  | "DEPOSIT"
-  | "FREE_SPINS"
-  | "CASHBACK"
-  | "REFERRAL"
-  | "RELOAD"
-  | "VIP";
+import { Box, TextField, MenuItem, Chip, Stack, Switch, FormControlLabel } from '@mui/material';
+import React from 'react';
+import { type BonusFormData } from '../../hooks/useWizardForm';
 
 const BONUS_TYPES = [
-  { label: "Welcome Bonus", value: "WELCOME" },
-  { label: "Deposit Bonus", value: "DEPOSIT" },
-  { label: "Free Spins", value: "FREE_SPINS" },
-  { label: "Cashback", value: "CASHBACK" },
-  { label: "Referral Bonus", value: "REFERRAL" },
-  { label: "Reload Bonus", value: "RELOAD" },
-  { label: "VIP Milestone Bonus", value: "VIP" },
+  { label: 'Welcome Bonus', value: 'WELCOME' },
+  { label: 'Deposit Bonus', value: 'DEPOSIT' },
+  { label: 'Free Spins', value: 'FREE_SPINS' },
+  { label: 'Cashback', value: 'CASHBACK' },
+  { label: 'Referral Bonus', value: 'REFERRAL' },
+  { label: 'Reload Bonus', value: 'RELOAD' },
+  { label: 'VIP Milestone Bonus', value: 'VIP' },
 ];
 
-const GAME_OPTIONS = [
-  "Slots",
-  "Live Casino",
-  "Table Games",
-  "Scratch Cards",
-  "Sports Betting",
-];
+const GAME_OPTIONS = ['Slots', 'Live Casino', 'Table Games', 'Scratch Cards', 'Sports Betting'];
 
-const DAYS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
+const DAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
 
 const BonusTypeConfig = ({
   formData,
@@ -49,9 +26,7 @@ const BonusTypeConfig = ({
   const toggleChip = (field: keyof BonusFormData, value: string) => {
     const current = (formData[field] as string[]) || [];
     const exists = current.includes(value);
-    const updated = exists
-      ? current.filter((v: string) => v !== value)
-      : [...current, value];
+    const updated = exists ? current.filter((v: string) => v !== value) : [...current, value];
     onChange(field, updated);
   };
 
@@ -61,36 +36,36 @@ const BonusTypeConfig = ({
         fullWidth
         label="Match Percentage"
         size="small"
-        value={formData.matchPercentage || ""}
-        onChange={(e) => onChange("matchPercentage", e.target.value)}
+        value={formData.matchPercentage || ''}
+        onChange={(e) => onChange('matchPercentage', e.target.value)}
       />
       <TextField
         fullWidth
         label="Maximum Bonus Cap (£)"
         size="small"
-        value={formData.maxCap || ""}
-        onChange={(e) => onChange("maxCap", e.target.value)}
+        value={formData.maxCap || ''}
+        onChange={(e) => onChange('maxCap', e.target.value)}
       />
       <TextField
         fullWidth
         label="Minimum First Deposit (£)"
         size="small"
-        value={formData.minDeposit || ""}
-        onChange={(e) => onChange("minDeposit", e.target.value)}
+        value={formData.minDeposit || ''}
+        onChange={(e) => onChange('minDeposit', e.target.value)}
       />
       <TextField
         fullWidth
         label="Wagering Multiplier"
         size="small"
-        value={formData.wagering || ""}
-        onChange={(e) => onChange("wagering", e.target.value)}
+        value={formData.wagering || ''}
+        onChange={(e) => onChange('wagering', e.target.value)}
       />
       <TextField
         fullWidth
         label="Expiry Period (days)"
         size="small"
-        value={formData.expiry || ""}
-        onChange={(e) => onChange("expiry", e.target.value)}
+        value={formData.expiry || ''}
+        onChange={(e) => onChange('expiry', e.target.value)}
       />
 
       <TextField
@@ -98,8 +73,8 @@ const BonusTypeConfig = ({
         fullWidth
         label="Trigger"
         size="small"
-        value={formData.trigger || ""}
-        onChange={(e) => onChange("trigger", e.target.value)}
+        value={formData.trigger || ''}
+        onChange={(e) => onChange('trigger', e.target.value)}
       >
         <MenuItem value="first_deposit">First deposit only</MenuItem>
         <MenuItem value="yearly">First deposit per calendar year</MenuItem>
@@ -107,18 +82,14 @@ const BonusTypeConfig = ({
 
       <Box>
         <label>Eligible Games</label>
-        <Stack direction="row" sx={{ gap: 1, mt: 1, flexWrap: "wrap" }}>
+        <Stack direction="row" sx={{ gap: 1, mt: 1, flexWrap: 'wrap' }}>
           {GAME_OPTIONS.map((g) => (
             <Chip
               key={g}
               label={g}
               clickable
-              color={
-                (formData.eligibleGames || []).includes(g)
-                  ? "primary"
-                  : "default"
-              }
-              onClick={() => toggleChip("eligibleGames", g)}
+              color={(formData.eligibleGames || []).includes(g) ? 'primary' : 'default'}
+              onClick={() => toggleChip('eligibleGames', g)}
             />
           ))}
         </Stack>
@@ -132,44 +103,44 @@ const BonusTypeConfig = ({
         fullWidth
         label="Trigger Deposit Number"
         size="small"
-        value={formData.depositNumber || ""}
-        onChange={(e) => onChange("depositNumber", e.target.value)}
+        value={formData.depositNumber || ''}
+        onChange={(e) => onChange('depositNumber', e.target.value)}
       />
       <TextField
         fullWidth
         label="Match Percentage"
         size="small"
-        value={formData.matchPercentage || ""}
-        onChange={(e) => onChange("matchPercentage", e.target.value)}
+        value={formData.matchPercentage || ''}
+        onChange={(e) => onChange('matchPercentage', e.target.value)}
       />
       <TextField
         fullWidth
         label="Minimum Deposit (£)"
         size="small"
-        value={formData.minDeposit || ""}
-        onChange={(e) => onChange("minDeposit", e.target.value)}
+        value={formData.minDeposit || ''}
+        onChange={(e) => onChange('minDeposit', e.target.value)}
       />
       <TextField
         fullWidth
         label="Maximum Bonus Cap (£)"
         size="small"
-        value={formData.maxCap || ""}
-        onChange={(e) => onChange("maxCap", e.target.value)}
+        value={formData.maxCap || ''}
+        onChange={(e) => onChange('maxCap', e.target.value)}
       />
       <TextField
         fullWidth
         label="Per Player Limit"
         size="small"
-        value={formData.limit || ""}
-        onChange={(e) => onChange("limit", e.target.value)}
+        value={formData.limit || ''}
+        onChange={(e) => onChange('limit', e.target.value)}
       />
       <TextField
         select
         fullWidth
         label="Calendar Period"
         size="small"
-        value={formData.period || ""}
-        onChange={(e) => onChange("period", e.target.value)}
+        value={formData.period || ''}
+        onChange={(e) => onChange('period', e.target.value)}
       >
         <MenuItem value="month">Calendar month</MenuItem>
         <MenuItem value="week">Calendar week</MenuItem>
@@ -179,8 +150,8 @@ const BonusTypeConfig = ({
         fullWidth
         label="Wagering Multiplier"
         size="small"
-        value={formData.wagering || ""}
-        onChange={(e) => onChange("wagering", e.target.value)}
+        value={formData.wagering || ''}
+        onChange={(e) => onChange('wagering', e.target.value)}
       />
     </>
   );
@@ -191,57 +162,57 @@ const BonusTypeConfig = ({
         fullWidth
         label="Number of Spins"
         size="small"
-        value={formData.spins || ""}
-        onChange={(e) => onChange("spins", e.target.value)}
+        value={formData.spins || ''}
+        onChange={(e) => onChange('spins', e.target.value)}
       />
       <TextField
         fullWidth
         label="Denomination per Spin (£)"
         size="small"
-        value={formData.denomination || ""}
-        onChange={(e) => onChange("denomination", e.target.value)}
+        value={formData.denomination || ''}
+        onChange={(e) => onChange('denomination', e.target.value)}
       />
       <TextField
         fullWidth
         label="Win Cap per Spin (£)"
         size="small"
-        value={formData.winCap || ""}
-        onChange={(e) => onChange("winCap", e.target.value)}
+        value={formData.winCap || ''}
+        onChange={(e) => onChange('winCap', e.target.value)}
       />
       <TextField
         fullWidth
         label="Total Win Cap (£)"
         size="small"
-        value={formData.totalCap || ""}
-        onChange={(e) => onChange("totalCap", e.target.value)}
+        value={formData.totalCap || ''}
+        onChange={(e) => onChange('totalCap', e.target.value)}
       />
       <TextField
         fullWidth
         multiline
         rows={3}
         label="Eligible Games (IDs)"
-        value={formData.games || ""}
-        onChange={(e) => onChange("games", e.target.value)}
+        value={formData.games || ''}
+        onChange={(e) => onChange('games', e.target.value)}
       />
       <TextField
         select
         fullWidth
         label="Wagering on Winnings"
         size="small"
-        value={formData.wageringApplies || ""}
-        onChange={(e) => onChange("wageringApplies", e.target.value)}
+        value={formData.wageringApplies || ''}
+        onChange={(e) => onChange('wageringApplies', e.target.value)}
       >
         <MenuItem value="yes">Applies</MenuItem>
         <MenuItem value="no">Does not apply</MenuItem>
       </TextField>
 
-      {formData.wageringApplies === "yes" && (
+      {formData.wageringApplies === 'yes' && (
         <TextField
           fullWidth
           label="Wagering Multiplier"
           size="small"
-          value={formData.wageringMultiplier || ""}
-          onChange={(e) => onChange("wageringMultiplier", e.target.value)}
+          value={formData.wageringMultiplier || ''}
+          onChange={(e) => onChange('wageringMultiplier', e.target.value)}
         />
       )}
     </>
@@ -253,23 +224,23 @@ const BonusTypeConfig = ({
         fullWidth
         label="Cashback Percentage"
         size="small"
-        value={formData.percentage || ""}
-        onChange={(e) => onChange("percentage", e.target.value)}
+        value={formData.percentage || ''}
+        onChange={(e) => onChange('percentage', e.target.value)}
       />
       <TextField
         fullWidth
         label="Maximum Cashback (£)"
         size="small"
-        value={formData.maxCashback || ""}
-        onChange={(e) => onChange("maxCashback", e.target.value)}
+        value={formData.maxCashback || ''}
+        onChange={(e) => onChange('maxCashback', e.target.value)}
       />
       <TextField
         select
         fullWidth
         label="Calculation Period"
         size="small"
-        value={formData.period || ""}
-        onChange={(e) => onChange("period", e.target.value)}
+        value={formData.period || ''}
+        onChange={(e) => onChange('period', e.target.value)}
       >
         <MenuItem value="daily">Daily</MenuItem>
         <MenuItem value="weekly">Weekly</MenuItem>
@@ -280,7 +251,7 @@ const BonusTypeConfig = ({
         control={
           <Switch
             checked={formData.excludeBonus || false}
-            onChange={(e) => onChange("excludeBonus", e.target.checked)}
+            onChange={(e) => onChange('excludeBonus', e.target.checked)}
           />
         }
         label="Exclude bonused funds"
@@ -290,7 +261,7 @@ const BonusTypeConfig = ({
         control={
           <Switch
             checked={formData.notify || false}
-            onChange={(e) => onChange("notify", e.target.checked)}
+            onChange={(e) => onChange('notify', e.target.checked)}
           />
         }
         label="Notify player before payout"
@@ -304,15 +275,15 @@ const BonusTypeConfig = ({
         fullWidth
         label="Match Percentage"
         size="small"
-        value={formData.match || ""}
-        onChange={(e) => onChange("match", e.target.value)}
+        value={formData.match || ''}
+        onChange={(e) => onChange('match', e.target.value)}
       />
       <TextField
         fullWidth
         label="Max Bonus Cap (£)"
         size="small"
-        value={formData.cap || ""}
-        onChange={(e) => onChange("cap", e.target.value)}
+        value={formData.cap || ''}
+        onChange={(e) => onChange('cap', e.target.value)}
       />
 
       <Box>
@@ -323,8 +294,8 @@ const BonusTypeConfig = ({
               key={d}
               label={d}
               clickable
-              color={(formData.days || []).includes(d) ? "primary" : "default"}
-              onClick={() => toggleChip("days", d)}
+              color={(formData.days || []).includes(d) ? 'primary' : 'default'}
+              onClick={() => toggleChip('days', d)}
             />
           ))}
         </Stack>
@@ -334,15 +305,15 @@ const BonusTypeConfig = ({
 
   const renderDynamic = () => {
     switch (formData.bonusType) {
-      case "WELCOME":
+      case 'WELCOME':
         return renderWelcome();
-      case "DEPOSIT":
+      case 'DEPOSIT':
         return renderDeposit();
-      case "FREE_SPINS":
+      case 'FREE_SPINS':
         return renderFreeSpins();
-      case "CASHBACK":
+      case 'CASHBACK':
         return renderCashback();
-      case "RELOAD":
+      case 'RELOAD':
         return renderReload();
       default:
         return null;
@@ -352,10 +323,10 @@ const BonusTypeConfig = ({
   return (
     <Box
       sx={{
-        display: "grid",
+        display: 'grid',
         gridTemplateColumns: {
-          xs: "1fr",
-          md: "1fr 1fr",
+          xs: '1fr',
+          md: '1fr 1fr',
         },
         gap: 3,
       }}
@@ -366,8 +337,8 @@ const BonusTypeConfig = ({
         fullWidth
         label="Bonus Type"
         size="small"
-        value={formData.bonusType || ""}
-        onChange={(e) => onChange("bonusType", e.target.value)}
+        value={formData.bonusType || ''}
+        onChange={(e) => onChange('bonusType', e.target.value)}
       >
         {BONUS_TYPES.map((b) => (
           <MenuItem key={b.value} value={b.value}>
@@ -380,28 +351,28 @@ const BonusTypeConfig = ({
         fullWidth
         label="Internal Reference ID"
         size="small"
-        value={formData.internalId || ""}
-        onChange={(e) => onChange("internalId", e.target.value)}
+        value={formData.internalId || ''}
+        onChange={(e) => onChange('internalId', e.target.value)}
       />
 
-      <Box sx={{ gridColumn: "1 / -1" }}>
+      <Box sx={{ gridColumn: '1 / -1' }}>
         <TextField
           fullWidth
           label="Display Name"
           size="small"
-          value={formData.displayName || ""}
-          onChange={(e) => onChange("displayName", e.target.value)}
+          value={formData.displayName || ''}
+          onChange={(e) => onChange('displayName', e.target.value)}
         />
       </Box>
 
       {/* DYNAMIC SECTION */}
       <Box
         sx={{
-          gridColumn: "1 / -1",
-          display: "grid",
+          gridColumn: '1 / -1',
+          display: 'grid',
           gridTemplateColumns: {
-            xs: "1fr",
-            md: "1fr 1fr",
+            xs: '1fr',
+            md: '1fr 1fr',
           },
           gap: 3,
         }}

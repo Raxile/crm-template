@@ -1,1 +1,1 @@
-const axios = "axios"
+export const axios = 'axios';

@@ -1,32 +1,22 @@
-import type { ReactNode } from "react";
+import type { ReactNode } from 'react';
 
 export type RowData = Record<string, unknown>;
 
 export type ColumnType =
-  | "avatar"
-  | "image"
-  | "file"
-  | "switch"
-  | "toggle"
-  | "chip"
-  | "badges"
-  | "currency"
-  | "date"
-  | "text";
+  | 'avatar'
+  | 'image'
+  | 'file'
+  | 'switch'
+  | 'toggle'
+  | 'chip'
+  | 'badges'
+  | 'currency'
+  | 'date'
+  | 'text';
 
-export type FileType =
-  | "image"
-  | "pdf"
-  | "text"
-  | "json"
-  | "doc"
-  | "excel"
-  | "unknown";
+export type FileType = 'image' | 'pdf' | 'text' | 'json' | 'doc' | 'excel' | 'unknown';
 
-export type TotalConfig =
-  | "sum"
-  | "count"
-  | ((data: RowData[]) => number | string);
+export type TotalConfig = 'sum' | 'count' | ((data: RowData[]) => number | string);
 
 export interface TableColumn {
   key: string;

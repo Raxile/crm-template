@@ -1,10 +1,10 @@
-"use client";
+'use client';
 
-import { memo } from "react";
-import Box from "@mui/material/Box";
-import Skeleton from "@mui/material/Skeleton";
-import type { SxProps, Theme } from "@mui/material";
-import type { ReactNode } from "react";
+import { memo } from 'react';
+import Box from '@mui/material/Box';
+import Skeleton from '@mui/material/Skeleton';
+import type { SxProps, Theme } from '@mui/material';
+import type { ReactNode } from 'react';
 
 export interface FormFieldProps {
   children: ReactNode;

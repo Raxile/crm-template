@@ -1,15 +1,15 @@
-"use client";
+'use client';
 
-import { memo, useCallback, useMemo } from "react";
-import FormControl from "@mui/material/FormControl";
-import FormLabel from "@mui/material/FormLabel";
-import FormGroup from "@mui/material/FormGroup";
-import FormControlLabel from "@mui/material/FormControlLabel";
-import FormHelperText from "@mui/material/FormHelperText";
-import Checkbox from "@mui/material/Checkbox";
-import Divider from "@mui/material/Divider";
-import { useTheme } from "@mui/material/styles";
-import type { CommonCheckboxProps, CommonCheckboxGroupProps } from "./types";
+import { memo, useCallback, useMemo } from 'react';
+import FormControl from '@mui/material/FormControl';
+import FormLabel from '@mui/material/FormLabel';
+import FormGroup from '@mui/material/FormGroup';
+import FormControlLabel from '@mui/material/FormControlLabel';
+import FormHelperText from '@mui/material/FormHelperText';
+import Checkbox from '@mui/material/Checkbox';
+import Divider from '@mui/material/Divider';
+import { useTheme } from '@mui/material/styles';
+import type { CommonCheckboxProps, CommonCheckboxGroupProps } from './types';
 
 // ── Single checkbox ───────────────────────────────────────────────────────────
 
@@ -23,7 +23,7 @@ function CommonCheckbox({
   disabled = false,
   error = false,
   helperText,
-  size = "small",
+  size = 'small',
   sx,
 }: Readonly<CommonCheckboxProps>) {
   const theme = useTheme();
@@ -32,7 +32,7 @@ function CommonCheckbox({
     (e: React.ChangeEvent<HTMLInputElement>) => {
       onChange?.(e.target.checked);
     },
-    [onChange]
+    [onChange],
   );
 
   return (
@@ -50,8 +50,8 @@ function CommonCheckbox({
         }
         label={label}
         sx={{
-          "& .MuiFormControlLabel-label": {
-            fontSize: "0.875rem",
+          '& .MuiFormControlLabel-label': {
+            fontSize: '0.875rem',
             color: theme.palette.text.primary,
           },
         }}
@@ -76,54 +76,43 @@ function CommonCheckboxGroup({
   helperText,
   showSelectAll = false,
   row = false,
-  size = "small",
+  size = 'small',
   sx,
 }: Readonly<CommonCheckboxGroupProps>) {
   const theme = useTheme();
 
   const allChecked = useMemo(
     () => options.length > 0 && options.every((o) => value.includes(o.value)),
-    [options, value]
+    [options, value],
   );
-  const someChecked = useMemo(
-    () => options.some((o) => value.includes(o.value)),
-    [options, value]
-  );
+  const someChecked = useMemo(() => options.some((o) => value.includes(o.value)), [options, value]);
 
   const handleToggle = useCallback(
     (optValue: string, checked: boolean) => {
-      const next = checked
-        ? [...value, optValue]
-        : value.filter((v) => v !== optValue);
+      const next = checked ? [...value, optValue] : value.filter((v) => v !== optValue);
       onChange?.(next);
     },
-    [value, onChange]
+    [value, onChange],
   );
 
   const handleSelectAll = useCallback(
     (e: React.ChangeEvent<HTMLInputElement>) => {
       onChange?.(e.target.checked ? options.map((o) => o.value) : []);
     },
-    [options, onChange]
+    [options, onChange],
   );
 
   return (
-    <FormControl
-      component="fieldset"
-      error={error}
-      disabled={disabled}
-      required={required}
-      sx={sx}
-    >
+    <FormControl component="fieldset" error={error} disabled={disabled} required={required} sx={sx}>
       {label && (
         <FormLabel
           component="legend"
           sx={{
-            fontSize: "0.8125rem",
+            fontSize: '0.8125rem',
             color: theme.palette.text.secondary,
             mb: 0.5,
-            "&.Mui-focused": { color: theme.palette.primary.main },
-            "&.Mui-error": { color: theme.palette.error.main },
+            '&.Mui-focused': { color: theme.palette.primary.main },
+            '&.Mui-error': { color: theme.palette.error.main },
           }}
         >
           {label}
@@ -142,11 +131,7 @@ function CommonCheckboxGroup({
                 name={`${name}-select-all`}
               />
             }
-            label={
-              <span style={{ fontWeight: 600, fontSize: "0.875rem" }}>
-                Select all
-              </span>
-            }
+            label={<span style={{ fontWeight: 600, fontSize: '0.875rem' }}>Select all</span>}
           />
           <Divider sx={{ my: 0.5 }} />
         </>
@@ -168,8 +153,8 @@ function CommonCheckboxGroup({
             }
             label={opt.label}
             sx={{
-              "& .MuiFormControlLabel-label": {
-                fontSize: "0.875rem",
+              '& .MuiFormControlLabel-label': {
+                fontSize: '0.875rem',
                 color: theme.palette.text.primary,
               },
             }}

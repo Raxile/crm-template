@@ -8,24 +8,17 @@ import {
   FormControlLabel,
   Chip,
   Stack,
-} from "@mui/material";
-import React from "react";
-import { BonusFormData } from "../../hooks/useWizardForm";
+} from '@mui/material';
+import React from 'react';
+import { type BonusFormData } from '../../hooks/useWizardForm';
 
-const ROLES = [
-  "Operator",
-  "Senior Operator",
-  "Compliance Manager",
-  "System Admin",
-];
+const ROLES = ['Operator', 'Senior Operator', 'Compliance Manager', 'System Admin'];
 
-const CHANNELS = ["Email", "SMS", "Push Notification", "In-App Message", "All"];
+const CHANNELS = ['Email', 'SMS', 'Push Notification', 'In-App Message', 'All'];
 
 const Section = ({ title }: { title: string }) => (
-  <Box sx={{ gridColumn: "1 / -1", mt: 2 }}>
-    <Typography sx={{ fontWeight: 600, mb: 1 }}>
-      {title}
-    </Typography>
+  <Box sx={{ gridColumn: '1 / -1', mt: 2 }}>
+    <Typography sx={{ fontWeight: 600, mb: 1 }}>{title}</Typography>
     <Divider />
   </Box>
 );
@@ -38,7 +31,7 @@ const Pill = ({ label, color }: { label: string; color: string }) => (
       borderRadius: 10,
       fontSize: 12,
       background: color,
-      color: "#fff",
+      color: '#fff',
     }}
   >
     {label}
@@ -55,19 +48,17 @@ const BonusLifecycleConfig = ({
   const toggleChip = (value: string) => {
     const current = formData.channels || [];
     const exists = current.includes(value);
-    const updated = exists
-      ? current.filter((v) => v !== value)
-      : [...current, value];
-    onChange("channels", updated);
+    const updated = exists ? current.filter((v) => v !== value) : [...current, value];
+    onChange('channels', updated);
   };
 
   return (
     <Box
       sx={{
-        display: "grid",
+        display: 'grid',
         gridTemplateColumns: {
-          xs: "1fr",
-          md: "1fr 1fr",
+          xs: '1fr',
+          md: '1fr 1fr',
         },
         gap: 3,
       }}
@@ -75,8 +66,8 @@ const BonusLifecycleConfig = ({
       {/* SECTION 1 */}
       <Section title="State Machine Overview" />
 
-      <Box sx={{ gridColumn: "1 / -1" }}>
-        <Stack direction="row" sx={{ gap: 1, alignItems: "center", flexWrap: "wrap" }}>
+      <Box sx={{ gridColumn: '1 / -1' }}>
+        <Stack direction="row" sx={{ gap: 1, alignItems: 'center', flexWrap: 'wrap' }}>
           <Pill label="CREATED" color="#9e9e9e" />
           <span>→</span>
           <Pill label="AWARDED" color="#1976d2" />
@@ -99,8 +90,8 @@ const BonusLifecycleConfig = ({
       <TextField
         label="Expiry Period"
         size="small"
-        value={formData.expiryDays || ""}
-        onChange={(e) => onChange("expiryDays", e.target.value)}
+        value={formData.expiryDays || ''}
+        onChange={(e) => onChange('expiryDays', e.target.value)}
         slotProps={{ input: { endAdornment: <span>days</span> } }}
         helperText="Starts from AWARDED state. Bonus auto-transitions to EXPIRED if unused."
       />
@@ -108,16 +99,16 @@ const BonusLifecycleConfig = ({
       <TextField
         label="Wagering Deadline"
         size="small"
-        value={formData.wageringDeadline || ""}
-        onChange={(e) => onChange("wageringDeadline", e.target.value)}
+        value={formData.wageringDeadline || ''}
+        onChange={(e) => onChange('wageringDeadline', e.target.value)}
         slotProps={{ input: { endAdornment: <span>days</span> } }}
       />
 
       <TextField
         label="Auto-Void After Inactivity"
         size="small"
-        value={formData.inactivityVoid || ""}
-        onChange={(e) => onChange("inactivityVoid", e.target.value)}
+        value={formData.inactivityVoid || ''}
+        onChange={(e) => onChange('inactivityVoid', e.target.value)}
         slotProps={{ input: { endAdornment: <span>days</span> } }}
       />
 
@@ -125,8 +116,8 @@ const BonusLifecycleConfig = ({
         select
         label="Clock Start Event"
         size="small"
-        value={formData.clockStart || ""}
-        onChange={(e) => onChange("clockStart", e.target.value)}
+        value={formData.clockStart || ''}
+        onChange={(e) => onChange('clockStart', e.target.value)}
       >
         <MenuItem value="awarded">Bonus awarded</MenuItem>
         <MenuItem value="bet">First bet placed</MenuItem>
@@ -136,8 +127,8 @@ const BonusLifecycleConfig = ({
       <TextField
         label="Grace Period on Expiry"
         size="small"
-        value={formData.graceHours || ""}
-        onChange={(e) => onChange("graceHours", e.target.value)}
+        value={formData.graceHours || ''}
+        onChange={(e) => onChange('graceHours', e.target.value)}
         slotProps={{ input: { endAdornment: <span>hours</span> } }}
       />
 
@@ -148,7 +139,7 @@ const BonusLifecycleConfig = ({
         control={
           <Switch
             checked={formData.logTransitions ?? true}
-            onChange={(e) => onChange("logTransitions", e.target.checked)}
+            onChange={(e) => onChange('logTransitions', e.target.checked)}
           />
         }
         label="Log all state transitions"
@@ -158,7 +149,7 @@ const BonusLifecycleConfig = ({
         control={
           <Switch
             checked={formData.logOverrides ?? true}
-            onChange={(e) => onChange("logOverrides", e.target.checked)}
+            onChange={(e) => onChange('logOverrides', e.target.checked)}
           />
         }
         label="Log operator override events"
@@ -168,7 +159,7 @@ const BonusLifecycleConfig = ({
         control={
           <Switch
             checked={formData.notifyStateChange ?? true}
-            onChange={(e) => onChange("notifyStateChange", e.target.checked)}
+            onChange={(e) => onChange('notifyStateChange', e.target.checked)}
           />
         }
         label="Send player notification on state change"
@@ -178,7 +169,7 @@ const BonusLifecycleConfig = ({
         control={
           <Switch
             checked={formData.webhookEnabled ?? false}
-            onChange={(e) => onChange("webhookEnabled", e.target.checked)}
+            onChange={(e) => onChange('webhookEnabled', e.target.checked)}
           />
         }
         label="Expose lifecycle events to webhook"
@@ -188,7 +179,7 @@ const BonusLifecycleConfig = ({
         control={
           <Switch
             checked={formData.snapshotEnabled ?? false}
-            onChange={(e) => onChange("snapshotEnabled", e.target.checked)}
+            onChange={(e) => onChange('snapshotEnabled', e.target.checked)}
           />
         }
         label="Log wagering progress snapshots"
@@ -198,8 +189,8 @@ const BonusLifecycleConfig = ({
         <TextField
           label="Snapshot Interval"
           size="small"
-          value={formData.snapshotInterval || ""}
-          onChange={(e) => onChange("snapshotInterval", e.target.value)}
+          value={formData.snapshotInterval || ''}
+          onChange={(e) => onChange('snapshotInterval', e.target.value)}
           slotProps={{ input: { endAdornment: <span>hours</span> } }}
         />
       )}
@@ -207,16 +198,16 @@ const BonusLifecycleConfig = ({
       <TextField
         label="Reason Code Namespace"
         size="small"
-        value={formData.reasonNamespace || ""}
-        onChange={(e) => onChange("reasonNamespace", e.target.value)}
+        value={formData.reasonNamespace || ''}
+        onChange={(e) => onChange('reasonNamespace', e.target.value)}
         placeholder="BONUS_LIFECYCLE"
       />
 
       <TextField
         label="Webhook Endpoint"
         size="small"
-        value={formData.webhookUrl || ""}
-        onChange={(e) => onChange("webhookUrl", e.target.value)}
+        value={formData.webhookUrl || ''}
+        onChange={(e) => onChange('webhookUrl', e.target.value)}
         placeholder="https://your-backend.com/hooks/bonus"
       />
 
@@ -224,8 +215,8 @@ const BonusLifecycleConfig = ({
         label="Webhook Secret Key"
         type="password"
         size="small"
-        value={formData.webhookSecret || ""}
-        onChange={(e) => onChange("webhookSecret", e.target.value)}
+        value={formData.webhookSecret || ''}
+        onChange={(e) => onChange('webhookSecret', e.target.value)}
         placeholder="sk_live_..."
       />
 
@@ -236,8 +227,8 @@ const BonusLifecycleConfig = ({
         select
         label="Minimum Role to VOID"
         size="small"
-        value={formData.roleVoid || ""}
-        onChange={(e) => onChange("roleVoid", e.target.value)}
+        value={formData.roleVoid || ''}
+        onChange={(e) => onChange('roleVoid', e.target.value)}
       >
         {ROLES.map((r) => (
           <MenuItem key={r} value={r}>
@@ -250,8 +241,8 @@ const BonusLifecycleConfig = ({
         select
         label="Minimum Role to FORFEIT"
         size="small"
-        value={formData.roleForfeit || ""}
-        onChange={(e) => onChange("roleForfeit", e.target.value)}
+        value={formData.roleForfeit || ''}
+        onChange={(e) => onChange('roleForfeit', e.target.value)}
       >
         {ROLES.map((r) => (
           <MenuItem key={r} value={r}>
@@ -264,8 +255,8 @@ const BonusLifecycleConfig = ({
         select
         label="Minimum Role to Extend Expiry"
         size="small"
-        value={formData.roleExtend || ""}
-        onChange={(e) => onChange("roleExtend", e.target.value)}
+        value={formData.roleExtend || ''}
+        onChange={(e) => onChange('roleExtend', e.target.value)}
       >
         {ROLES.map((r) => (
           <MenuItem key={r} value={r}>
@@ -278,8 +269,8 @@ const BonusLifecycleConfig = ({
         select
         label="Minimum Role to Reinstate Voided Bonus"
         size="small"
-        value={formData.roleReinstate || ""}
-        onChange={(e) => onChange("roleReinstate", e.target.value)}
+        value={formData.roleReinstate || ''}
+        onChange={(e) => onChange('roleReinstate', e.target.value)}
       >
         {ROLES.slice(1).map((r) => (
           <MenuItem key={r} value={r}>
@@ -292,7 +283,7 @@ const BonusLifecycleConfig = ({
         control={
           <Switch
             checked={formData.requireReason ?? true}
-            onChange={(e) => onChange("requireReason", e.target.checked)}
+            onChange={(e) => onChange('requireReason', e.target.checked)}
           />
         }
         label="Require Override Reason"
@@ -302,7 +293,7 @@ const BonusLifecycleConfig = ({
         control={
           <Switch
             checked={formData.dualApproval ?? false}
-            onChange={(e) => onChange("dualApproval", e.target.checked)}
+            onChange={(e) => onChange('dualApproval', e.target.checked)}
           />
         }
         label="Require Dual Approval for VOID"
@@ -311,8 +302,8 @@ const BonusLifecycleConfig = ({
       <TextField
         label="Max Expiry Extension"
         size="small"
-        value={formData.maxExtension || ""}
-        onChange={(e) => onChange("maxExtension", e.target.value)}
+        value={formData.maxExtension || ''}
+        onChange={(e) => onChange('maxExtension', e.target.value)}
         slotProps={{ input: { endAdornment: <span>days</span> } }}
       />
 
@@ -320,19 +311,19 @@ const BonusLifecycleConfig = ({
       <Section title="Player Notification Configuration" />
 
       {[
-        ["notifyAwarded", "Notify on AWARDED", true],
-        ["notifyActive", "Notify on ACTIVE", false],
-        ["notifyProgress", "Notify on wagering progress", false],
-        ["notifyCompleted", "Notify on COMPLETED", true],
-        ["notifyExpired", "Notify on EXPIRED", true],
-        ["notifyForfeited", "Notify on FORFEITED", true],
-        ["notifyVoided", "Notify on VOIDED", false],
+        ['notifyAwarded', 'Notify on AWARDED', true],
+        ['notifyActive', 'Notify on ACTIVE', false],
+        ['notifyProgress', 'Notify on wagering progress', false],
+        ['notifyCompleted', 'Notify on COMPLETED', true],
+        ['notifyExpired', 'Notify on EXPIRED', true],
+        ['notifyForfeited', 'Notify on FORFEITED', true],
+        ['notifyVoided', 'Notify on VOIDED', false],
       ].map(([key, label, def]) => (
         <FormControlLabel
           key={key as string}
           control={
             <Switch
-              checked={formData[key as keyof BonusFormData] as boolean ?? def}
+              checked={(formData[key as keyof BonusFormData] as boolean) ?? def}
               onChange={(e) => onChange(key as keyof BonusFormData, e.target.checked)}
             />
           }
@@ -340,17 +331,15 @@ const BonusLifecycleConfig = ({
         />
       ))}
 
-      <Box sx={{ gridColumn: "1 / -1" }}>
+      <Box sx={{ gridColumn: '1 / -1' }}>
         <Typography sx={{ mb: 1 }}>Notification Channel</Typography>
-        <Stack direction="row" sx={{ flexWrap: "wrap", gap: 1 }}>
+        <Stack direction="row" sx={{ flexWrap: 'wrap', gap: 1 }}>
           {CHANNELS.map((c) => (
             <Chip
               key={c}
               label={c}
               clickable
-              color={
-                (formData.channels || []).includes(c) ? "primary" : "default"
-              }
+              color={(formData.channels || []).includes(c) ? 'primary' : 'default'}
               onClick={() => toggleChip(c)}
             />
           ))}
@@ -360,8 +349,8 @@ const BonusLifecycleConfig = ({
       <TextField
         label="Notification Sender ID"
         size="small"
-        value={formData.senderId || ""}
-        onChange={(e) => onChange("senderId", e.target.value)}
+        value={formData.senderId || ''}
+        onChange={(e) => onChange('senderId', e.target.value)}
         placeholder="bonuses@operator.com"
       />
     </Box>

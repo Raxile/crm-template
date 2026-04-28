@@ -1,12 +1,17 @@
-"use client";
+'use client';
 
-import { memo } from "react";
-import Box from "@mui/material/Box";
-import CircularProgress from "@mui/material/CircularProgress";
-import { alpha, useTheme } from "@mui/material/styles";
-import { FormProvider, type UseFormReturn, type FieldValues, type SubmitHandler } from "react-hook-form";
-import type { SxProps, Theme } from "@mui/material";
-import type { ReactNode } from "react";
+import { memo } from 'react';
+import Box from '@mui/material/Box';
+import CircularProgress from '@mui/material/CircularProgress';
+import { alpha, useTheme } from '@mui/material/styles';
+import {
+  FormProvider,
+  type UseFormReturn,
+  type FieldValues,
+  type SubmitHandler,
+} from 'react-hook-form';
+import type { SxProps, Theme } from '@mui/material';
+import type { ReactNode } from 'react';
 
 export interface FormWrapperProps<T extends FieldValues> {
   methods: UseFormReturn<T>;
@@ -34,21 +39,21 @@ function FormWrapper<T extends FieldValues>({
         id={id}
         noValidate
         onSubmit={methods.handleSubmit(onSubmit)}
-        sx={{ position: "relative", ...sx }}
+        sx={{ position: 'relative', ...sx }}
       >
         {children}
 
         {loading && (
           <Box
             sx={{
-              position: "absolute",
+              position: 'absolute',
               inset: 0,
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "center",
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
               backgroundColor: alpha(theme.palette.background.paper, 0.65),
-              backdropFilter: "blur(2px)",
-              borderRadius: "inherit",
+              backdropFilter: 'blur(2px)',
+              borderRadius: 'inherit',
               zIndex: 10,
             }}
           >

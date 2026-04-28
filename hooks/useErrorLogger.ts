@@ -1,6 +1,6 @@
-"use client";
-// TODO we will add logger in 
-import { useCallback } from "react";
+'use client';
+// TODO we will add logger in
+import { useCallback } from 'react';
 
 export interface ErrorLogPayload {
   message: string;
@@ -24,21 +24,21 @@ export function useErrorLogger() {
       ...(context && { context }),
     };
 
-    if (process.env.NODE_ENV === "development") {
-      console.group(`[ErrorLogger]${context ? ` — ${context}` : ""}`);
-      console.error("Error:", error);
-      console.info("Payload:", payload);
+    if (process.env.NODE_ENV === 'development') {
+      console.group(`[ErrorLogger]${context ? ` — ${context}` : ''}`);
+      console.error('Error:', error);
+      console.info('Payload:', payload);
       console.groupEnd();
     } else {
       // TODO: Replace with your production error reporting service
       // e.g. Sentry.captureException(error, { extra: payload })
-      console.error("[ErrorLogger]", payload);
+      console.error('[ErrorLogger]', payload);
     }
   }, []);
 
   const logWarning = useCallback((message: string, extra?: Record<string, unknown>) => {
-    if (process.env.NODE_ENV === "development") {
-      console.warn("[ErrorLogger warning]", message, extra);
+    if (process.env.NODE_ENV === 'development') {
+      console.warn('[ErrorLogger warning]', message, extra);
     }
   }, []);
 

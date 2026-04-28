@@ -1,32 +1,19 @@
-import { Box, TextField, MenuItem } from "@mui/material";
-import React from "react";
-import { SegmentFormData } from "../../hooks/useWizardForm";
+import { Box, TextField, MenuItem } from '@mui/material';
+import React from 'react';
+import { type SegmentFormData } from '../../hooks/useWizardForm';
 
 const PURPOSE_OPTIONS = [
-  "Retention",
-  "Reactivation",
-  "Bonus Campaign",
-  "Fraud Review",
-  "VIP Upgrade",
-  "Other",
+  'Retention',
+  'Reactivation',
+  'Bonus Campaign',
+  'Fraud Review',
+  'VIP Upgrade',
+  'Other',
 ];
 
-const TEAM_OPTIONS = [
-  "CRM Team",
-  "VIP Team",
-  "Fraud Risk",
-  "Payment",
-  "Marketing",
-];
+const TEAM_OPTIONS = ['CRM Team', 'VIP Team', 'Fraud Risk', 'Payment', 'Marketing'];
 
-const PRODUCT_VERTICAL_OPTIONS = [
-  "Casino",
-  "Poker",
-  "Sports Betting",
-  "Fintech",
-  "Payment",
-  "All",
-];
+const PRODUCT_VERTICAL_OPTIONS = ['Casino', 'Poker', 'Sports Betting', 'Fintech', 'Payment', 'All'];
 
 const SegmentIdentity = ({
   formData,
@@ -38,13 +25,13 @@ const SegmentIdentity = ({
   return (
     <Box
       sx={{
-        display: "grid",
+        display: 'grid',
         gridTemplateColumns: {
-          xs: "1fr",
-          md: "1fr 1fr",
+          xs: '1fr',
+          md: '1fr 1fr',
         },
         gap: 3,
-        width: "100%",
+        width: '100%',
       }}
     >
       {/* Segment Name */}
@@ -52,8 +39,8 @@ const SegmentIdentity = ({
         <TextField
           fullWidth
           label="Segment Name"
-          value={formData.name || ""}
-          onChange={(e) => onChange("name", e.target.value)}
+          value={formData.name || ''}
+          onChange={(e) => onChange('name', e.target.value)}
           placeholder="Enter segment name"
           required
           size="small"
@@ -66,8 +53,8 @@ const SegmentIdentity = ({
           select
           fullWidth
           label="Owner / Team"
-          value={formData.owner || ""}
-          onChange={(e) => onChange("owner", e.target.value)}
+          value={formData.owner || ''}
+          onChange={(e) => onChange('owner', e.target.value)}
           size="small"
         >
           {TEAM_OPTIONS.map((option) => (
@@ -84,8 +71,8 @@ const SegmentIdentity = ({
           select
           fullWidth
           label="Purpose"
-          value={formData.purpose || ""}
-          onChange={(e) => onChange("purpose", e.target.value)}
+          value={formData.purpose || ''}
+          onChange={(e) => onChange('purpose', e.target.value)}
           size="small"
         >
           {PURPOSE_OPTIONS.map((option) => (
@@ -102,8 +89,8 @@ const SegmentIdentity = ({
           select
           fullWidth
           label="Product Vertical"
-          value={formData.productVertical || ""}
-          onChange={(e) => onChange("productVertical", e.target.value)}
+          value={formData.productVertical || ''}
+          onChange={(e) => onChange('productVertical', e.target.value)}
           size="small"
         >
           {PRODUCT_VERTICAL_OPTIONS.map((option) => (
@@ -115,12 +102,12 @@ const SegmentIdentity = ({
       </Box>
 
       {/* Description */}
-      <Box sx={{ gridColumn: "1 / -1" }}>
+      <Box sx={{ gridColumn: '1 / -1' }}>
         <TextField
           fullWidth
           label="Description / Purpose"
-          value={formData.description || ""}
-          onChange={(e) => onChange("description", e.target.value)}
+          value={formData.description || ''}
+          onChange={(e) => onChange('description', e.target.value)}
           placeholder="Describe what this segment is used for..."
           multiline
           rows={4}

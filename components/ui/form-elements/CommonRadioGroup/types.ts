@@ -1,5 +1,5 @@
-import type { ReactNode } from "react";
-import type { SxProps, Theme } from "@mui/material";
+import type { ReactNode } from 'react';
+import type { SxProps, Theme } from '@mui/material';
 
 export interface RadioOption {
   label: ReactNode;
@@ -19,6 +19,6 @@ export interface CommonRadioGroupProps {
   disabled?: boolean | undefined;
   error?: boolean | undefined;
   helperText?: string | undefined;
-  size?: "small" | "medium" | undefined;
+  size?: 'small' | 'medium' | undefined;
   sx?: SxProps<Theme> | undefined;
 }

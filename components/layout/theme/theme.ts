@@ -11,16 +11,16 @@ declare module '@mui/material/styles' {
     chartColors: string[];
     /** Semantic border tokens — use these instead of raw rgba */
     border: {
-      subtle: string;   // dividers, barely-there separators
-      default: string;  // standard UI borders — clearly visible
-      strong: string;   // hover / active / focus ring
-      focus: string;    // keyboard focus outline
+      subtle: string; // dividers, barely-there separators
+      default: string; // standard UI borders — clearly visible
+      strong: string; // hover / active / focus ring
+      focus: string; // keyboard focus outline
     };
     /** Layered surface tokens for depth hierarchy */
     surface: {
-      default: string;  // page-level background
-      raised: string;   // cards, panels
-      overlay: string;  // menus, popovers, modals
+      default: string; // page-level background
+      raised: string; // cards, panels
+      overlay: string; // menus, popovers, modals
     };
   }
   interface PaletteOptions {
@@ -57,16 +57,16 @@ const DARK = {
     elevated: '#1A2236',
   },
   surface: {
-    default: '#0F1424',   // deeper base (better contrast)
-    raised: '#1B2338',    // cards (slightly lifted)
-    overlay: '#222E48',   // modals / popovers (more elevation)
+    default: '#0F1424', // deeper base (better contrast)
+    raised: '#1B2338', // cards (slightly lifted)
+    overlay: '#222E48', // modals / popovers (more elevation)
   },
   border: {
     subtle: 'rgba(255,255,255,0.07)',
     default: 'rgba(255,255,255,0.13)',
     strong: 'rgba(255,255,255,0.24)',
   },
-  sidebar: '#0D0D0F',                        // ← changed (was #090C18)
+  sidebar: '#0D0D0F', // ← changed (was #090C18)
   header: 'rgba(12,15,29,0.80)',
   primary: { main: '#6C63FF', light: '#9D97FF', dark: '#4A43CC', contrast: '#FFFFFF' },
   secondary: { main: '#00D4AA', light: '#33DDBB', dark: '#009977', contrast: '#001A14' },
@@ -84,7 +84,7 @@ const DARK = {
   action: {
     hover: 'rgba(108,99,255,0.10)',
     selected: 'rgba(108,99,255,0.18)',
-    hoverOpacity: 0.10,
+    hoverOpacity: 0.1,
     selectedOpacity: 0.18,
     disabledOpacity: 0.36,
     focusOpacity: 0.14,
@@ -94,21 +94,21 @@ const DARK = {
 
 const LIGHT = {
   bg: {
-    default: '#E6EBF5',     // clearly darker base
-    paper: '#F4F7FF',       // main surface
-    elevated: '#DEE6FA',    // noticeable elevation
+    default: '#E6EBF5', // clearly darker base
+    paper: '#F4F7FF', // main surface
+    elevated: '#DEE6FA', // noticeable elevation
   },
   surface: {
-    default: '#E3E9F5',   // darker base (push background down)
-    raised: '#F4F7FF',    // clearly lifted cards
-    overlay: '#FBFDFF',   // brightest but NOT pure white
+    default: '#E3E9F5', // darker base (push background down)
+    raised: '#F4F7FF', // clearly lifted cards
+    overlay: '#FBFDFF', // brightest but NOT pure white
   },
   border: {
     subtle: 'rgba(17,24,39,0.10)',
     default: 'rgba(17,24,39,0.18)',
     strong: 'rgba(17,24,39,0.28)',
   },
-  sidebar: '#DCE3F5',       // now clearly different from bg
+  sidebar: '#DCE3F5', // now clearly different from bg
   header: 'rgba(244,247,255,0.85)',
 
   primary: { main: '#5B54E8', light: '#8B86EF', dark: '#3A34C4', contrast: '#FFFFFF' },
@@ -120,7 +120,7 @@ const LIGHT = {
   info: { main: '#0288D1', light: '#35A4DC', dark: '#01579B', contrast: '#FFFFFF' },
 
   text: {
-    primary: '#0B1220',     // stronger contrast
+    primary: '#0B1220', // stronger contrast
     secondary: '#4E5D7A',
     disabled: '#9AA6C0',
   },
@@ -132,11 +132,11 @@ const LIGHT = {
   action: {
     hover: 'rgba(91,84,232,0.10)',
     selected: 'rgba(91,84,232,0.18)',
-    hoverOpacity: 0.10,
+    hoverOpacity: 0.1,
     selectedOpacity: 0.18,
     disabledOpacity: 0.36,
     focusOpacity: 0.12,
-    activatedOpacity: 0.20,
+    activatedOpacity: 0.2,
   },
 } as const;
 
@@ -210,8 +210,19 @@ export function getDesignTokens(mode: PaletteMode): ThemeOptions {
       body2: { fontSize: '0.813rem', lineHeight: 1.6 },
 
       caption: { fontSize: '0.75rem', lineHeight: 1.5, letterSpacing: '0.02em' },
-      overline: { fontSize: '0.688rem', fontWeight: 600, lineHeight: 1.5, letterSpacing: '0.08em', textTransform: 'uppercase' },
-      button: { fontSize: '0.875rem', fontWeight: 600, textTransform: 'none', letterSpacing: '0.01em' },
+      overline: {
+        fontSize: '0.688rem',
+        fontWeight: 600,
+        lineHeight: 1.5,
+        letterSpacing: '0.08em',
+        textTransform: 'uppercase',
+      },
+      button: {
+        fontSize: '0.875rem',
+        fontWeight: 600,
+        textTransform: 'none',
+        letterSpacing: '0.01em',
+      },
     },
 
     // ─── Shape ────────────────────────────────────────────────────────────────
@@ -235,7 +246,6 @@ export function getDesignTokens(mode: PaletteMode): ThemeOptions {
     // ─── Component Overrides ──────────────────────────────────────────────────
 
     components: {
-
       // ── MuiCssBaseline ───────────────────────────────────────────────────
       MuiCssBaseline: {
         styleOverrides: {
@@ -331,9 +341,8 @@ export function getDesignTokens(mode: PaletteMode): ThemeOptions {
             background: t.bg.paper,
           },
           elevation1: {
-            boxShadow: mode === 'dark'
-              ? '0 2px 12px rgba(0,0,0,0.55)'
-              : '0 2px 12px rgba(17,24,39,0.09)',
+            boxShadow:
+              mode === 'dark' ? '0 2px 12px rgba(0,0,0,0.55)' : '0 2px 12px rgba(17,24,39,0.09)',
           },
         },
       },
@@ -438,22 +447,26 @@ export function getDesignTokens(mode: PaletteMode): ThemeOptions {
             fontWeight: 600,
             fontSize: '0.75rem',
             height: 26,
-            ...(ownerState.color === 'success' && ownerState.variant === 'filled' && {
-              backgroundColor: alpha(theme.palette.success.main, 0.14),
-              color: theme.palette.success.main,
-            }),
-            ...(ownerState.color === 'error' && ownerState.variant === 'filled' && {
-              backgroundColor: alpha(theme.palette.error.main, 0.14),
-              color: theme.palette.error.main,
-            }),
-            ...(ownerState.color === 'warning' && ownerState.variant === 'filled' && {
-              backgroundColor: alpha(theme.palette.warning.main, 0.14),
-              color: theme.palette.warning.main,
-            }),
-            ...(ownerState.color === 'info' && ownerState.variant === 'filled' && {
-              backgroundColor: alpha(theme.palette.info.main, 0.14),
-              color: theme.palette.info.main,
-            }),
+            ...(ownerState.color === 'success' &&
+              ownerState.variant === 'filled' && {
+                backgroundColor: alpha(theme.palette.success.main, 0.14),
+                color: theme.palette.success.main,
+              }),
+            ...(ownerState.color === 'error' &&
+              ownerState.variant === 'filled' && {
+                backgroundColor: alpha(theme.palette.error.main, 0.14),
+                color: theme.palette.error.main,
+              }),
+            ...(ownerState.color === 'warning' &&
+              ownerState.variant === 'filled' && {
+                backgroundColor: alpha(theme.palette.warning.main, 0.14),
+                color: theme.palette.warning.main,
+              }),
+            ...(ownerState.color === 'info' &&
+              ownerState.variant === 'filled' && {
+                backgroundColor: alpha(theme.palette.info.main, 0.14),
+                color: theme.palette.info.main,
+              }),
           }),
         },
       },
@@ -471,9 +484,8 @@ export function getDesignTokens(mode: PaletteMode): ThemeOptions {
             borderRadius: 6,
             padding: '6px 10px',
             border: `1px solid ${t.border.default}`,
-            boxShadow: mode === 'dark'
-              ? '0 4px 16px rgba(0,0,0,0.55)'
-              : '0 4px 16px rgba(17,24,39,0.14)',
+            boxShadow:
+              mode === 'dark' ? '0 4px 16px rgba(0,0,0,0.55)' : '0 4px 16px rgba(17,24,39,0.14)',
           },
           arrow: {
             color: mode === 'dark' ? t.surface.overlay : '#1A202C',
@@ -501,7 +513,7 @@ export function getDesignTokens(mode: PaletteMode): ThemeOptions {
             '&.Mui-selected': {
               backgroundColor: alpha(theme.palette.primary.main, 0.14),
               color: theme.palette.primary.main,
-              '&:hover': { backgroundColor: alpha(theme.palette.primary.main, 0.20) },
+              '&:hover': { backgroundColor: alpha(theme.palette.primary.main, 0.2) },
               '& .MuiListItemIcon-root': { color: theme.palette.primary.main },
             },
           }),
@@ -545,9 +557,10 @@ export function getDesignTokens(mode: PaletteMode): ThemeOptions {
             border: `1px solid ${t.border.default}`,
             backgroundImage: 'none',
             backgroundColor: t.surface.overlay,
-            boxShadow: mode === 'dark'
-              ? '0 8px 32px rgba(0,0,0,0.70), 0 2px 8px rgba(0,0,0,0.45)'
-              : '0 8px 32px rgba(17,24,39,0.14), 0 2px 8px rgba(17,24,39,0.07)',
+            boxShadow:
+              mode === 'dark'
+                ? '0 8px 32px rgba(0,0,0,0.70), 0 2px 8px rgba(0,0,0,0.45)'
+                : '0 8px 32px rgba(17,24,39,0.14), 0 2px 8px rgba(17,24,39,0.07)',
           },
         },
       },
@@ -637,22 +650,26 @@ export function getDesignTokens(mode: PaletteMode): ThemeOptions {
           root: ({ ownerState, theme }) => ({
             borderRadius: 10,
             fontSize: '0.875rem',
-            ...(ownerState.variant === 'standard' && ownerState.color === 'success' && {
-              backgroundColor: alpha(theme.palette.success.main, 0.10),
-              border: `1px solid ${alpha(theme.palette.success.main, 0.28)}`,
-            }),
-            ...(ownerState.variant === 'standard' && ownerState.color === 'error' && {
-              backgroundColor: alpha(theme.palette.error.main, 0.10),
-              border: `1px solid ${alpha(theme.palette.error.main, 0.28)}`,
-            }),
-            ...(ownerState.variant === 'standard' && ownerState.color === 'warning' && {
-              backgroundColor: alpha(theme.palette.warning.main, 0.10),
-              border: `1px solid ${alpha(theme.palette.warning.main, 0.28)}`,
-            }),
-            ...(ownerState.variant === 'standard' && ownerState.color === 'info' && {
-              backgroundColor: alpha(theme.palette.info.main, 0.10),
-              border: `1px solid ${alpha(theme.palette.info.main, 0.28)}`,
-            }),
+            ...(ownerState.variant === 'standard' &&
+              ownerState.color === 'success' && {
+                backgroundColor: alpha(theme.palette.success.main, 0.1),
+                border: `1px solid ${alpha(theme.palette.success.main, 0.28)}`,
+              }),
+            ...(ownerState.variant === 'standard' &&
+              ownerState.color === 'error' && {
+                backgroundColor: alpha(theme.palette.error.main, 0.1),
+                border: `1px solid ${alpha(theme.palette.error.main, 0.28)}`,
+              }),
+            ...(ownerState.variant === 'standard' &&
+              ownerState.color === 'warning' && {
+                backgroundColor: alpha(theme.palette.warning.main, 0.1),
+                border: `1px solid ${alpha(theme.palette.warning.main, 0.28)}`,
+              }),
+            ...(ownerState.variant === 'standard' &&
+              ownerState.color === 'info' && {
+                backgroundColor: alpha(theme.palette.info.main, 0.1),
+                border: `1px solid ${alpha(theme.palette.info.main, 0.28)}`,
+              }),
           }),
         },
       },
@@ -664,13 +681,11 @@ export function getDesignTokens(mode: PaletteMode): ThemeOptions {
             border: `1px solid ${t.border.default}`,
             backgroundImage: 'none',
             backgroundColor: t.surface.overlay,
-            boxShadow: mode === 'dark'
-              ? '0 8px 32px rgba(0,0,0,0.70)'
-              : '0 8px 32px rgba(17,24,39,0.14)',
+            boxShadow:
+              mode === 'dark' ? '0 8px 32px rgba(0,0,0,0.70)' : '0 8px 32px rgba(17,24,39,0.14)',
           },
         },
       },
-
     },
   };
 }

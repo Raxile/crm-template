@@ -276,7 +276,8 @@ export const STEP_3_RULE_BASED_FIELDS: WizardField[] = [
     label: 'Responsible gambling flag',
     type: 'select',
     placeholder: 'Filter by RG status',
-    description: 'Quickly exclude or target players with an active responsible gambling restriction.',
+    description:
+      'Quickly exclude or target players with an active responsible gambling restriction.',
     options: [
       { label: 'Any', value: '' },
       { label: 'None', value: 'none' },
@@ -387,7 +388,8 @@ export const STEP_3_DYNAMIC_FIELDS: WizardField[] = [
     type: 'number',
     required: true,
     placeholder: 'e.g. 60',
-    description: 'The numeric cutoff used with the selected operator to evaluate the trigger metric.',
+    description:
+      'The numeric cutoff used with the selected operator to evaluate the trigger metric.',
   },
   {
     name: 'cooldown_minutes',
@@ -402,7 +404,8 @@ export const STEP_3_DYNAMIC_FIELDS: WizardField[] = [
     type: 'select',
     required: true,
     placeholder: 'When should a player enter?',
-    description: 'Defines how quickly or how many events are required before a player is added to this segment.',
+    description:
+      'Defines how quickly or how many events are required before a player is added to this segment.',
     options: [
       { label: 'Immediately', value: 'immediately' },
       { label: 'After N events', value: 'after_n_events' },
@@ -441,7 +444,8 @@ export const STEP_3_AI_FIELDS: WizardField[] = [
     label: 'AI model',
     type: 'radio',
     required: true,
-    description: 'Select the predictive model that determines segment membership. Each model is retrained nightly on the full player dataset.',
+    description:
+      'Select the predictive model that determines segment membership. Each model is retrained nightly on the full player dataset.',
     options: [
       {
         label: 'High-value predictor',
@@ -474,7 +478,8 @@ export const STEP_3_AI_FIELDS: WizardField[] = [
     label: 'Score threshold override',
     type: 'number',
     placeholder: 'Leave blank for model default',
-    description: "Override the model's default inclusion threshold. Set between 0–100; higher values produce a tighter, more precise cohort.",
+    description:
+      "Override the model's default inclusion threshold. Set between 0–100; higher values produce a tighter, more precise cohort.",
     validation: { min: 0, max: 100, message: 'Threshold must be between 0 and 100.' },
   },
   {
@@ -483,7 +488,8 @@ export const STEP_3_AI_FIELDS: WizardField[] = [
     type: 'select',
     required: true,
     placeholder: 'Select data lookback period',
-    description: 'Historical window used to calculate model scores. Longer windows improve accuracy but may miss recent behavioural shifts.',
+    description:
+      'Historical window used to calculate model scores. Longer windows improve accuracy but may miss recent behavioural shifts.',
     options: [
       { label: '14 days', value: '14d' },
       { label: '30 days', value: '30d' },
@@ -496,7 +502,8 @@ export const STEP_3_AI_FIELDS: WizardField[] = [
     name: 'min_data_points',
     label: 'Minimum data points',
     type: 'number',
-    description: 'Minimum number of player events required for model scoring. Players below this threshold are excluded from the segment.',
+    description:
+      'Minimum number of player events required for model scoring. Players below this threshold are excluded from the segment.',
     defaultValue: 10,
   },
   {
@@ -504,14 +511,16 @@ export const STEP_3_AI_FIELDS: WizardField[] = [
     label: 'Exclude new players',
     type: 'toggle',
     defaultValue: false,
-    description: 'Exclude players registered less than 30 days ago. Recommended for LTV and churn models that require established behavioural history.',
+    description:
+      'Exclude players registered less than 30 days ago. Recommended for LTV and churn models that require established behavioural history.',
   },
   {
     name: 'confidence_threshold',
     label: 'Confidence threshold',
     type: 'number',
     placeholder: 'e.g. 75',
-    description: 'Minimum model confidence score (0–100). Players must meet this confidence level to be included in the segment.',
+    description:
+      'Minimum model confidence score (0–100). Players must meet this confidence level to be included in the segment.',
     validation: { min: 0, max: 100, message: 'Confidence threshold must be between 0 and 100.' },
   },
 ];

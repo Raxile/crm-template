@@ -1,6 +1,6 @@
-"use client";
+'use client';
 
-import { useState, useCallback, useEffect, useRef } from "react";
+import { useState, useCallback, useEffect, useRef } from 'react';
 import {
   AppBar,
   Toolbar,
@@ -17,17 +17,17 @@ import {
   Tooltip,
   alpha,
   useTheme,
-} from "@mui/material";
-import SearchIcon from "@mui/icons-material/Search";
-import NotificationsIcon from "@mui/icons-material/Notifications";
-import DarkModeIcon from "@mui/icons-material/DarkMode";
-import LightModeIcon from "@mui/icons-material/LightMode";
-import AutoAwesomeIcon from "@mui/icons-material/AutoAwesome";
-import PersonIcon from "@mui/icons-material/Person";
-import SettingsIcon from "@mui/icons-material/Settings";
-import LogoutIcon from "@mui/icons-material/Logout";
-import KeyboardArrowDownIcon from "@mui/icons-material/KeyboardArrowDown";
-import { useColorMode } from "../theme/ThemeRegistry";
+} from '@mui/material';
+import SearchIcon from '@mui/icons-material/Search';
+import NotificationsIcon from '@mui/icons-material/Notifications';
+import DarkModeIcon from '@mui/icons-material/DarkMode';
+import LightModeIcon from '@mui/icons-material/LightMode';
+import AutoAwesomeIcon from '@mui/icons-material/AutoAwesome';
+import PersonIcon from '@mui/icons-material/Person';
+import SettingsIcon from '@mui/icons-material/Settings';
+import LogoutIcon from '@mui/icons-material/Logout';
+import KeyboardArrowDownIcon from '@mui/icons-material/KeyboardArrowDown';
+import { useColorMode } from '../theme/ThemeRegistry';
 
 // ─── Types ────────────────────────────────────────────────────────────────────
 
@@ -53,12 +53,10 @@ interface UserMenuProps {
 const HEADER_HEIGHT = 64;
 
 const MOCK_USER: UserInfo = {
-  name: "Alex Rivera",
-  email: "alex@dashboard.io",
+  name: 'Alex Rivera',
+  email: 'alex@dashboard.io',
   notificationCount: 7,
 };
-
-
 
 // ─── Search Bar ───────────────────────────────────────────────────────────────
 
@@ -66,33 +64,28 @@ function SearchBar() {
   const theme = useTheme();
   const [focused, setFocused] = useState(false);
   const inputRef = useRef<HTMLInputElement>(null);
-  const isDark = theme.palette.mode === "dark";
+  const isDark = theme.palette.mode === 'dark';
 
-  const idleBorderColor = isDark ? "rgba(255,255,255,0.08)" : "rgba(0,0,0,0.09)";
+  const idleBorderColor = isDark ? 'rgba(255,255,255,0.08)' : 'rgba(0,0,0,0.09)';
   const borderColor = focused ? theme.palette.primary.main : idleBorderColor;
 
-  const idleBgColor = isDark ? "rgba(255,255,255,0.03)" : "rgba(0,0,0,0.03)";
-  const bgColor = focused ? alpha(theme.palette.primary.main, 0.06) : idleBgColor;
-
   const handleKeyDown = useCallback((e: React.KeyboardEvent) => {
-    if (e.key === "Escape") inputRef.current?.blur();
+    if (e.key === 'Escape') inputRef.current?.blur();
   }, []);
 
   return (
     <Box
       sx={{
-        position: "relative",
-        display: "flex",
-        alignItems: "center",
+        position: 'relative',
+        display: 'flex',
+        alignItems: 'center',
         width: { xs: 160, sm: 240, md: 320 },
-        borderRadius: "10px",
-        border: "1px solid",
+        borderRadius: '10px',
+        border: '1px solid',
         borderColor,
-        backgroundColor: "surface.overlay",
-        transition: "all 0.22s ease",
-        boxShadow: focused
-          ? `0 0 0 3px ${alpha(theme.palette.primary.main, 0.12)}`
-          : "none",
+        backgroundColor: 'surface.overlay',
+        transition: 'all 0.22s ease',
+        boxShadow: focused ? `0 0 0 3px ${alpha(theme.palette.primary.main, 0.12)}` : 'none',
         px: 1.5,
         gap: 1,
       }}
@@ -100,8 +93,8 @@ function SearchBar() {
       <SearchIcon
         sx={{
           fontSize: 18,
-          color: "text.secondary",
-          transition: "color 0.2s ease",
+          color: 'text.secondary',
+          transition: 'color 0.2s ease',
           flexShrink: 0,
         }}
       />
@@ -111,14 +104,14 @@ function SearchBar() {
         onFocus={() => setFocused(true)}
         onBlur={() => setFocused(false)}
         onKeyDown={handleKeyDown}
-        inputProps={{ "aria-label": "search" }}
+        inputProps={{ 'aria-label': 'search' }}
         sx={{
           flex: 1,
-          "& .MuiInputBase-input": {
+          '& .MuiInputBase-input': {
             py: 0.85,
-            fontSize: "0.875rem",
-            color: "text.primary",
-            "&::placeholder": { color: "text.secondary", opacity: 1 },
+            fontSize: '0.875rem',
+            color: 'text.primary',
+            '&::placeholder': { color: 'text.secondary', opacity: 1 },
           },
         }}
       />
@@ -126,27 +119,27 @@ function SearchBar() {
       {/* Keyboard shortcut hint */}
       <Box
         sx={{
-          display: { xs: "none", md: "flex" },
-          alignItems: "center",
+          display: { xs: 'none', md: 'flex' },
+          alignItems: 'center',
           gap: 0.3,
           opacity: focused ? 0 : 0.45,
-          transition: "opacity 0.2s ease",
+          transition: 'opacity 0.2s ease',
           flexShrink: 0,
         }}
       >
-        {["⌘", "K"].map((key) => (
+        {['⌘', 'K'].map((key) => (
           <Box
             key={key}
             sx={{
               px: 0.6,
               py: 0.1,
-              borderRadius: "4px",
-              border: "1px solid",
-              borderColor: "divider",
-              fontSize: "0.65rem",
+              borderRadius: '4px',
+              border: '1px solid',
+              borderColor: 'divider',
+              fontSize: '0.65rem',
               lineHeight: 1.6,
-              color: "text.secondary",
-              fontFamily: "monospace",
+              color: 'text.secondary',
+              fontFamily: 'monospace',
             }}
           >
             {key}
@@ -161,7 +154,7 @@ function SearchBar() {
 
 function ActionButton({ label, onClick, children, pulse = false }: Readonly<ActionButtonProps>) {
   const theme = useTheme();
-  const isDark = theme.palette.mode === "dark";
+  const isDark = theme.palette.mode === 'dark';
 
   return (
     <Tooltip title={label} arrow>
@@ -172,34 +165,34 @@ function ActionButton({ label, onClick, children, pulse = false }: Readonly<Acti
         sx={{
           width: 36,
           height: 36,
-          borderRadius: "9px",
-          border: "1px solid",
-          borderColor: isDark ? "rgba(255,255,255,0.07)" : "rgba(0,0,0,0.08)",
-          color: "text.secondary",
-          backgroundColor: "surface.overlay",
-          transition: "all 0.2s ease",
-          position: "relative",
-          "&:hover": {
-            color: "primary.main",
+          borderRadius: '9px',
+          border: '1px solid',
+          borderColor: isDark ? 'rgba(255,255,255,0.07)' : 'rgba(0,0,0,0.08)',
+          color: 'text.secondary',
+          backgroundColor: 'surface.overlay',
+          transition: 'all 0.2s ease',
+          position: 'relative',
+          '&:hover': {
+            color: 'primary.main',
             borderColor: alpha(theme.palette.primary.main, 0.35),
             backgroundColor: alpha(theme.palette.background.paper, 0.9),
-            transform: "translateY(-1px)",
+            transform: 'translateY(-1px)',
             boxShadow: `0 4px 12px ${alpha(theme.palette.primary.main, 0.2)}`,
           },
-          "&:active": { transform: "translateY(0px)" },
+          '&:active': { transform: 'translateY(0px)' },
           ...(pulse && {
-            "&::after": {
+            '&::after': {
               content: '""',
-              position: "absolute",
+              position: 'absolute',
               inset: -2,
-              borderRadius: "11px",
+              borderRadius: '11px',
               border: `2px solid ${alpha(theme.palette.primary.main, 0.4)}`,
-              animation: "pulseRing 2s ease-out infinite",
+              animation: 'pulseRing 2s ease-out infinite',
             },
-            "@keyframes pulseRing": {
-              "0%": { transform: "scale(1)", opacity: 0.7 },
-              "70%": { transform: "scale(1.15)", opacity: 0 },
-              "100%": { transform: "scale(1.15)", opacity: 0 },
+            '@keyframes pulseRing': {
+              '0%': { transform: 'scale(1)', opacity: 0.7 },
+              '70%': { transform: 'scale(1.15)', opacity: 0 },
+              '100%': { transform: 'scale(1.15)', opacity: 0 },
             },
           }),
         }}
@@ -217,8 +210,6 @@ function CoolFeatureButton() {
   const [hovered, setHovered] = useState(false);
 
   const borderColor = alpha(theme.palette.primary.main, hovered ? 0.6 : 0.25);
-  const bgStart = alpha(theme.palette.primary.main, hovered ? 0.18 : 0.08);
-  const bgEnd = alpha(theme.palette.secondary.main, hovered ? 0.12 : 0.05);
 
   return (
     <Tooltip title="AI Insights" arrow>
@@ -228,23 +219,21 @@ function CoolFeatureButton() {
         onMouseEnter={() => setHovered(true)}
         onMouseLeave={() => setHovered(false)}
         sx={{
-          display: "flex",
-          alignItems: "center",
+          display: 'flex',
+          alignItems: 'center',
           gap: 0.75,
           px: 1.5,
           height: 36,
-          borderRadius: "9px",
-          border: "1px solid",
+          borderRadius: '9px',
+          border: '1px solid',
           borderColor,
-          backgroundColor: "surface.overlay",
-          cursor: "pointer",
-          transition: "all 0.25s ease",
-          transform: hovered ? "translateY(-1px)" : "none",
-          boxShadow: hovered
-            ? `0 4px 16px ${alpha(theme.palette.primary.main, 0.28)}`
-            : "none",
-          outline: "none",
-          "&:focus-visible": {
+          backgroundColor: 'surface.overlay',
+          cursor: 'pointer',
+          transition: 'all 0.25s ease',
+          transform: hovered ? 'translateY(-1px)' : 'none',
+          boxShadow: hovered ? `0 4px 16px ${alpha(theme.palette.primary.main, 0.28)}` : 'none',
+          outline: 'none',
+          '&:focus-visible': {
             outline: `2px solid ${theme.palette.primary.main}`,
             outlineOffset: 2,
           },
@@ -253,22 +242,22 @@ function CoolFeatureButton() {
         <AutoAwesomeIcon
           sx={{
             fontSize: 15,
-            color: "primary.main",
-            transition: "transform 0.3s ease",
-            transform: hovered ? "rotate(20deg) scale(1.15)" : "none",
+            color: 'primary.main',
+            transition: 'transform 0.3s ease',
+            transform: hovered ? 'rotate(20deg) scale(1.15)' : 'none',
           }}
         />
         <Typography
           variant="caption"
           sx={{
             fontWeight: 600,
-            fontSize: "0.775rem",
+            fontSize: '0.775rem',
             background: `linear-gradient(90deg, ${theme.palette.primary.main}, ${theme.palette.secondary.main})`,
-            WebkitBackgroundClip: "text",
-            WebkitTextFillColor: "transparent",
-            backgroundClip: "text",
-            display: { xs: "none", lg: "block" },
-            whiteSpace: "nowrap",
+            WebkitBackgroundClip: 'text',
+            WebkitTextFillColor: 'transparent',
+            backgroundClip: 'text',
+            display: { xs: 'none', lg: 'block' },
+            whiteSpace: 'nowrap',
           }}
         >
           AI Insights
@@ -281,15 +270,15 @@ function CoolFeatureButton() {
 // ─── User Menu ────────────────────────────────────────────────────────────────
 
 const MENU_ITEMS = [
-  { label: "Profile", icon: <PersonIcon fontSize="small" /> },
-  { label: "Settings", icon: <SettingsIcon fontSize="small" /> },
+  { label: 'Profile', icon: <PersonIcon fontSize="small" /> },
+  { label: 'Settings', icon: <SettingsIcon fontSize="small" /> },
 ] as const;
 
 function UserMenu({ user }: Readonly<UserMenuProps>) {
   const theme = useTheme();
   const [anchor, setAnchor] = useState<HTMLElement | null>(null);
   const open = Boolean(anchor);
-  const isDark = theme.palette.mode === "dark";
+  const isDark = theme.palette.mode === 'dark';
 
   const handleOpen = useCallback((e: React.MouseEvent<HTMLElement>) => {
     setAnchor(e.currentTarget);
@@ -297,46 +286,41 @@ function UserMenu({ user }: Readonly<UserMenuProps>) {
 
   const handleClose = useCallback(() => setAnchor(null), []);
 
-  const idleTriggerBorder = isDark ? "rgba(255,255,255,0.08)" : "rgba(0,0,0,0.09)";
+  const idleTriggerBorder = isDark ? 'rgba(255,255,255,0.08)' : 'rgba(0,0,0,0.09)';
   const triggerBorderColor = open ? alpha(theme.palette.primary.main, 0.35) : idleTriggerBorder;
 
-  const triggerBg = open ? alpha(theme.palette.primary.main, 0.07) : "transparent";
-
-  const menuBg = isDark ? "#0E1228" : "#fff";
-  const menuShadow = isDark
-    ? "0 8px 32px rgba(0,0,0,0.7)"
-    : "0 8px 32px rgba(0,0,0,0.12)";
+  const menuShadow = isDark ? '0 8px 32px rgba(0,0,0,0.7)' : '0 8px 32px rgba(0,0,0,0.12)';
 
   return (
     <>
       <Box
         onClick={handleOpen}
-        aria-controls={open ? "user-menu" : undefined}
+        aria-controls={open ? 'user-menu' : undefined}
         aria-haspopup="true"
-        aria-expanded={open ? "true" : undefined}
+        aria-expanded={open ? 'true' : undefined}
         role="button"
         tabIndex={0}
         onKeyDown={(e) => {
-          if (e.key === "Enter") handleOpen(e as unknown as React.MouseEvent<HTMLElement>);
+          if (e.key === 'Enter') handleOpen(e as unknown as React.MouseEvent<HTMLElement>);
         }}
         sx={{
-          display: "flex",
-          alignItems: "center",
+          display: 'flex',
+          alignItems: 'center',
           gap: 0.75,
           pl: 0.5,
           pr: 1,
           py: 0.5,
-          borderRadius: "10px",
-          border: "1px solid",
+          borderRadius: '10px',
+          border: '1px solid',
           borderColor: triggerBorderColor,
-          backgroundColor: "surface.overlay",
-          cursor: "pointer",
-          transition: "all 0.2s ease",
-          "&:hover": {
+          backgroundColor: 'surface.overlay',
+          cursor: 'pointer',
+          transition: 'all 0.2s ease',
+          '&:hover': {
             borderColor: alpha(theme.palette.primary.main, 0.3),
-            backgroundColor: alpha(theme.palette.background.paper, 0.90),
+            backgroundColor: alpha(theme.palette.background.paper, 0.9),
           },
-          "&:focus-visible": {
+          '&:focus-visible': {
             outline: `2px solid ${theme.palette.primary.main}`,
             outlineOffset: 2,
           },
@@ -346,7 +330,7 @@ function UserMenu({ user }: Readonly<UserMenuProps>) {
           sx={{
             width: 28,
             height: 28,
-            fontSize: "0.75rem",
+            fontSize: '0.75rem',
             fontWeight: 700,
             background: `linear-gradient(135deg, ${theme.palette.primary.main}, ${theme.palette.secondary.main})`,
             boxShadow: `0 0 8px ${alpha(theme.palette.primary.main, 0.4)}`,
@@ -355,16 +339,16 @@ function UserMenu({ user }: Readonly<UserMenuProps>) {
           {user.name.charAt(0)}
         </Avatar>
 
-        <Box sx={{ display: { xs: "none", md: "block" } }}>
+        <Box sx={{ display: { xs: 'none', md: 'block' } }}>
           <Typography
             variant="body2"
-            sx={{ fontWeight: 600, fontSize: "0.8rem", lineHeight: 1.2, color: "text.primary" }}
+            sx={{ fontWeight: 600, fontSize: '0.8rem', lineHeight: 1.2, color: 'text.primary' }}
           >
             {user.name}
           </Typography>
           <Typography
             variant="caption"
-            sx={{ color: "text.secondary", fontSize: "0.68rem", lineHeight: 1 }}
+            sx={{ color: 'text.secondary', fontSize: '0.68rem', lineHeight: 1 }}
           >
             Admin
           </Typography>
@@ -373,10 +357,10 @@ function UserMenu({ user }: Readonly<UserMenuProps>) {
         <KeyboardArrowDownIcon
           sx={{
             fontSize: 16,
-            color: "text.secondary",
-            transition: "transform 0.2s ease",
-            transform: open ? "rotate(180deg)" : "none",
-            display: { xs: "none", md: "block" },
+            color: 'text.secondary',
+            transition: 'transform 0.2s ease',
+            transform: open ? 'rotate(180deg)' : 'none',
+            display: { xs: 'none', md: 'block' },
           }}
         />
       </Box>
@@ -387,28 +371,28 @@ function UserMenu({ user }: Readonly<UserMenuProps>) {
         open={open}
         onClose={handleClose}
         onClick={handleClose}
-        transformOrigin={{ horizontal: "right", vertical: "top" }}
-        anchorOrigin={{ horizontal: "right", vertical: "bottom" }}
+        transformOrigin={{ horizontal: 'right', vertical: 'top' }}
+        anchorOrigin={{ horizontal: 'right', vertical: 'bottom' }}
         slotProps={{
           paper: {
             elevation: 0,
             sx: {
               mt: 1,
               minWidth: 220,
-              borderRadius: "12px",
-              border: "1px solid",
-              borderColor: isDark ? "rgba(255,255,255,0.08)" : "rgba(0,0,0,0.09)",
-              backgroundColor: "background.paper",
-              backgroundImage: "none",
+              borderRadius: '12px',
+              border: '1px solid',
+              borderColor: isDark ? 'rgba(255,255,255,0.08)' : 'rgba(0,0,0,0.09)',
+              backgroundColor: 'background.paper',
+              backgroundImage: 'none',
               boxShadow: menuShadow,
-              overflow: "hidden",
+              overflow: 'hidden',
             },
           },
         }}
       >
         {/* User info header */}
-        <Box sx={{ px: 2, py: 1.5, borderBottom: "1px solid", borderColor: "divider" }}>
-          <Box sx={{ display: "flex", alignItems: "center", gap: 1.5 }}>
+        <Box sx={{ px: 2, py: 1.5, borderBottom: '1px solid', borderColor: 'divider' }}>
+          <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.5 }}>
             <Avatar
               sx={{
                 width: 38,
@@ -420,10 +404,10 @@ function UserMenu({ user }: Readonly<UserMenuProps>) {
               {user.name.charAt(0)}
             </Avatar>
             <Box>
-              <Typography variant="body2" sx={{ fontWeight: 600, fontSize: "0.875rem" }}>
+              <Typography variant="body2" sx={{ fontWeight: 600, fontSize: '0.875rem' }}>
                 {user.name}
               </Typography>
-              <Typography variant="caption" sx={{ color: "text.secondary", fontSize: "0.75rem" }}>
+              <Typography variant="caption" sx={{ color: 'text.secondary', fontSize: '0.75rem' }}>
                 {user.email}
               </Typography>
             </Box>
@@ -437,44 +421,42 @@ function UserMenu({ user }: Readonly<UserMenuProps>) {
               key={label}
               sx={{
                 mx: 0.75,
-                borderRadius: "8px",
+                borderRadius: '8px',
                 gap: 1.25,
                 py: 1,
-                fontSize: "0.875rem",
-                color: "text.primary",
-                "&:hover": {
-                  backgroundColor: alpha(theme.palette.surface.overlay, 0.90),
-                  color: "primary.main",
-                  "& .MuiListItemIcon-root": { color: "primary.main" },
+                fontSize: '0.875rem',
+                color: 'text.primary',
+                '&:hover': {
+                  backgroundColor: alpha(theme.palette.surface.overlay, 0.9),
+                  color: 'primary.main',
+                  '& .MuiListItemIcon-root': { color: 'primary.main' },
                 },
               }}
             >
-              <ListItemIcon sx={{ minWidth: "auto", color: "text.secondary" }}>
-                {icon}
-              </ListItemIcon>
+              <ListItemIcon sx={{ minWidth: 'auto', color: 'text.secondary' }}>{icon}</ListItemIcon>
               {label}
             </MenuItem>
           ))}
         </Box>
 
-        <Divider sx={{ borderColor: "divider" }} />
+        <Divider sx={{ borderColor: 'divider' }} />
 
         {/* Logout */}
         <Box sx={{ py: 0.75 }}>
           <MenuItem
             sx={{
               mx: 0.75,
-              borderRadius: "8px",
+              borderRadius: '8px',
               gap: 1.25,
               py: 1,
-              fontSize: "0.875rem",
-              color: "error.main",
-              "&:hover": {
+              fontSize: '0.875rem',
+              color: 'error.main',
+              '&:hover': {
                 backgroundColor: alpha(theme.palette.error.main, 0.08),
               },
             }}
           >
-            <ListItemIcon sx={{ minWidth: "auto", color: "error.main" }}>
+            <ListItemIcon sx={{ minWidth: 'auto', color: 'error.main' }}>
               <LogoutIcon fontSize="small" />
             </ListItemIcon>
             Logout
@@ -491,24 +473,21 @@ export default function Header() {
   const theme = useTheme();
   const { mode, toggleColorMode } = useColorMode();
   const [scrolled, setScrolled] = useState(false);
-  const isDark = mode === "dark";
+  const isDark = mode === 'dark';
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 12);
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
   // AppBar background — extracted to avoid nested ternaries
-  const scrolledBg = isDark ? alpha("#080B18", 0.88) : alpha("#ffffff", 0.9);
-  const idleBg = isDark ? alpha("#080B18", 0.6) : alpha("#ffffff", 0.7);
-  const appBarBg = scrolled ? scrolledBg : idleBg;
 
-  const scrolledBorderColor = isDark ? "rgba(255,255,255,0.09)" : "rgba(0,0,0,0.09)";
-  const appBarBorderColor = scrolled ? scrolledBorderColor : "transparent";
+  const scrolledBorderColor = isDark ? 'rgba(255,255,255,0.09)' : 'rgba(0,0,0,0.09)';
+  const appBarBorderColor = scrolled ? scrolledBorderColor : 'transparent';
 
-  const scrolledShadow = isDark ? "0 4px 24px rgba(0,0,0,0.5)" : "0 4px 24px rgba(0,0,0,0.08)";
-  const appBarShadow = scrolled ? scrolledShadow : "none";
+  const scrolledShadow = isDark ? '0 4px 24px rgba(0,0,0,0.5)' : '0 4px 24px rgba(0,0,0,0.08)';
+  const appBarShadow = scrolled ? scrolledShadow : 'none';
 
   return (
     <AppBar
@@ -518,14 +497,14 @@ export default function Header() {
         top: 0,
         zIndex: theme.zIndex.appBar,
         height: HEADER_HEIGHT,
-        backgroundImage: "none",
-        backgroundColor: "background.paper",
-        backdropFilter: "blur(16px)",
-        WebkitBackdropFilter: "blur(16px)",
-        borderBottom: "1px solid",
+        backgroundImage: 'none',
+        backgroundColor: 'background.paper',
+        backdropFilter: 'blur(16px)',
+        WebkitBackdropFilter: 'blur(16px)',
+        borderBottom: '1px solid',
         borderColor: appBarBorderColor,
         boxShadow: appBarShadow,
-        transition: "all 0.3s ease",
+        transition: 'all 0.3s ease',
       }}
     >
       <Toolbar
@@ -540,12 +519,12 @@ export default function Header() {
         {/* TODO add Button for toggle in phone */}
 
         {/* ── Center: Search ─────────────────────────────────────────────── */}
-        <Box sx={{ flex: 1, display: "flex", justifyContent: "center" }}>
+        <Box sx={{ flex: 1, display: 'flex', justifyContent: 'center' }}>
           <SearchBar />
         </Box>
 
         {/* ── Right: Actions ─────────────────────────────────────────────── */}
-        <Box sx={{ display: "flex", alignItems: "center", gap: { xs: 0.75, sm: 1 } }}>
+        <Box sx={{ display: 'flex', alignItems: 'center', gap: { xs: 0.75, sm: 1 } }}>
           {/* Notifications */}
           <ActionButton label="Notifications" pulse={MOCK_USER.notificationCount > 0}>
             <Badge
@@ -553,13 +532,13 @@ export default function Header() {
               color="error"
               max={9}
               sx={{
-                "& .MuiBadge-badge": {
-                  fontSize: "0.6rem",
+                '& .MuiBadge-badge': {
+                  fontSize: '0.6rem',
                   height: 16,
                   minWidth: 16,
                   top: -2,
                   right: -2,
-                  boxShadow: `0 0 0 2px ${isDark ? "#080B18" : "#fff"}`,
+                  boxShadow: `0 0 0 2px ${isDark ? '#080B18' : '#fff'}`,
                 },
               }}
             >
@@ -569,7 +548,7 @@ export default function Header() {
 
           {/* Theme toggle */}
           <ActionButton
-            label={isDark ? "Switch to Light Mode" : "Switch to Dark Mode"}
+            label={isDark ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
             onClick={toggleColorMode}
           >
             {isDark ? (
@@ -580,18 +559,18 @@ export default function Header() {
           </ActionButton>
 
           {/* AI Insights */}
-          <Box sx={{ display: { xs: "none", sm: "block" } }}>
+          <Box sx={{ display: { xs: 'none', sm: 'block' } }}>
             <CoolFeatureButton />
           </Box>
 
           {/* Divider */}
           <Box
             sx={{
-              width: "1px",
+              width: '1px',
               height: 22,
-              backgroundColor: isDark ? "rgba(255,255,255,0.08)" : "rgba(0,0,0,0.1)",
+              backgroundColor: isDark ? 'rgba(255,255,255,0.08)' : 'rgba(0,0,0,0.1)',
               mx: 0.25,
-              display: { xs: "none", sm: "block" },
+              display: { xs: 'none', sm: 'block' },
             }}
           />
 

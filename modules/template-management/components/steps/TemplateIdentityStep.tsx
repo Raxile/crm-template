@@ -1,29 +1,17 @@
-import { Box, MenuItem, TextField } from "@mui/material";
-import React from "react";
-import { StepProps } from "../../types";
+import { Box, MenuItem, TextField } from '@mui/material';
+import React from 'react';
+import { type StepProps } from '../../types';
 
-const CHANNEL_OPTIONS = [
-  "Email",
-  "SMS",
-  "Push notification",
-  "In-app message",
-  "WhatsApp",
-];
+const CHANNEL_OPTIONS = ['Email', 'SMS', 'Push notification', 'In-app message', 'WhatsApp'];
 
-const CATEGORY_OPTIONS = [
-  "Promotional",
-  "Transactional",
-  "Lifecycle",
-  "Re-engagement",
-  "Welcome",
-];
+const CATEGORY_OPTIONS = ['Promotional', 'Transactional', 'Lifecycle', 'Re-engagement', 'Welcome'];
 
 const TemplateIdentityStep: React.FC<StepProps> = ({ formData, onChange }) => {
   return (
     <Box
       sx={{
-        display: "grid",
-        gridTemplateColumns: { xs: "1fr", md: "1fr 1fr" },
+        display: 'grid',
+        gridTemplateColumns: { xs: '1fr', md: '1fr 1fr' },
         gap: 3,
       }}
     >
@@ -33,8 +21,8 @@ const TemplateIdentityStep: React.FC<StepProps> = ({ formData, onChange }) => {
           required
           label="Template Name"
           placeholder="e.g. Welcome Email — New Depositors"
-          value={formData.templateName ?? ""}
-          onChange={(e) => onChange("templateName", e.target.value)}
+          value={formData.templateName ?? ''}
+          onChange={(e) => onChange('templateName', e.target.value)}
           size="small"
         />
       </Box>
@@ -44,7 +32,7 @@ const TemplateIdentityStep: React.FC<StepProps> = ({ formData, onChange }) => {
           fullWidth
           label="Template ID"
           placeholder="Auto-generated"
-          value={formData.templateId ?? ""}
+          value={formData.templateId ?? ''}
           slotProps={{ input: { readOnly: true } }}
           size="small"
         />
@@ -55,8 +43,8 @@ const TemplateIdentityStep: React.FC<StepProps> = ({ formData, onChange }) => {
           select
           fullWidth
           label="Channel"
-          value={formData.channel ?? ""}
-          onChange={(e) => onChange("channel", e.target.value)}
+          value={formData.channel ?? ''}
+          onChange={(e) => onChange('channel', e.target.value)}
           size="small"
         >
           {CHANNEL_OPTIONS.map((ch) => (
@@ -72,8 +60,8 @@ const TemplateIdentityStep: React.FC<StepProps> = ({ formData, onChange }) => {
           select
           fullWidth
           label="Category"
-          value={formData.category ?? ""}
-          onChange={(e) => onChange("category", e.target.value)}
+          value={formData.category ?? ''}
+          onChange={(e) => onChange('category', e.target.value)}
           size="small"
         >
           {CATEGORY_OPTIONS.map((cat) => (
@@ -84,13 +72,13 @@ const TemplateIdentityStep: React.FC<StepProps> = ({ formData, onChange }) => {
         </TextField>
       </Box>
 
-      <Box sx={{ gridColumn: "1 / -1" }}>
+      <Box sx={{ gridColumn: '1 / -1' }}>
         <TextField
           fullWidth
           label="Description"
           placeholder="Brief description of this template's purpose"
-          value={formData.description ?? ""}
-          onChange={(e) => onChange("description", e.target.value)}
+          value={formData.description ?? ''}
+          onChange={(e) => onChange('description', e.target.value)}
           size="small"
         />
       </Box>

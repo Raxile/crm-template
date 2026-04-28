@@ -1,16 +1,16 @@
-"use client";
+'use client';
 
-import React from "react";
-import useWizardForm from "../hooks/useWizardForm";
-import PageHeader from "@/components/layout/PageHeader";
-import WizardStepper, { WizardStep } from "@/components/ui/wizard-form";
-import { Box, Paper } from "@mui/material";
-import { CAMPAIGN_WIZARD_STEPS } from "../constant";
-import CampaignBasicsStep from "./steps/CampaignBasicsStep";
-import CampaignAudienceStep from "./steps/CampaignAudienceStep";
-import CampaignChannelsStep from "./steps/CampaignChannelsStep";
-import CampaignABTestStep from "./steps/CampaignABTestStep";
-import CampaignScheduleStep from "./steps/CampaignScheduleStep";
+import React from 'react';
+import useWizardForm from '../hooks/useWizardForm';
+import PageHeader from '@/components/layout/PageHeader';
+import WizardStepper, { type WizardStep } from '@/components/ui/wizard-form';
+import { Box, Paper } from '@mui/material';
+import { CAMPAIGN_WIZARD_STEPS } from '../constant';
+import CampaignBasicsStep from './steps/CampaignBasicsStep';
+import CampaignAudienceStep from './steps/CampaignAudienceStep';
+import CampaignChannelsStep from './steps/CampaignChannelsStep';
+import CampaignABTestStep from './steps/CampaignABTestStep';
+import CampaignScheduleStep from './steps/CampaignScheduleStep';
 
 const CampaignWizard = () => {
   const {
@@ -24,10 +24,7 @@ const CampaignWizard = () => {
     isLastStep,
   } = useWizardForm();
 
-  const renderStepContent = (
-    steps: WizardStep[],
-    activeStep: number,
-  ): React.ReactNode => {
+  const renderStepContent = (steps: WizardStep[], activeStep: number): React.ReactNode => {
     switch (activeStep) {
       case 0:
         return <CampaignBasicsStep formData={formData} onChange={onChange} />;
@@ -49,7 +46,7 @@ const CampaignWizard = () => {
         title="Segment Engine"
         description="Create and manage user segments for targeted campaigns."
       />
-      <Paper elevation={1} sx={{ borderRadius: 2, overflow: "hidden" }}>
+      <Paper elevation={1} sx={{ borderRadius: 2, overflow: 'hidden' }}>
         <WizardStepper
           canProceed={canProceed}
           activeStep={activeStep}
@@ -59,9 +56,7 @@ const CampaignWizard = () => {
           onBack={handleBack}
           onFinish={handleFinish}
         >
-          <Box sx={{ p: 3 }}>
-            {renderStepContent(CAMPAIGN_WIZARD_STEPS, activeStep)}{" "}
-          </Box>
+          <Box sx={{ p: 3 }}>{renderStepContent(CAMPAIGN_WIZARD_STEPS, activeStep)} </Box>
         </WizardStepper>
       </Paper>
     </>

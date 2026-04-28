@@ -1,5 +1,5 @@
-import React from "react";
-import TemplateManagement from "@/modules/template-management/";
+import React from 'react';
+import TemplateManagement from '@/modules/template-management/';
 
 const TemplateManagementPage = () => {
   return <TemplateManagement />;

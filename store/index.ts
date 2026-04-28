@@ -1,1 +1,1 @@
-const store = "store"
+export const store = 'store';

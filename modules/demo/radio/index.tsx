@@ -1,50 +1,50 @@
-"use client";
+'use client';
 
-import { useForm, Controller } from "react-hook-form";
-import { zodResolver } from "@hookform/resolvers/zod";
-import { z } from "zod";
-import Box from "@mui/material/Box";
-import Button from "@mui/material/Button";
-import Stack from "@mui/material/Stack";
-import Typography from "@mui/material/Typography";
-import Divider from "@mui/material/Divider";
-import Alert from "@mui/material/Alert";
-import Chip from "@mui/material/Chip";
-import { useTheme } from "@mui/material/styles";
+import { useForm, Controller } from 'react-hook-form';
+import { zodResolver } from '@hookform/resolvers/zod';
+import { z } from 'zod';
+import Box from '@mui/material/Box';
+import Button from '@mui/material/Button';
+import Stack from '@mui/material/Stack';
+import Typography from '@mui/material/Typography';
+import Divider from '@mui/material/Divider';
+import Alert from '@mui/material/Alert';
+import Chip from '@mui/material/Chip';
+import { useTheme } from '@mui/material/styles';
 
-import { CommonRadioGroup, FormWrapper } from "@/components/ui/form-elements";
-import DemoSection from "../_shared/DemoSection";
+import { CommonRadioGroup, FormWrapper } from '@/components/ui/form-elements';
+import DemoSection from '../_shared/DemoSection';
 
 const PLAN_OPTIONS = [
-  { label: "Starter — Free forever", value: "starter" },
-  { label: "Pro — $12 / month", value: "pro" },
-  { label: "Enterprise — Custom pricing", value: "enterprise" },
+  { label: 'Starter — Free forever', value: 'starter' },
+  { label: 'Pro — $12 / month', value: 'pro' },
+  { label: 'Enterprise — Custom pricing', value: 'enterprise' },
 ];
 
 const GENDER_OPTIONS = [
-  { label: "Male", value: "male" },
-  { label: "Female", value: "female" },
-  { label: "Prefer not to say", value: "other" },
+  { label: 'Male', value: 'male' },
+  { label: 'Female', value: 'female' },
+  { label: 'Prefer not to say', value: 'other' },
 ];
 
 const RATING_OPTIONS = [
-  { label: "1 star", value: "1" },
-  { label: "2 stars", value: "2" },
-  { label: "3 stars", value: "3" },
-  { label: "4 stars", value: "4" },
-  { label: "5 stars", value: "5" },
+  { label: '1 star', value: '1' },
+  { label: '2 stars', value: '2' },
+  { label: '3 stars', value: '3' },
+  { label: '4 stars', value: '4' },
+  { label: '5 stars', value: '5' },
 ];
 
 const DISABLED_OPTIONS = [
-  { label: "Option A", value: "a" },
-  { label: "Option B (disabled)", value: "b", disabled: true },
-  { label: "Option C", value: "c" },
+  { label: 'Option A', value: 'a' },
+  { label: 'Option B (disabled)', value: 'b', disabled: true },
+  { label: 'Option C', value: 'c' },
 ];
 
 const schema = z.object({
-  plan: z.string().min(1, "Please select a plan"),
-  gender: z.string().min(1, "Please select a gender"),
-  rating: z.string().min(1, "Please rate your experience"),
+  plan: z.string().min(1, 'Please select a plan'),
+  gender: z.string().min(1, 'Please select a gender'),
+  rating: z.string().min(1, 'Please rate your experience'),
 });
 
 type FormValues = z.infer<typeof schema>;
@@ -53,27 +53,27 @@ type FormValues = z.infer<typeof schema>;
 
 const PLAN_OPTIONS_CUSTOM = [
   {
-    value: "starter",
+    value: 'starter',
     label: (
-      <Box sx={{ display: "flex", alignItems: "center", gap: 1 }}>
+      <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
         <span>Starter</span>
         <Chip label="Free" size="small" color="success" />
       </Box>
     ),
   },
   {
-    value: "pro",
+    value: 'pro',
     label: (
-      <Box sx={{ display: "flex", alignItems: "center", gap: 1 }}>
+      <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
         <span>Pro</span>
         <Chip label="Popular" size="small" color="primary" />
       </Box>
     ),
   },
   {
-    value: "enterprise",
+    value: 'enterprise',
     label: (
-      <Box sx={{ display: "flex", alignItems: "center", gap: 1 }}>
+      <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
         <span>Enterprise</span>
         <Chip label="Custom" size="small" color="warning" />
       </Box>
@@ -85,18 +85,21 @@ export default function RadioDemo() {
   const theme = useTheme();
   const methods = useForm<FormValues>({
     resolver: zodResolver(schema),
-    defaultValues: { plan: "", gender: "", rating: "" },
+    defaultValues: { plan: '', gender: '', rating: '' },
   });
 
-  const { control, formState: { errors, isSubmitting, isSubmitSuccessful } } = methods;
+  const {
+    control,
+    formState: { errors, isSubmitting, isSubmitSuccessful },
+  } = methods;
 
   const onSubmit = async (data: FormValues) => {
     await new Promise((r) => setTimeout(r, 800));
-    console.log("Submitted:", data);
+    console.log('Submitted:', data);
   };
 
   return (
-    <Box sx={{ maxWidth: 720, mx: "auto", py: 5, px: 3 }}>
+    <Box sx={{ maxWidth: 720, mx: 'auto', py: 5, px: 3 }}>
       <Typography variant="h4" sx={{ fontWeight: 700, mb: 1 }}>
         CommonRadioGroup
       </Typography>
@@ -105,20 +108,11 @@ export default function RadioDemo() {
       </Typography>
 
       <DemoSection title="Vertical layout (default)">
-        <CommonRadioGroup
-          name="demo-plan"
-          label="Select a plan"
-          options={PLAN_OPTIONS}
-        />
+        <CommonRadioGroup name="demo-plan" label="Select a plan" options={PLAN_OPTIONS} />
       </DemoSection>
 
       <DemoSection title="Horizontal layout">
-        <CommonRadioGroup
-          name="demo-gender"
-          label="Gender"
-          options={GENDER_OPTIONS}
-          row
-        />
+        <CommonRadioGroup name="demo-gender" label="Gender" options={GENDER_OPTIONS} row />
       </DemoSection>
 
       <DemoSection title="Horizontal — 5-point rating">
@@ -131,11 +125,7 @@ export default function RadioDemo() {
       </DemoSection>
 
       <DemoSection title="Custom label rendering (ReactNode)">
-        <CommonRadioGroup
-          name="demo-custom"
-          label="Pricing plan"
-          options={PLAN_OPTIONS_CUSTOM}
-        />
+        <CommonRadioGroup name="demo-custom" label="Pricing plan" options={PLAN_OPTIONS_CUSTOM} />
       </DemoSection>
 
       <DemoSection title="With disabled option">
@@ -171,9 +161,7 @@ export default function RadioDemo() {
       <DemoSection title="React Hook Form + Zod validation">
         <FormWrapper methods={methods} onSubmit={onSubmit} loading={isSubmitting}>
           <Stack sx={{ gap: 3 }}>
-            {isSubmitSuccessful && (
-              <Alert severity="success">Form submitted successfully!</Alert>
-            )}
+            {isSubmitSuccessful && <Alert severity="success">Form submitted successfully!</Alert>}
 
             <Controller
               name="plan"

@@ -1,3 +1,3 @@
-const tigLogo = "/tig-Logo.png"
+const tigLogo = '/tig-Logo.png';
 
-export { tigLogo }
+export { tigLogo };

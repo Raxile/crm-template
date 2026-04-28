@@ -16,15 +16,15 @@ export interface ABVariant {
 // ─── Literal unions ───────────────────────────────────────────────────────────
 
 export type CampaignType =
-  | "One-shot broadcast"
-  | "Triggered / event-based"
-  | "Drip sequence"
-  | "A/B test"
-  | "Recurring";
+  | 'One-shot broadcast'
+  | 'Triggered / event-based'
+  | 'Drip sequence'
+  | 'A/B test'
+  | 'Recurring';
 
-export type CampaignStatus = "Draft" | "Active" | "Paused" | "Archived";
+export type CampaignStatus = 'Draft' | 'Active' | 'Paused' | 'Archived';
 
-export type AudienceSnapshot = "Dynamic" | "Static";
+export type AudienceSnapshot = 'Dynamic' | 'Static';
 
 // ─── Form data ────────────────────────────────────────────────────────────────
 
@@ -89,13 +89,7 @@ export interface CampaignFormData {
   dripSteps?: DripStep[];
 }
 
-export type CampaignFormValue =
-  | string
-  | number
-  | boolean
-  | string[]
-  | ABVariant[]
-  | DripStep[];
+export type CampaignFormValue = string | number | boolean | string[] | ABVariant[] | DripStep[];
 
 // ─── Shared step props ────────────────────────────────────────────────────────
 

@@ -1,4 +1,4 @@
-import BonusWizard from "@/modules/bonuses/components/BonusWizard";
+import BonusWizard from '@/modules/bonuses/components/BonusWizard';
 const BonusesAddPage = () => {
   return <BonusWizard />;
 };

@@ -1,15 +1,15 @@
-"use client";
+'use client';
 
-import WizardStepper, { WizardStep } from "@/components/ui/wizard-form";
-import { SEGMENTATION_WIZARD_STEPS } from "../constant";
-import useWizardForm from "../hooks/useWizardForm";
-import { Box, Paper } from "@mui/material";
-import PageHeader from "@/components/layout/PageHeader";
-import SegmentIdentity from "./steps/SegmentIdentity";
-import SegmentType from "./steps/SegmentType";
-import SegmentCondition from "./steps/SegmentCondition";
-import SegmentDeliveryStep from "./steps/SegmentDeliveryStep";
-import SegmentOptionsComplianceStep from "./steps/SegmentOptionsComplianceStep";
+import WizardStepper, { type WizardStep } from '@/components/ui/wizard-form';
+import { SEGMENTATION_WIZARD_STEPS } from '../constant';
+import useWizardForm from '../hooks/useWizardForm';
+import { Box, Paper } from '@mui/material';
+import PageHeader from '@/components/layout/PageHeader';
+import SegmentIdentity from './steps/SegmentIdentity';
+import SegmentType from './steps/SegmentType';
+import SegmentCondition from './steps/SegmentCondition';
+import SegmentDeliveryStep from './steps/SegmentDeliveryStep';
+import SegmentOptionsComplianceStep from './steps/SegmentOptionsComplianceStep';
 
 const SegmentWizard = () => {
   const {
@@ -22,10 +22,7 @@ const SegmentWizard = () => {
     canProceed,
     isLastStep,
   } = useWizardForm();
-  const renderStepContent = (
-    steps: WizardStep[],
-    activeStep: number,
-  ): React.ReactNode => {
+  const renderStepContent = (steps: WizardStep[], activeStep: number): React.ReactNode => {
     switch (activeStep) {
       case 0:
         return <SegmentIdentity formData={formData} onChange={onChange} />;
@@ -39,12 +36,7 @@ const SegmentWizard = () => {
         return <SegmentDeliveryStep formData={formData} onChange={onChange} />;
 
       case 4:
-        return (
-          <SegmentOptionsComplianceStep
-            formData={formData}
-            onChange={onChange}
-          />
-        );
+        return <SegmentOptionsComplianceStep formData={formData} onChange={onChange} />;
       default:
         return null;
     }
@@ -55,7 +47,7 @@ const SegmentWizard = () => {
         title="Segment Engine"
         description="Create and manage user segments for targeted campaigns."
       />
-      <Paper elevation={1} sx={{ borderRadius: 2, overflow: "hidden" }}>
+      <Paper elevation={1} sx={{ borderRadius: 2, overflow: 'hidden' }}>
         <WizardStepper
           canProceed={canProceed}
           activeStep={activeStep}
@@ -65,9 +57,7 @@ const SegmentWizard = () => {
           onBack={handleBack}
           onFinish={handleFinish}
         >
-          <Box sx={{ p: 3 }}>
-            {renderStepContent(SEGMENTATION_WIZARD_STEPS, activeStep)}{" "}
-          </Box>
+          <Box sx={{ p: 3 }}>{renderStepContent(SEGMENTATION_WIZARD_STEPS, activeStep)} </Box>
         </WizardStepper>
       </Paper>
     </>

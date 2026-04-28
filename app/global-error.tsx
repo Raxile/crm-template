@@ -1,16 +1,16 @@
-"use client";
+'use client';
 
 // global-error.tsx replaces the root layout when an error occurs in it.
 // Must render its own <html> and <body> — ThemeRegistry is unavailable here.
 // Uses inline MUI ThemeProvider so styling still matches the app palette.
 
-import { useEffect } from "react";
-import { Box, Button, Typography, ThemeProvider, CssBaseline, alpha } from "@mui/material";
-import { createTheme } from "@mui/material/styles";
-import RefreshIcon from "@mui/icons-material/Refresh";
-import ErrorOutlineOutlinedIcon from "@mui/icons-material/ErrorOutlineOutlined";
-import { getDesignTokens } from "../components/layout/theme/theme";
-import { useErrorLogger } from "../hooks/useErrorLogger";
+import { useEffect } from 'react';
+import { Box, Button, Typography, ThemeProvider, CssBaseline, alpha } from '@mui/material';
+import { createTheme } from '@mui/material/styles';
+import RefreshIcon from '@mui/icons-material/Refresh';
+import ErrorOutlineOutlinedIcon from '@mui/icons-material/ErrorOutlineOutlined';
+import { getDesignTokens } from '../components/layout/theme/theme';
+import { useErrorLogger } from '../hooks/useErrorLogger';
 
 interface GlobalErrorProps {
   error: Error & { digest?: string };
@@ -18,13 +18,13 @@ interface GlobalErrorProps {
 }
 
 // Standalone theme — mirrors ThemeRegistry but without the SSR cache overhead.
-const fallbackTheme = createTheme(getDesignTokens("dark"));
+const fallbackTheme = createTheme(getDesignTokens('dark'));
 
 function GlobalErrorUI({ error, unstable_retry }: Readonly<GlobalErrorProps>) {
   const { logError } = useErrorLogger();
 
   useEffect(() => {
-    logError(error, "global-error-boundary");
+    logError(error, 'global-error-boundary');
   }, [error, logError]);
 
   return (
@@ -32,19 +32,19 @@ function GlobalErrorUI({ error, unstable_retry }: Readonly<GlobalErrorProps>) {
       <CssBaseline />
       <Box
         sx={{
-          minHeight: "100vh",
-          bgcolor: "background.default",
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "center",
+          minHeight: '100vh',
+          bgcolor: 'background.default',
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'center',
           p: 3,
         }}
       >
         <Box
           sx={{
             maxWidth: 480,
-            width: "100%",
-            textAlign: "center",
+            width: '100%',
+            textAlign: 'center',
             p: { xs: 3, sm: 4.5 },
             borderRadius: 3,
             border: `1px solid ${alpha(fallbackTheme.palette.error.main, 0.25)}`,
@@ -55,16 +55,16 @@ function GlobalErrorUI({ error, unstable_retry }: Readonly<GlobalErrorProps>) {
             sx={{
               width: 80,
               height: 80,
-              borderRadius: "50%",
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "center",
+              borderRadius: '50%',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
               bgcolor: alpha(fallbackTheme.palette.error.main, 0.12),
-              mx: "auto",
+              mx: 'auto',
               mb: 3,
             }}
           >
-            <ErrorOutlineOutlinedIcon sx={{ fontSize: 40, color: "error.main" }} />
+            <ErrorOutlineOutlinedIcon sx={{ fontSize: 40, color: 'error.main' }} />
           </Box>
 
           <Typography variant="h4" sx={{ fontWeight: 700, mb: 0.5 }}>
@@ -79,7 +79,7 @@ function GlobalErrorUI({ error, unstable_retry }: Readonly<GlobalErrorProps>) {
             <Typography
               variant="caption"
               color="text.disabled"
-              sx={{ display: "block", mb: 3, fontFamily: "monospace" }}
+              sx={{ display: 'block', mb: 3, fontFamily: 'monospace' }}
             >
               Error ID: {error.digest}
             </Typography>

@@ -1,4 +1,4 @@
-"use client";
+'use client';
 
 import {
   Box,
@@ -13,18 +13,18 @@ import {
   Typography,
   alpha,
   useTheme,
-} from "@mui/material";
-import PageHeader from "@/components/layout/PageHeader";
-import BackButton from "@/components/ui/BackButton";
+} from '@mui/material';
+import PageHeader from '@/components/layout/PageHeader';
+import BackButton from '@/components/ui/BackButton';
 import {
   DUMMY_PLAYERS,
   KYC_COLOR_MAP,
   AML_COLOR_MAP,
   STATUS_COLOR_MAP,
   fraudScoreColor,
-} from "../data";
-import type { Player } from "../data";
-import { formatDate } from "@/utils";
+} from '../data';
+import type { Player } from '../data';
+import { formatDate } from '@/utils';
 
 interface InfoRowProps {
   label: string;
@@ -34,22 +34,22 @@ interface InfoRowProps {
 const InfoRow = ({ label, value }: InfoRowProps) => (
   <Box
     sx={{
-      display: "flex",
-      justifyContent: "space-between",
-      alignItems: "center",
+      display: 'flex',
+      justifyContent: 'space-between',
+      alignItems: 'center',
       py: 1,
-      borderBottom: "1px solid",
-      borderColor: "divider",
-      "&:last-child": { borderBottom: "none" },
+      borderBottom: '1px solid',
+      borderColor: 'divider',
+      '&:last-child': { borderBottom: 'none' },
     }}
   >
     <Typography variant="body2" color="text.secondary" sx={{ minWidth: 140 }}>
       {label}
     </Typography>
-    <Box sx={{ textAlign: "right" }}>
-      {typeof value === "string" || typeof value === "number" ? (
+    <Box sx={{ textAlign: 'right' }}>
+      {typeof value === 'string' || typeof value === 'number' ? (
         <Typography variant="body2" sx={{ fontWeight: 500 }}>
-          {value || "—"}
+          {value || '—'}
         </Typography>
       ) : (
         value
@@ -70,10 +70,10 @@ const SectionCard = ({ title, icon, color, children }: SectionCardProps) => {
   return (
     <Card
       sx={{
-        boxShadow: "none",
+        boxShadow: 'none',
         border: `1px solid ${theme.palette.divider}`,
         borderRadius: 2,
-        height: "100%",
+        height: '100%',
       }}
     >
       <CardHeader
@@ -83,9 +83,9 @@ const SectionCard = ({ title, icon, color, children }: SectionCardProps) => {
               width: 36,
               height: 36,
               borderRadius: 1.5,
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "center",
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
               backgroundColor: alpha(color, 0.12),
               color,
               fontSize: 18,
@@ -119,15 +119,18 @@ const PlayerDetailModule = ({ playerId }: PlayerDetailModuleProps) => {
     return (
       <Box
         sx={{
-          height: "60vh",
-          display: "flex",
-          flexDirection: "column",
-          alignItems: "center",
-          justifyContent: "center",
+          height: '60vh',
+          display: 'flex',
+          flexDirection: 'column',
+          alignItems: 'center',
+          justifyContent: 'center',
           gap: 2,
         }}
       >
-        <i className="ri-user-unfollow-line" style={{ fontSize: 48, color: theme.palette.text.disabled }} />
+        <i
+          className="ri-user-unfollow-line"
+          style={{ fontSize: 48, color: theme.palette.text.disabled }}
+        />
         <Typography variant="h6" color="text.secondary">
           Player not found
         </Typography>
@@ -153,7 +156,7 @@ const PlayerDetailModule = ({ playerId }: PlayerDetailModuleProps) => {
         title={player.fullName}
         description={`${player.id} · ${player.brand} · ${player.currency}`}
         extra={
-          <Stack direction="row" spacing={1} sx={{ alignItems: "center" }}>
+          <Stack direction="row" spacing={1} sx={{ alignItems: 'center' }}>
             <Chip
               label={player.accountStatus}
               color={statusColor}
@@ -175,10 +178,7 @@ const PlayerDetailModule = ({ playerId }: PlayerDetailModuleProps) => {
               color={theme.palette.primary.main}
             >
               <InfoRow label="Full Name" value={player.fullName} />
-              <InfoRow
-                label="Date of Birth"
-                value={formatDate(player.dob) ?? "—"}
-              />
+              <InfoRow label="Date of Birth" value={formatDate(player.dob) ?? '—'} />
               <InfoRow label="Nationality" value={player.nationality} />
               <InfoRow
                 label="KYC Status"
@@ -195,8 +195,8 @@ const PlayerDetailModule = ({ playerId }: PlayerDetailModuleProps) => {
                 label="PEP Flag"
                 value={
                   <Chip
-                    label={player.pepFlag ? "Yes" : "No"}
-                    color={player.pepFlag ? "error" : "success"}
+                    label={player.pepFlag ? 'Yes' : 'No'}
+                    color={player.pepFlag ? 'error' : 'success'}
                     size="small"
                     sx={{ fontWeight: 500 }}
                   />
@@ -218,33 +218,40 @@ const PlayerDetailModule = ({ playerId }: PlayerDetailModuleProps) => {
               <InfoRow label="Brand" value={player.brand} />
               <InfoRow label="Language" value={player.language} />
               <InfoRow label="Currency" value={player.currency} />
-              <InfoRow
-                label="Registered"
-                value={formatDate(player.registeredAt) ?? "—"}
-              />
+              <InfoRow label="Registered" value={formatDate(player.registeredAt) ?? '—'} />
             </SectionCard>
           </Grid>
 
           {/* Wallet */}
           <Grid size={{ xs: 12, md: 6 }}>
-            <SectionCard
-              title="Wallet"
-              icon="ri-wallet-3-line"
-              color={theme.palette.success.main}
-            >
+            <SectionCard title="Wallet" icon="ri-wallet-3-line" color={theme.palette.success.main}>
               <InfoRow
                 label="Real Balance"
                 value={
-                  <Typography variant="body2" sx={{ fontWeight: 600, color: theme.palette.success.main }}>
-                    {player.currency} {player.realBalance.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
+                  <Typography
+                    variant="body2"
+                    sx={{ fontWeight: 600, color: theme.palette.success.main }}
+                  >
+                    {player.currency}{' '}
+                    {player.realBalance.toLocaleString(undefined, {
+                      minimumFractionDigits: 2,
+                      maximumFractionDigits: 2,
+                    })}
                   </Typography>
                 }
               />
               <InfoRow
                 label="Bonus Balance"
                 value={
-                  <Typography variant="body2" sx={{ fontWeight: 600, color: theme.palette.warning.main }}>
-                    {player.currency} {player.bonusBalance.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
+                  <Typography
+                    variant="body2"
+                    sx={{ fontWeight: 600, color: theme.palette.warning.main }}
+                  >
+                    {player.currency}{' '}
+                    {player.bonusBalance.toLocaleString(undefined, {
+                      minimumFractionDigits: 2,
+                      maximumFractionDigits: 2,
+                    })}
                   </Typography>
                 }
               />
@@ -253,8 +260,11 @@ const PlayerDetailModule = ({ playerId }: PlayerDetailModuleProps) => {
                 label="Total"
                 value={
                   <Typography variant="body2" sx={{ fontWeight: 700 }}>
-                    {player.currency}{" "}
-                    {(player.realBalance + player.bonusBalance).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
+                    {player.currency}{' '}
+                    {(player.realBalance + player.bonusBalance).toLocaleString(undefined, {
+                      minimumFractionDigits: 2,
+                      maximumFractionDigits: 2,
+                    })}
                   </Typography>
                 }
               />
@@ -293,15 +303,12 @@ const PlayerDetailModule = ({ playerId }: PlayerDetailModuleProps) => {
               <Box sx={{ mt: 2 }}>
                 <Stack
                   direction="row"
-                  sx={{ justifyContent: "space-between", alignItems: "center", mb: 0.75 }}
+                  sx={{ justifyContent: 'space-between', alignItems: 'center', mb: 0.75 }}
                 >
                   <Typography variant="body2" color="text.secondary">
                     Fraud Score
                   </Typography>
-                  <Typography
-                    variant="body2"
-                    sx={{ fontWeight: 700, color: riskColorHex }}
-                  >
+                  <Typography variant="body2" sx={{ fontWeight: 700, color: riskColorHex }}>
                     {player.fraudScore} / 100
                   </Typography>
                 </Stack>
@@ -314,11 +321,11 @@ const PlayerDetailModule = ({ playerId }: PlayerDetailModuleProps) => {
                 <Typography
                   variant="caption"
                   color="text.disabled"
-                  sx={{ mt: 0.5, display: "block" }}
+                  sx={{ mt: 0.5, display: 'block' }}
                 >
-                  {riskColor === "success" && "Low risk — no immediate action required"}
-                  {riskColor === "warning" && "Medium risk — monitor activity closely"}
-                  {riskColor === "error" && "High risk — manual review recommended"}
+                  {riskColor === 'success' && 'Low risk — no immediate action required'}
+                  {riskColor === 'warning' && 'Medium risk — monitor activity closely'}
+                  {riskColor === 'error' && 'High risk — manual review recommended'}
                 </Typography>
               </Box>
             </SectionCard>

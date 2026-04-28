@@ -1,6 +1,6 @@
-"use client";
+'use client';
 
-import { useState } from "react";
+import { useState } from 'react';
 import {
   Box,
   Drawer,
@@ -17,22 +17,18 @@ import {
   alpha,
   useTheme,
   useMediaQuery,
-} from "@mui/material";
-import MenuIcon from "@mui/icons-material/Menu";
-import MenuOpenIcon from "@mui/icons-material/MenuOpen";
-import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
-import ChevronRightIcon from "@mui/icons-material/ChevronRight";
-import { SIDEBAR_CONFIG } from "./constants/sidebar.config";
-import type { SidebarItem, SidebarSection } from "./constants/sidebar.config";
-import { useSidebar } from "./hooks/useSidebar";
-import Logo from "@/components/ui/Logo";
+} from '@mui/material';
+import MenuIcon from '@mui/icons-material/Menu';
+import MenuOpenIcon from '@mui/icons-material/MenuOpen';
+import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
+import ChevronRightIcon from '@mui/icons-material/ChevronRight';
+import { SIDEBAR_CONFIG } from './constants/sidebar.config';
+import type { SidebarItem, SidebarSection } from './constants/sidebar.config';
+import { useSidebar } from './hooks/useSidebar';
+import Logo from '@/components/ui/Logo';
 
 const isExactActive = (current: string, target: string) => {
   return current === target;
-};
-
-const isParentActive = (current: string, target: string) => {
-  return current.startsWith(target + "/");
 };
 
 // ─── Constants ────────────────────────────────────────────────────────────────
@@ -53,44 +49,36 @@ function CollapseToggle({
       sx={{
         px: 1,
         py: 1.25,
-        borderTop: "1px solid",
-        borderColor: "divider",
-        display: "flex",
-        justifyContent: collapsed ? "center" : "flex-end",
-        transition: "justify-content 0.25s ease",
+        borderTop: '1px solid',
+        borderColor: 'divider',
+        display: 'flex',
+        justifyContent: collapsed ? 'center' : 'flex-end',
+        transition: 'justify-content 0.25s ease',
       }}
     >
-      <Tooltip
-        title={collapsed ? "Expand sidebar" : "Collapse sidebar"}
-        placement="right"
-        arrow
-      >
+      <Tooltip title={collapsed ? 'Expand sidebar' : 'Collapse sidebar'} placement="right" arrow>
         <IconButton
           onClick={onToggle}
-          aria-label={collapsed ? "Expand sidebar" : "Collapse sidebar"}
+          aria-label={collapsed ? 'Expand sidebar' : 'Collapse sidebar'}
           size="small"
           sx={{
             width: 34,
             height: 34,
-            borderRadius: "8px",
-            border: "1px solid",
+            borderRadius: '8px',
+            border: '1px solid',
             borderColor: alpha(theme.palette.primary.main, 0.2),
-            color: "text.secondary",
+            color: 'text.secondary',
             backgroundColor: alpha(theme.palette.primary.main, 0.04),
-            transition: "all 0.2s ease",
-            "&:hover": {
-              color: "primary.main",
+            transition: 'all 0.2s ease',
+            '&:hover': {
+              color: 'primary.main',
               borderColor: alpha(theme.palette.primary.main, 0.4),
               backgroundColor: alpha(theme.palette.primary.main, 0.1),
-              transform: "scale(1.05)",
+              transform: 'scale(1.05)',
             },
           }}
         >
-          {collapsed ? (
-            <MenuIcon sx={{ fontSize: 17 }} />
-          ) : (
-            <MenuOpenIcon sx={{ fontSize: 17 }} />
-          )}
+          {collapsed ? <MenuIcon sx={{ fontSize: 17 }} /> : <MenuOpenIcon sx={{ fontSize: 17 }} />}
         </IconButton>
       </Tooltip>
     </Box>
@@ -99,10 +87,7 @@ function CollapseToggle({
 
 // ─── Section Label ────────────────────────────────────────────────────────────
 
-function SectionLabel({
-  title,
-  collapsed,
-}: Readonly<{ title?: string; collapsed: boolean }>) {
+function SectionLabel({ title, collapsed }: Readonly<{ title?: string; collapsed: boolean }>) {
   if (!title) return null;
 
   return (
@@ -110,22 +95,22 @@ function SectionLabel({
       sx={{
         px: 2.5,
         py: 0.5,
-        overflow: "hidden",
-        height: collapsed ? 0 : "auto",
+        overflow: 'hidden',
+        height: collapsed ? 0 : 'auto',
         opacity: collapsed ? 0 : 1,
-        transition: "opacity 0.2s ease, height 0.25s ease",
-        pointerEvents: "none",
+        transition: 'opacity 0.2s ease, height 0.25s ease',
+        pointerEvents: 'none',
       }}
     >
       <Typography
         variant="overline"
         sx={{
-          fontSize: "0.62rem",
+          fontSize: '0.62rem',
           fontWeight: 700,
-          letterSpacing: "0.1em",
-          color: "text.secondary",
+          letterSpacing: '0.1em',
+          color: 'text.secondary',
           lineHeight: 1,
-          whiteSpace: "nowrap",
+          whiteSpace: 'nowrap',
         }}
       >
         {title}
@@ -144,13 +129,7 @@ interface NavItemProps {
   onActivate: (id: string) => void;
 }
 
-function NavItem({
-  item,
-  collapsed,
-  depth = 0,
-  active,
-  onActivate,
-}: Readonly<NavItemProps>) {
+function NavItem({ item, collapsed, depth = 0, active, onActivate }: Readonly<NavItemProps>) {
   const theme = useTheme();
   const isChild = depth > 0;
 
@@ -159,62 +138,60 @@ function NavItem({
       onClick={() => onActivate(item.path)}
       selected={active}
       aria-label={item.label}
-      aria-current={active ? "page" : undefined}
+      aria-current={active ? 'page' : undefined}
       sx={{
         mx: 1,
         mb: 0.25,
-        borderRadius: "9px",
+        borderRadius: '9px',
         pl: isChild ? (collapsed ? 1.5 : 2.5) : 1.5,
         pr: 1.25,
         py: isChild ? 0.65 : 0.85,
         minHeight: isChild ? 34 : 40,
         gap: 1.25,
-        justifyContent: collapsed ? "center" : "flex-start",
-        transition: "all 0.18s ease",
-        color: active ? "primary.main" : "text.secondary",
-        backgroundColor: active
-          ? alpha(theme.palette.primary.main, 0.12)
-          : "transparent",
-        "&:hover": {
+        justifyContent: collapsed ? 'center' : 'flex-start',
+        transition: 'all 0.18s ease',
+        color: active ? 'primary.main' : 'text.secondary',
+        backgroundColor: active ? alpha(theme.palette.primary.main, 0.12) : 'transparent',
+        '&:hover': {
           backgroundColor: active
             ? alpha(theme.palette.primary.main, 0.16)
             : alpha(theme.palette.primary.main, 0.07),
 
-          "& .nav-icon": { transform: "scale(1.1)" },
+          '& .nav-icon': { transform: 'scale(1.1)' },
         },
-        "&.Mui-selected": {
+        '&.Mui-selected': {
           backgroundColor: alpha(theme.palette.primary.main, 0.12),
-          "&:hover": {
+          '&:hover': {
             backgroundColor: alpha(theme.palette.primary.main, 0.16),
           },
         },
         // Active left accent bar
-        "&::before": active
+        '&::before': active
           ? {
               content: '""',
-              position: "absolute",
+              position: 'absolute',
               left: -1,
-              top: "20%",
-              bottom: "20%",
+              top: '20%',
+              bottom: '20%',
               width: 3,
-              borderRadius: "0 3px 3px 0",
+              borderRadius: '0 3px 3px 0',
               backgroundColor: theme.palette.primary.main,
               boxShadow: `0 0 8px ${alpha(theme.palette.primary.main, 0.5)}`,
             }
           : {},
-        position: "relative",
-        overflow: "visible",
+        position: 'relative',
+        overflow: 'visible',
       }}
     >
       {/* Icon */}
       <ListItemIcon
         className="nav-icon"
         sx={{
-          minWidth: "auto",
-          color: "inherit",
+          minWidth: 'auto',
+          color: 'inherit',
           fontSize: isChild ? 17 : 20,
-          transition: "transform 0.2s ease, color 0.2s ease",
-          "& svg": { fontSize: "inherit" },
+          transition: 'transform 0.2s ease, color 0.2s ease',
+          '& svg': { fontSize: 'inherit' },
           ...(active && {
             filter: `drop-shadow(0 0 4px ${alpha(theme.palette.primary.main, 0.5)})`,
           }),
@@ -232,7 +209,7 @@ function NavItem({
               primary: {
                 noWrap: true,
                 sx: {
-                  fontSize: isChild ? "0.8rem" : "0.875rem",
+                  fontSize: isChild ? '0.8rem' : '0.875rem',
                   fontWeight: active ? 600 : 500,
                   lineHeight: 1.2,
                 },
@@ -247,7 +224,7 @@ function NavItem({
 
   if (collapsed) {
     return (
-      <ListItem disablePadding sx={{ display: "block" }}>
+      <ListItem disablePadding sx={{ display: 'block' }}>
         <Tooltip title={item.label} placement="right" arrow>
           {button}
         </Tooltip>
@@ -256,7 +233,7 @@ function NavItem({
   }
 
   return (
-    <ListItem disablePadding sx={{ display: "block" }}>
+    <ListItem disablePadding sx={{ display: 'block' }}>
       {button}
     </ListItem>
   );
@@ -279,10 +256,9 @@ function CollapsedGroupPopover({
   const [anchor, setAnchor] = useState<HTMLElement | null>(null);
   const open = Boolean(anchor);
   const hasActiveChild = item.children?.some((c) => c.id === activeId) ?? false;
-  const isDark = theme.palette.mode === "dark";
+  const isDark = theme.palette.mode === 'dark';
 
-  const handleOpen = (e: React.MouseEvent<HTMLElement>) =>
-    setAnchor(e.currentTarget);
+  const handleOpen = (e: React.MouseEvent<HTMLElement>) => setAnchor(e.currentTarget);
   const handleClose = () => setAnchor(null);
 
   const handleChildClick = (path: string) => {
@@ -291,9 +267,9 @@ function CollapsedGroupPopover({
   };
 
   return (
-    <ListItem disablePadding sx={{ display: "block" }}>
+    <ListItem disablePadding sx={{ display: 'block' }}>
       {/* Trigger icon button */}
-      <Tooltip title={open ? "" : item.label} placement="right" arrow>
+      <Tooltip title={open ? '' : item.label} placement="right" arrow>
         <ListItemButton
           onClick={handleOpen}
           aria-haspopup="true"
@@ -302,33 +278,33 @@ function CollapsedGroupPopover({
           sx={{
             mx: 1,
             mb: 0.25,
-            borderRadius: "9px",
+            borderRadius: '9px',
             pl: 1.5,
             pr: 1.5,
             py: 0.85,
             minHeight: 40,
-            justifyContent: "center",
-            transition: "all 0.18s ease",
-            color: hasActiveChild || open ? "primary.main" : "text.secondary",
+            justifyContent: 'center',
+            transition: 'all 0.18s ease',
+            color: hasActiveChild || open ? 'primary.main' : 'text.secondary',
             backgroundColor: open
               ? alpha(theme.palette.primary.main, 0.14)
               : hasActiveChild
                 ? alpha(theme.palette.primary.main, 0.08)
-                : "transparent",
-            "&:hover": {
+                : 'transparent',
+            '&:hover': {
               backgroundColor: alpha(theme.palette.primary.main, 0.09),
-              "& .nav-icon": { transform: "scale(1.1)" },
+              '& .nav-icon': { transform: 'scale(1.1)' },
             },
           }}
         >
           <ListItemIcon
             className="nav-icon"
             sx={{
-              minWidth: "auto",
-              color: "inherit",
+              minWidth: 'auto',
+              color: 'inherit',
               fontSize: 20,
-              transition: "transform 0.2s ease",
-              "& svg": { fontSize: "inherit" },
+              transition: 'transform 0.2s ease',
+              '& svg': { fontSize: 'inherit' },
               ...((hasActiveChild || open) && {
                 filter: `drop-shadow(0 0 4px ${alpha(theme.palette.primary.main, 0.45)})`,
               }),
@@ -344,8 +320,8 @@ function CollapsedGroupPopover({
         open={open}
         anchorEl={anchor}
         onClose={handleClose}
-        anchorOrigin={{ vertical: "top", horizontal: "right" }}
-        transformOrigin={{ vertical: "top", horizontal: "left" }}
+        anchorOrigin={{ vertical: 'top', horizontal: 'right' }}
+        transformOrigin={{ vertical: 'top', horizontal: 'left' }}
         disableAutoFocus
         slotProps={{
           paper: {
@@ -353,17 +329,13 @@ function CollapsedGroupPopover({
             sx: {
               ml: 1,
               minWidth: 200,
-              borderRadius: "12px",
-              border: "1px solid",
-              borderColor: isDark
-                ? "rgba(255,255,255,0.08)"
-                : "rgba(0,0,0,0.09)",
-              backgroundColor: isDark ? "#0E1228" : "#fff",
-              backgroundImage: "none",
-              boxShadow: isDark
-                ? "0 8px 32px rgba(0,0,0,0.65)"
-                : "0 8px 32px rgba(0,0,0,0.12)",
-              overflow: "hidden",
+              borderRadius: '12px',
+              border: '1px solid',
+              borderColor: isDark ? 'rgba(255,255,255,0.08)' : 'rgba(0,0,0,0.09)',
+              backgroundColor: isDark ? '#0E1228' : '#fff',
+              backgroundImage: 'none',
+              boxShadow: isDark ? '0 8px 32px rgba(0,0,0,0.65)' : '0 8px 32px rgba(0,0,0,0.12)',
+              overflow: 'hidden',
             },
           },
         }}
@@ -373,19 +345,19 @@ function CollapsedGroupPopover({
           sx={{
             px: 2,
             py: 1.25,
-            borderBottom: "1px solid",
-            borderColor: "divider",
-            display: "flex",
-            alignItems: "center",
+            borderBottom: '1px solid',
+            borderColor: 'divider',
+            display: 'flex',
+            alignItems: 'center',
             gap: 1,
           }}
         >
           <Box
             sx={{
-              color: "primary.main",
+              color: 'primary.main',
               fontSize: 16,
-              display: "flex",
-              "& svg": { fontSize: "inherit" },
+              display: 'flex',
+              '& svg': { fontSize: 'inherit' },
             }}
           >
             {item.icon}
@@ -394,9 +366,9 @@ function CollapsedGroupPopover({
             variant="caption"
             sx={{
               fontWeight: 700,
-              fontSize: "0.75rem",
-              color: "text.primary",
-              letterSpacing: "0.02em",
+              fontSize: '0.75rem',
+              color: 'text.primary',
+              letterSpacing: '0.02em',
             }}
           >
             {item.label}
@@ -412,38 +384,35 @@ function CollapsedGroupPopover({
                 <ListItemButton
                   onClick={() => handleChildClick(child.path)}
                   selected={isChildActive}
-                  aria-current={isChildActive ? "page" : undefined}
+                  aria-current={isChildActive ? 'page' : undefined}
                   sx={{
                     mx: 0.75,
-                    borderRadius: "8px",
+                    borderRadius: '8px',
                     py: 0.75,
                     px: 1.25,
                     gap: 1.25,
-                    color: isChildActive ? "primary.main" : "text.secondary",
+                    color: isChildActive ? 'primary.main' : 'text.secondary',
                     backgroundColor: isChildActive
                       ? alpha(theme.palette.primary.main, 0.1)
-                      : "transparent",
-                    "&:hover": {
+                      : 'transparent',
+                    '&:hover': {
                       backgroundColor: alpha(theme.palette.primary.main, 0.07),
-                      color: isChildActive ? "primary.main" : "text.primary",
+                      color: isChildActive ? 'primary.main' : 'text.primary',
                     },
-                    "&.Mui-selected": {
+                    '&.Mui-selected': {
                       backgroundColor: alpha(theme.palette.primary.main, 0.1),
-                      "&:hover": {
-                        backgroundColor: alpha(
-                          theme.palette.primary.main,
-                          0.14,
-                        ),
+                      '&:hover': {
+                        backgroundColor: alpha(theme.palette.primary.main, 0.14),
                       },
                     },
                   }}
                 >
                   <ListItemIcon
                     sx={{
-                      minWidth: "auto",
-                      color: "inherit",
+                      minWidth: 'auto',
+                      color: 'inherit',
                       fontSize: 16,
-                      "& svg": { fontSize: "inherit" },
+                      '& svg': { fontSize: 'inherit' },
                     }}
                   >
                     {child.icon}
@@ -453,7 +422,7 @@ function CollapsedGroupPopover({
                     slotProps={{
                       primary: {
                         sx: {
-                          fontSize: "0.825rem",
+                          fontSize: '0.825rem',
                           fontWeight: isChildActive ? 600 : 500,
                           lineHeight: 1.3,
                         },
@@ -491,23 +460,16 @@ function NavGroup({
   onActivate,
 }: Readonly<NavGroupProps>) {
   const theme = useTheme();
-  const hasActiveChild =
-    item.children?.some((c) => isExactActive(activeId, c.path)) ?? false;
+  const hasActiveChild = item.children?.some((c) => isExactActive(activeId, c.path)) ?? false;
   const isActive = hasActiveChild;
 
   // When collapsed → delegate to popover variant
   if (collapsed) {
-    return (
-      <CollapsedGroupPopover
-        item={item}
-        activeId={activeId}
-        onActivate={onActivate}
-      />
-    );
+    return <CollapsedGroupPopover item={item} activeId={activeId} onActivate={onActivate} />;
   }
 
   return (
-    <ListItem disablePadding sx={{ display: "block" }}>
+    <ListItem disablePadding sx={{ display: 'block' }}>
       <ListItemButton
         onClick={() => onToggle(item.id)}
         aria-label={item.label}
@@ -515,31 +477,29 @@ function NavGroup({
         sx={{
           mx: 1,
           mb: 0.25,
-          borderRadius: "9px",
+          borderRadius: '9px',
           pl: 1.5,
           pr: 1.25,
           py: 0.85,
           minHeight: 40,
           gap: 1.25,
-          transition: "all 0.18s ease",
-          color: isActive ? "primary.main" : "text.secondary",
-          backgroundColor: isActive
-            ? alpha(theme.palette.primary.main, 0.08)
-            : "transparent",
-          "&:hover": {
+          transition: 'all 0.18s ease',
+          color: isActive ? 'primary.main' : 'text.secondary',
+          backgroundColor: isActive ? alpha(theme.palette.primary.main, 0.08) : 'transparent',
+          '&:hover': {
             backgroundColor: alpha(theme.palette.primary.main, 0.07),
-            "& .nav-icon": { transform: "scale(1.1)" },
+            '& .nav-icon': { transform: 'scale(1.1)' },
           },
         }}
       >
         <ListItemIcon
           className="nav-icon"
           sx={{
-            minWidth: "auto",
-            color: "inherit",
+            minWidth: 'auto',
+            color: 'inherit',
             fontSize: 20,
-            transition: "transform 0.2s ease",
-            "& svg": { fontSize: "inherit" },
+            transition: 'transform 0.2s ease',
+            '& svg': { fontSize: 'inherit' },
             ...(isActive && {
               filter: `drop-shadow(0 0 4px ${alpha(theme.palette.primary.main, 0.45)})`,
             }),
@@ -554,7 +514,7 @@ function NavGroup({
             primary: {
               noWrap: true,
               sx: {
-                fontSize: "0.875rem",
+                fontSize: '0.875rem',
                 fontWeight: isActive ? 600 : 500,
                 lineHeight: 1.2,
               },
@@ -564,10 +524,10 @@ function NavGroup({
         />
         <Box
           sx={{
-            color: "text.secondary",
-            display: "flex",
-            transition: "transform 0.25s ease",
-            transform: expanded ? "rotate(0deg)" : "rotate(-90deg)",
+            color: 'text.secondary',
+            display: 'flex',
+            transition: 'transform 0.25s ease',
+            transform: expanded ? 'rotate(0deg)' : 'rotate(-90deg)',
             ml: 0.5,
           }}
         >
@@ -614,10 +574,7 @@ function NavSection({
 }: Readonly<NavSectionProps>) {
   return (
     <Box component="nav" aria-label={section.title ?? section.id}>
-      <SectionLabel
-        {...(section.title ? { title: section.title } : {})}
-        collapsed={collapsed}
-      />
+      <SectionLabel {...(section.title ? { title: section.title } : {})} collapsed={collapsed} />
       <List disablePadding sx={{ px: 0 }}>
         {section.items.map((item) => {
           const hasChildren = (item.children?.length ?? 0) > 0;
@@ -655,33 +612,25 @@ function NavSection({
 
 export default function Sidebar() {
   const theme = useTheme();
-  const isMobile = useMediaQuery(theme.breakpoints.down("md"));
-  const {
-    collapsed,
-    expandedIds,
-    activeId,
-    toggleCollapsed,
-    toggleExpanded,
-    setActiveId,
-  } = useSidebar();
+  const isMobile = useMediaQuery(theme.breakpoints.down('md'));
+  const { collapsed, expandedIds, activeId, toggleCollapsed, toggleExpanded, setActiveId } =
+    useSidebar();
 
   const drawerWidth = collapsed ? COLLAPSED_WIDTH : EXPANDED_WIDTH;
 
   const paperSx = {
     width: drawerWidth,
     flexShrink: 0,
-    borderRight: "1px solid",
-    borderColor: "divider",
+    borderRight: '1px solid',
+    borderColor: 'divider',
     background: theme.palette.sidebar,
-    backgroundImage: "none",
+    backgroundImage: 'none',
     transition: `width 0.25s cubic-bezier(0.4,0,0.2,1)`,
-    overflowX: "hidden",
-    display: "flex",
-    flexDirection: "column" as const,
+    overflowX: 'hidden',
+    display: 'flex',
+    flexDirection: 'column' as const,
     boxShadow:
-      theme.palette.mode === "dark"
-        ? "2px 0 20px rgba(0,0,0,0.4)"
-        : "2px 0 12px rgba(0,0,0,0.06)",
+      theme.palette.mode === 'dark' ? '2px 0 20px rgba(0,0,0,0.4)' : '2px 0 12px rgba(0,0,0,0.06)',
   };
 
   const drawerContent = (
@@ -693,16 +642,16 @@ export default function Sidebar() {
       <Box
         sx={{
           flex: 1,
-          overflowY: "auto",
-          overflowX: "hidden",
+          overflowY: 'auto',
+          overflowX: 'hidden',
           py: 1,
-          "&::-webkit-scrollbar": { width: 4 },
-          "&::-webkit-scrollbar-track": { background: "transparent" },
-          "&::-webkit-scrollbar-thumb": {
+          '&::-webkit-scrollbar': { width: 4 },
+          '&::-webkit-scrollbar-track': { background: 'transparent' },
+          '&::-webkit-scrollbar-thumb': {
             borderRadius: 4,
             background: alpha(theme.palette.primary.main, 0.2),
           },
-          "&::-webkit-scrollbar-thumb:hover": {
+          '&::-webkit-scrollbar-thumb:hover': {
             background: alpha(theme.palette.primary.main, 0.4),
           },
         }}
@@ -711,11 +660,8 @@ export default function Sidebar() {
           <Box
             key={section.id}
             sx={{
-              borderBottom:
-                idx < SIDEBAR_CONFIG.length - 1 && !collapsed
-                  ? "1px solid"
-                  : "none",
-              borderColor: "divider",
+              borderBottom: idx < SIDEBAR_CONFIG.length - 1 && !collapsed ? '1px solid' : 'none',
+              borderColor: 'divider',
               pb: idx < SIDEBAR_CONFIG.length - 1 ? 0.5 : 0,
               mb: idx < SIDEBAR_CONFIG.length - 1 ? 0.5 : 0,
             }}
@@ -738,21 +684,21 @@ export default function Sidebar() {
           sx={{
             px: 2.5,
             py: 1.25,
-            borderTop: "1px solid",
-            borderColor: "divider",
-            display: "flex",
-            alignItems: "center",
+            borderTop: '1px solid',
+            borderColor: 'divider',
+            display: 'flex',
+            alignItems: 'center',
             gap: 1,
             opacity: 0.6,
           }}
         >
-          <ChevronRightIcon sx={{ fontSize: 12, color: "text.secondary" }} />
+          <ChevronRightIcon sx={{ fontSize: 12, color: 'text.secondary' }} />
           <Typography
             variant="caption"
             sx={{
-              fontSize: "0.65rem",
-              color: "text.secondary",
-              letterSpacing: "0.05em",
+              fontSize: '0.65rem',
+              color: 'text.secondary',
+              letterSpacing: '0.05em',
             }}
           >
             NexAdmin v1.0.0
@@ -773,7 +719,7 @@ export default function Sidebar() {
         open={!collapsed}
         onClose={toggleCollapsed}
         ModalProps={{ keepMounted: true }}
-        sx={{ "& .MuiDrawer-paper": { ...paperSx, width: EXPANDED_WIDTH } }}
+        sx={{ '& .MuiDrawer-paper': { ...paperSx, width: EXPANDED_WIDTH } }}
       >
         {drawerContent}
       </Drawer>
@@ -788,7 +734,7 @@ export default function Sidebar() {
         width: drawerWidth,
         flexShrink: 0,
         transition: `width 0.25s cubic-bezier(0.4,0,0.2,1)`,
-        "& .MuiDrawer-paper": paperSx,
+        '& .MuiDrawer-paper': paperSx,
       }}
     >
       {drawerContent}

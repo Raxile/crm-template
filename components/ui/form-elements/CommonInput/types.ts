@@ -1,14 +1,7 @@
-import type { ReactNode } from "react";
-import type { SxProps, Theme } from "@mui/material";
+import type { ReactNode } from 'react';
+import type { SxProps, Theme } from '@mui/material';
 
-export type InputType =
-  | "text"
-  | "password"
-  | "number"
-  | "email"
-  | "tel"
-  | "url"
-  | "search";
+export type InputType = 'text' | 'password' | 'number' | 'email' | 'tel' | 'url' | 'search';
 
 export interface CommonInputProps {
   name: string;
@@ -29,7 +22,7 @@ export interface CommonInputProps {
   error?: boolean | undefined;
   helperText?: string | undefined;
   fullWidth?: boolean | undefined;
-  size?: "small" | "medium" | undefined;
+  size?: 'small' | 'medium' | undefined;
 
   prefix?: ReactNode;
   suffix?: ReactNode;

@@ -1,11 +1,8 @@
-"use client";
+'use client';
 
-import { useState } from "react";
-import { CAMPAIGN_WIZARD_STEPS } from "../constant";
-import {
-  CampaignFormData,
-  CampaignFormValue,
-} from "../types";
+import { useState } from 'react';
+import { CAMPAIGN_WIZARD_STEPS } from '../constant';
+import { type CampaignFormData, type CampaignFormValue } from '../types';
 
 const useWizardForm = () => {
   const [formData, setFormData] = useState<CampaignFormData>({});
@@ -16,9 +13,7 @@ const useWizardForm = () => {
     setFormData((prev) => ({ ...prev, [key]: value }));
 
   const handleNext = () => {
-    setActiveStep((prev) =>
-      Math.min(prev + 1, CAMPAIGN_WIZARD_STEPS.length - 1),
-    );
+    setActiveStep((prev) => Math.min(prev + 1, CAMPAIGN_WIZARD_STEPS.length - 1));
   };
 
   const handleBack = () => {
