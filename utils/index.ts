@@ -1,5 +1,3 @@
-export const addTwo = (a: number, b: number) => a + b;
-
 export const formatDate = (
   date: string | number | Date | null | undefined,
   options: Intl.DateTimeFormatOptions = {

@@ -18,7 +18,11 @@ import {
 } from "@mui/material";
 import Link from "next/link";
 import CommonTable from "@/components/ui/common-table";
-import type { TableColumn, TableAction, RowData } from "@/components/ui/common-table/types";
+import type {
+  TableColumn,
+  TableAction,
+  RowData,
+} from "@/components/ui/common-table/types";
 
 type SegmentType = "rule_based" | "real_time" | "ai_based";
 type SegmentStatus = "Active" | "Draft" | "Paused" | "Archived";
@@ -182,7 +186,10 @@ const DUMMY_SEGMENTS: Segment[] = [
   },
 ];
 
-const STATUS_COLOR_MAP: Record<SegmentStatus, "success" | "warning" | "error" | "default"> = {
+const STATUS_COLOR_MAP: Record<
+  SegmentStatus,
+  "success" | "warning" | "error" | "default"
+> = {
   Active: "success",
   Draft: "default",
   Paused: "warning",
@@ -259,7 +266,13 @@ const ACTIONS: TableAction[] = [
   { label: "Delete", icon: "ri-delete-bin-line" },
 ];
 
-const ALL_STATUSES: (SegmentStatus | "All")[] = ["All", "Active", "Draft", "Paused", "Archived"];
+const ALL_STATUSES: (SegmentStatus | "All")[] = [
+  "All",
+  "Active",
+  "Draft",
+  "Paused",
+  "Archived",
+];
 
 const getStatusChipColor = (
   s: SegmentStatus | "All",
@@ -287,7 +300,14 @@ const StatCard = ({ label, value, color, icon }: StatCardProps) => (
       borderRadius: 2,
     }}
   >
-    <CardContent sx={{ display: "flex", alignItems: "center", gap: 2, py: "14px !important" }}>
+    <CardContent
+      sx={{
+        display: "flex",
+        alignItems: "center",
+        gap: 2,
+        py: "14px !important",
+      }}
+    >
       <Box
         sx={{
           width: 44,
@@ -321,14 +341,17 @@ const SegmentEngine = () => {
   const [page, setPage] = useState(0);
   const [rowsPerPage, setRowsPerPage] = useState(10);
   const [search, setSearch] = useState("");
-  const [statusFilter, setStatusFilter] = useState<SegmentStatus | "All">("All");
+  const [statusFilter, setStatusFilter] = useState<SegmentStatus | "All">(
+    "All",
+  );
 
   const stats = useMemo(() => {
     const active = DUMMY_SEGMENTS.filter((s) => s.status === "Active");
     return {
       total: DUMMY_SEGMENTS.length,
       active: active.length,
-      realTime: DUMMY_SEGMENTS.filter((s) => s.refreshType === "Real-time").length,
+      realTime: DUMMY_SEGMENTS.filter((s) => s.refreshType === "Real-time")
+        .length,
       totalPlayers: active.reduce((sum, s) => sum + s.playerCount, 0),
     };
   }, []);
@@ -336,7 +359,8 @@ const SegmentEngine = () => {
   const filtered = useMemo(
     () =>
       DUMMY_SEGMENTS.filter((s) => {
-        const matchesStatus = statusFilter === "All" || s.status === statusFilter;
+        const matchesStatus =
+          statusFilter === "All" || s.status === statusFilter;
         const q = search.toLowerCase();
         const matchesSearch =
           !q ||
@@ -350,7 +374,11 @@ const SegmentEngine = () => {
   );
 
   const paginatedData = useMemo(
-    () => filtered.slice(page * rowsPerPage, page * rowsPerPage + rowsPerPage) as unknown as RowData[],
+    () =>
+      filtered.slice(
+        page * rowsPerPage,
+        page * rowsPerPage + rowsPerPage,
+      ) as unknown as RowData[],
     [filtered, page, rowsPerPage],
   );
 
@@ -436,7 +464,10 @@ const SegmentEngine = () => {
               slotProps={{
                 input: {
                   startAdornment: (
-                    <Box component="span" sx={{ mr: 1, color: "text.disabled", display: "flex" }}>
+                    <Box
+                      component="span"
+                      sx={{ mr: 1, color: "text.disabled", display: "flex" }}
+                    >
                       <i className="ri-search-line" />
                     </Box>
                   ),
@@ -458,7 +489,10 @@ const SegmentEngine = () => {
                   }}
                   variant={statusFilter === s ? "filled" : "outlined"}
                   color={getStatusChipColor(s)}
-                  sx={{ cursor: "pointer", fontWeight: statusFilter === s ? 600 : 400 }}
+                  sx={{
+                    cursor: "pointer",
+                    fontWeight: statusFilter === s ? 600 : 400,
+                  }}
                 />
               ))}
             </Stack>
