@@ -1,12 +1,12 @@
-"use client";
+'use client';
 
-import { memo } from "react";
-import Button from "@mui/material/Button";
-import Typography from "@mui/material/Typography";
-import DeleteOutlineIcon from "@mui/icons-material/DeleteOutlineRounded";
-import Stack from "@mui/material/Stack";
-import { useTheme } from "@mui/material/styles";
-import Modal from "./Modal";
+import { memo } from 'react';
+import Button from '@mui/material/Button';
+import Typography from '@mui/material/Typography';
+import DeleteOutlineIcon from '@mui/icons-material/DeleteOutlineRounded';
+import Stack from '@mui/material/Stack';
+import { useTheme } from '@mui/material/styles';
+import Modal from './Modal';
 
 export interface DeleteModalProps {
   open: boolean;
@@ -25,11 +25,11 @@ function DeleteModal({
   onClose,
   onConfirm,
   loading = false,
-  title = "Delete Item",
+  title = 'Delete Item',
   description,
   itemName,
-  confirmLabel = "Delete",
-  cancelLabel = "Cancel",
+  confirmLabel = 'Delete',
+  cancelLabel = 'Cancel',
 }: Readonly<DeleteModalProps>) {
   const theme = useTheme();
 
@@ -37,14 +37,14 @@ function DeleteModal({
     description ??
     (itemName
       ? `Are you sure you want to delete "${itemName}"? This action cannot be undone.`
-      : "Are you sure you want to delete this item? This action cannot be undone.");
+      : 'Are you sure you want to delete this item? This action cannot be undone.');
 
   return (
     <Modal
       open={open}
       onClose={onClose}
       title={
-        <Stack direction="row" sx={{ alignItems: "center", gap: 1 }}>
+        <Stack direction="row" sx={{ alignItems: 'center', gap: 1 }}>
           <DeleteOutlineIcon sx={{ color: theme.palette.error.main, fontSize: 22 }} />
           {title}
         </Stack>

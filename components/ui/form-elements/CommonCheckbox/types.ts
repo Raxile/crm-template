@@ -1,5 +1,5 @@
-import type { ReactNode } from "react";
-import type { SxProps, Theme } from "@mui/material";
+import type { ReactNode } from 'react';
+import type { SxProps, Theme } from '@mui/material';
 
 export interface CommonCheckboxProps {
   name: string;
@@ -11,7 +11,7 @@ export interface CommonCheckboxProps {
   disabled?: boolean | undefined;
   error?: boolean | undefined;
   helperText?: string | undefined;
-  size?: "small" | "medium" | undefined;
+  size?: 'small' | 'medium' | undefined;
   sx?: SxProps<Theme> | undefined;
 }
 
@@ -34,6 +34,6 @@ export interface CommonCheckboxGroupProps {
   helperText?: string | undefined;
   showSelectAll?: boolean | undefined;
   row?: boolean | undefined;
-  size?: "small" | "medium" | undefined;
+  size?: 'small' | 'medium' | undefined;
   sx?: SxProps<Theme> | undefined;
 }

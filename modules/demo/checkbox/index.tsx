@@ -1,43 +1,39 @@
-"use client";
+'use client';
 
-import { useForm, Controller } from "react-hook-form";
-import { zodResolver } from "@hookform/resolvers/zod";
-import { z } from "zod";
-import Box from "@mui/material/Box";
-import Button from "@mui/material/Button";
-import Stack from "@mui/material/Stack";
-import Typography from "@mui/material/Typography";
-import Divider from "@mui/material/Divider";
-import Alert from "@mui/material/Alert";
-import { useTheme } from "@mui/material/styles";
+import { useForm, Controller } from 'react-hook-form';
+import { zodResolver } from '@hookform/resolvers/zod';
+import { z } from 'zod';
+import Box from '@mui/material/Box';
+import Button from '@mui/material/Button';
+import Stack from '@mui/material/Stack';
+import Typography from '@mui/material/Typography';
+import Divider from '@mui/material/Divider';
+import Alert from '@mui/material/Alert';
+import { useTheme } from '@mui/material/styles';
 
-import {
-  CommonCheckbox,
-  CommonCheckboxGroup,
-  FormWrapper,
-} from "@/components/ui/form-elements";
-import DemoSection from "../_shared/DemoSection";
+import { CommonCheckbox, CommonCheckboxGroup, FormWrapper } from '@/components/ui/form-elements';
+import DemoSection from '../_shared/DemoSection';
 
 const PERMISSIONS: { label: string; value: string }[] = [
-  { label: "View dashboard", value: "view_dashboard" },
-  { label: "Edit segments", value: "edit_segments" },
-  { label: "Manage campaigns", value: "manage_campaigns" },
-  { label: "Export data", value: "export_data" },
-  { label: "Manage users", value: "manage_users" },
+  { label: 'View dashboard', value: 'view_dashboard' },
+  { label: 'Edit segments', value: 'edit_segments' },
+  { label: 'Manage campaigns', value: 'manage_campaigns' },
+  { label: 'Export data', value: 'export_data' },
+  { label: 'Manage users', value: 'manage_users' },
 ];
 
 const NOTIFICATION_CHANNELS = [
-  { label: "Email", value: "email" },
-  { label: "SMS", value: "sms" },
-  { label: "Push notifications", value: "push" },
-  { label: "Slack (enterprise only)", value: "slack", disabled: true },
+  { label: 'Email', value: 'email' },
+  { label: 'SMS', value: 'sms' },
+  { label: 'Push notifications', value: 'push' },
+  { label: 'Slack (enterprise only)', value: 'slack', disabled: true },
 ];
 
 const schema = z.object({
-  terms: z.boolean().refine((v) => v, "You must accept the terms"),
+  terms: z.boolean().refine((v) => v, 'You must accept the terms'),
   marketing: z.boolean().optional(),
-  permissions: z.array(z.string()).min(1, "Select at least one permission"),
-  notifications: z.array(z.string()).min(1, "Select at least one channel"),
+  permissions: z.array(z.string()).min(1, 'Select at least one permission'),
+  notifications: z.array(z.string()).min(1, 'Select at least one channel'),
 });
 
 type FormValues = z.infer<typeof schema>;
@@ -54,15 +50,18 @@ export default function CheckboxDemo() {
     },
   });
 
-  const { control, formState: { errors, isSubmitting, isSubmitSuccessful } } = methods;
+  const {
+    control,
+    formState: { errors, isSubmitting, isSubmitSuccessful },
+  } = methods;
 
   const onSubmit = async (data: FormValues) => {
     await new Promise((r) => setTimeout(r, 800));
-    console.log("Submitted:", data);
+    console.log('Submitted:', data);
   };
 
   return (
-    <Box sx={{ maxWidth: 720, mx: "auto", py: 5, px: 3 }}>
+    <Box sx={{ maxWidth: 720, mx: 'auto', py: 5, px: 3 }}>
       <Typography variant="h4" sx={{ fontWeight: 700, mb: 1 }}>
         CommonCheckbox & CommonCheckboxGroup
       </Typography>
@@ -82,21 +81,12 @@ export default function CheckboxDemo() {
             error
             helperText="You must accept the terms to continue"
           />
-          <CommonCheckbox
-            name="demo-dis"
-            label="Disabled checkbox"
-            checked
-            disabled
-          />
+          <CommonCheckbox name="demo-dis" label="Disabled checkbox" checked disabled />
         </Stack>
       </DemoSection>
 
       <DemoSection title="Checkbox group — vertical">
-        <CommonCheckboxGroup
-          name="demo-perms"
-          label="Permissions"
-          options={PERMISSIONS}
-        />
+        <CommonCheckboxGroup name="demo-perms" label="Permissions" options={PERMISSIONS} />
       </DemoSection>
 
       <DemoSection title="Checkbox group — horizontal row">
@@ -132,9 +122,7 @@ export default function CheckboxDemo() {
       <DemoSection title="React Hook Form + Zod validation">
         <FormWrapper methods={methods} onSubmit={onSubmit} loading={isSubmitting}>
           <Stack sx={{ gap: 3 }}>
-            {isSubmitSuccessful && (
-              <Alert severity="success">Form submitted successfully!</Alert>
-            )}
+            {isSubmitSuccessful && <Alert severity="success">Form submitted successfully!</Alert>}
 
             <Controller
               name="permissions"

@@ -1,7 +1,7 @@
 // loading.tsx is wrapped by layout.tsx, so the Sidebar, Header, and Footer
 // are already rendered. This file only needs to cover the page content area.
 
-import { Box, Skeleton } from "@mui/material";
+import { Box, Skeleton } from '@mui/material';
 
 function StatCardSkeleton() {
   return (
@@ -9,12 +9,12 @@ function StatCardSkeleton() {
       sx={{
         p: 2.5,
         borderRadius: 2,
-        border: "1px solid",
-        borderColor: "divider",
-        bgcolor: "background.paper",
+        border: '1px solid',
+        borderColor: 'divider',
+        bgcolor: 'background.paper',
       }}
     >
-      <Box sx={{ display: "flex", justifyContent: "space-between", mb: 2 }}>
+      <Box sx={{ display: 'flex', justifyContent: 'space-between', mb: 2 }}>
         <Skeleton variant="text" width={90} height={16} sx={{ borderRadius: 1 }} />
         <Skeleton variant="circular" width={32} height={32} />
       </Box>
@@ -30,9 +30,9 @@ function ChartSkeleton() {
       sx={{
         p: 2.5,
         borderRadius: 2,
-        border: "1px solid",
-        borderColor: "divider",
-        bgcolor: "background.paper",
+        border: '1px solid',
+        borderColor: 'divider',
+        bgcolor: 'background.paper',
       }}
     >
       <Skeleton variant="text" width={140} height={20} sx={{ borderRadius: 1, mb: 0.5 }} />
@@ -48,21 +48,21 @@ function TableSkeleton() {
       sx={{
         p: 2.5,
         borderRadius: 2,
-        border: "1px solid",
-        borderColor: "divider",
-        bgcolor: "background.paper",
+        border: '1px solid',
+        borderColor: 'divider',
+        bgcolor: 'background.paper',
       }}
     >
       <Skeleton variant="text" width={160} height={20} sx={{ borderRadius: 1, mb: 2.5 }} />
       {/* Table header */}
       <Box
         sx={{
-          display: "flex",
+          display: 'flex',
           gap: 2,
           mb: 1.5,
           pb: 1.5,
-          borderBottom: "1px solid",
-          borderColor: "divider",
+          borderBottom: '1px solid',
+          borderColor: 'divider',
         }}
       >
         {[100, 140, 80, 100].map((w, i) => (
@@ -75,11 +75,11 @@ function TableSkeleton() {
         <Box
           key={row}
           sx={{
-            display: "flex",
+            display: 'flex',
             gap: 2,
             py: 1.25,
-            borderBottom: "1px solid",
-            borderColor: "divider",
+            borderBottom: '1px solid',
+            borderColor: 'divider',
           }}
         >
           {[100, 140, 80, 100].map((w, col) => (
@@ -98,8 +98,8 @@ export default function Loading() {
       sx={{
         flex: 1,
         p: { xs: 2, md: 3 },
-        display: "flex",
-        flexDirection: "column",
+        display: 'flex',
+        flexDirection: 'column',
         gap: 3,
       }}
     >
@@ -112,8 +112,8 @@ export default function Loading() {
       {/* Stat cards row */}
       <Box
         sx={{
-          display: "grid",
-          gridTemplateColumns: { xs: "1fr 1fr", md: "repeat(4, 1fr)" },
+          display: 'grid',
+          gridTemplateColumns: { xs: '1fr 1fr', md: 'repeat(4, 1fr)' },
           gap: 2,
         }}
       >
@@ -125,8 +125,8 @@ export default function Loading() {
       {/* Charts row */}
       <Box
         sx={{
-          display: "grid",
-          gridTemplateColumns: { xs: "1fr", md: "2fr 1fr" },
+          display: 'grid',
+          gridTemplateColumns: { xs: '1fr', md: '2fr 1fr' },
           gap: 2,
         }}
       >

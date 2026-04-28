@@ -1,8 +1,8 @@
-"use client";
+'use client';
 
-import { useState, useMemo } from "react";
-import AddIcon from "@mui/icons-material/Add";
-import PageHeader from "@/components/layout/PageHeader";
+import { useState, useMemo } from 'react';
+import AddIcon from '@mui/icons-material/Add';
+import PageHeader from '@/components/layout/PageHeader';
 import {
   Box,
   Button,
@@ -15,13 +15,13 @@ import {
   Typography,
   useTheme,
   alpha,
-} from "@mui/material";
-import Link from "next/link";
-import CommonTable from "@/components/ui/common-table";
-import type { TableColumn, TableAction, RowData } from "@/components/ui/common-table/types";
+} from '@mui/material';
+import Link from 'next/link';
+import CommonTable from '@/components/ui/common-table';
+import type { TableColumn, TableAction, RowData } from '@/components/ui/common-table/types';
 
-type BonusType = "WELCOME" | "DEPOSIT" | "FREE_SPINS" | "CASHBACK" | "REFERRAL" | "RELOAD" | "VIP";
-type BonusStatus = "Active" | "Draft" | "Paused" | "Expired" | "Archived";
+type BonusType = 'WELCOME' | 'DEPOSIT' | 'FREE_SPINS' | 'CASHBACK' | 'REFERRAL' | 'RELOAD' | 'VIP';
+type BonusStatus = 'Active' | 'Draft' | 'Paused' | 'Expired' | 'Archived';
 
 interface Bonus {
   id: string;
@@ -40,10 +40,10 @@ interface Bonus {
 
 const DUMMY_BONUSES: Bonus[] = [
   {
-    id: "BON-001",
-    displayName: "Welcome 100% Match",
-    bonusType: "WELCOME",
-    status: "Active",
+    id: 'BON-001',
+    displayName: 'Welcome 100% Match',
+    bonusType: 'WELCOME',
+    status: 'Active',
     matchPercentage: 100,
     maxCap: 500,
     minDeposit: 20,
@@ -51,13 +51,13 @@ const DUMMY_BONUSES: Bonus[] = [
     expiryDays: 30,
     claimedCount: 4821,
     totalPayout: 241050,
-    createdAt: "2025-01-10T08:00:00Z",
+    createdAt: '2025-01-10T08:00:00Z',
   },
   {
-    id: "BON-002",
-    displayName: "Friday Reload 50%",
-    bonusType: "RELOAD",
-    status: "Active",
+    id: 'BON-002',
+    displayName: 'Friday Reload 50%',
+    bonusType: 'RELOAD',
+    status: 'Active',
     matchPercentage: 50,
     maxCap: 200,
     minDeposit: 10,
@@ -65,13 +65,13 @@ const DUMMY_BONUSES: Bonus[] = [
     expiryDays: 7,
     claimedCount: 2134,
     totalPayout: 89400,
-    createdAt: "2025-02-01T09:00:00Z",
+    createdAt: '2025-02-01T09:00:00Z',
   },
   {
-    id: "BON-003",
-    displayName: "50 Free Spins — Starburst",
-    bonusType: "FREE_SPINS",
-    status: "Active",
+    id: 'BON-003',
+    displayName: '50 Free Spins — Starburst',
+    bonusType: 'FREE_SPINS',
+    status: 'Active',
     matchPercentage: 0,
     maxCap: 50,
     minDeposit: 15,
@@ -79,13 +79,13 @@ const DUMMY_BONUSES: Bonus[] = [
     expiryDays: 14,
     claimedCount: 7650,
     totalPayout: 38250,
-    createdAt: "2025-01-20T10:00:00Z",
+    createdAt: '2025-01-20T10:00:00Z',
   },
   {
-    id: "BON-004",
-    displayName: "10% Weekly Cashback",
-    bonusType: "CASHBACK",
-    status: "Active",
+    id: 'BON-004',
+    displayName: '10% Weekly Cashback',
+    bonusType: 'CASHBACK',
+    status: 'Active',
     matchPercentage: 10,
     maxCap: 300,
     minDeposit: 0,
@@ -93,13 +93,13 @@ const DUMMY_BONUSES: Bonus[] = [
     expiryDays: 7,
     claimedCount: 3210,
     totalPayout: 96300,
-    createdAt: "2025-01-05T11:00:00Z",
+    createdAt: '2025-01-05T11:00:00Z',
   },
   {
-    id: "BON-005",
-    displayName: "Refer a Friend £25",
-    bonusType: "REFERRAL",
-    status: "Paused",
+    id: 'BON-005',
+    displayName: 'Refer a Friend £25',
+    bonusType: 'REFERRAL',
+    status: 'Paused',
     matchPercentage: 0,
     maxCap: 25,
     minDeposit: 20,
@@ -107,13 +107,13 @@ const DUMMY_BONUSES: Bonus[] = [
     expiryDays: 30,
     claimedCount: 890,
     totalPayout: 22250,
-    createdAt: "2025-02-15T14:00:00Z",
+    createdAt: '2025-02-15T14:00:00Z',
   },
   {
-    id: "BON-006",
-    displayName: "2nd Deposit 75% Match",
-    bonusType: "DEPOSIT",
-    status: "Active",
+    id: 'BON-006',
+    displayName: '2nd Deposit 75% Match',
+    bonusType: 'DEPOSIT',
+    status: 'Active',
     matchPercentage: 75,
     maxCap: 300,
     minDeposit: 20,
@@ -121,13 +121,13 @@ const DUMMY_BONUSES: Bonus[] = [
     expiryDays: 21,
     claimedCount: 1540,
     totalPayout: 115500,
-    createdAt: "2025-03-01T08:30:00Z",
+    createdAt: '2025-03-01T08:30:00Z',
   },
   {
-    id: "BON-007",
-    displayName: "VIP Monthly Reward",
-    bonusType: "VIP",
-    status: "Active",
+    id: 'BON-007',
+    displayName: 'VIP Monthly Reward',
+    bonusType: 'VIP',
+    status: 'Active',
     matchPercentage: 150,
     maxCap: 1000,
     minDeposit: 100,
@@ -135,13 +135,13 @@ const DUMMY_BONUSES: Bonus[] = [
     expiryDays: 30,
     claimedCount: 312,
     totalPayout: 312000,
-    createdAt: "2025-01-01T00:00:00Z",
+    createdAt: '2025-01-01T00:00:00Z',
   },
   {
-    id: "BON-008",
-    displayName: "Spring Promo Draft",
-    bonusType: "DEPOSIT",
-    status: "Draft",
+    id: 'BON-008',
+    displayName: 'Spring Promo Draft',
+    bonusType: 'DEPOSIT',
+    status: 'Draft',
     matchPercentage: 60,
     maxCap: 250,
     minDeposit: 25,
@@ -149,13 +149,13 @@ const DUMMY_BONUSES: Bonus[] = [
     expiryDays: 14,
     claimedCount: 0,
     totalPayout: 0,
-    createdAt: "2025-04-10T13:00:00Z",
+    createdAt: '2025-04-10T13:00:00Z',
   },
   {
-    id: "BON-009",
-    displayName: "Christmas Free Spins",
-    bonusType: "FREE_SPINS",
-    status: "Expired",
+    id: 'BON-009',
+    displayName: 'Christmas Free Spins',
+    bonusType: 'FREE_SPINS',
+    status: 'Expired',
     matchPercentage: 0,
     maxCap: 100,
     minDeposit: 10,
@@ -163,13 +163,13 @@ const DUMMY_BONUSES: Bonus[] = [
     expiryDays: 10,
     claimedCount: 5200,
     totalPayout: 26000,
-    createdAt: "2024-12-20T08:00:00Z",
+    createdAt: '2024-12-20T08:00:00Z',
   },
   {
-    id: "BON-010",
-    displayName: "Legacy Welcome Pack",
-    bonusType: "WELCOME",
-    status: "Archived",
+    id: 'BON-010',
+    displayName: 'Legacy Welcome Pack',
+    bonusType: 'WELCOME',
+    status: 'Archived',
     matchPercentage: 200,
     maxCap: 400,
     minDeposit: 20,
@@ -177,87 +177,95 @@ const DUMMY_BONUSES: Bonus[] = [
     expiryDays: 30,
     claimedCount: 9100,
     totalPayout: 364000,
-    createdAt: "2024-06-01T08:00:00Z",
+    createdAt: '2024-06-01T08:00:00Z',
   },
 ];
 
-const STATUS_COLOR_MAP: Record<BonusStatus, "success" | "warning" | "error" | "default" | "info"> = {
-  Active: "success",
-  Draft: "default",
-  Paused: "warning",
-  Expired: "error",
-  Archived: "info",
-};
+const STATUS_COLOR_MAP: Record<BonusStatus, 'success' | 'warning' | 'error' | 'default' | 'info'> =
+  {
+    Active: 'success',
+    Draft: 'default',
+    Paused: 'warning',
+    Expired: 'error',
+    Archived: 'info',
+  };
 
 const TYPE_LABEL_MAP: Record<BonusType, string> = {
-  WELCOME: "Welcome",
-  DEPOSIT: "Deposit",
-  FREE_SPINS: "Free Spins",
-  CASHBACK: "Cashback",
-  REFERRAL: "Referral",
-  RELOAD: "Reload",
-  VIP: "VIP",
+  WELCOME: 'Welcome',
+  DEPOSIT: 'Deposit',
+  FREE_SPINS: 'Free Spins',
+  CASHBACK: 'Cashback',
+  REFERRAL: 'Referral',
+  RELOAD: 'Reload',
+  VIP: 'VIP',
 };
 
 const TYPE_COLOR_MAP: Record<BonusType, string> = {
-  WELCOME: "success",
-  DEPOSIT: "primary",
-  FREE_SPINS: "secondary",
-  CASHBACK: "warning",
-  REFERRAL: "info",
-  RELOAD: "default",
-  VIP: "error",
+  WELCOME: 'success',
+  DEPOSIT: 'primary',
+  FREE_SPINS: 'secondary',
+  CASHBACK: 'warning',
+  REFERRAL: 'info',
+  RELOAD: 'default',
+  VIP: 'error',
 };
 
 const COLUMNS: TableColumn[] = [
-  { key: "id", header: "Bonus ID", type: "text", isCopy: true },
-  { key: "displayName", header: "Bonus Name", type: "text", maxWidth: 220 },
+  { key: 'id', header: 'Bonus ID', type: 'text', isCopy: true },
+  { key: 'displayName', header: 'Bonus Name', type: 'text', maxWidth: 220 },
   {
-    key: "bonusType",
-    header: "Type",
-    type: "chip",
+    key: 'bonusType',
+    header: 'Type',
+    type: 'chip',
     getValue: (v) => TYPE_LABEL_MAP[v as BonusType] ?? String(v),
-    getColor: (v) => TYPE_COLOR_MAP[v as BonusType] ?? "default",
+    getColor: (v) => TYPE_COLOR_MAP[v as BonusType] ?? 'default',
   },
   {
-    key: "status",
-    header: "Status",
-    type: "chip",
-    getColor: (v) => STATUS_COLOR_MAP[v as BonusStatus] ?? "default",
+    key: 'status',
+    header: 'Status',
+    type: 'chip',
+    getColor: (v) => STATUS_COLOR_MAP[v as BonusStatus] ?? 'default',
   },
   {
-    key: "matchPercentage",
-    header: "Match %",
-    getValue: (v) => (Number(v) > 0 ? `${v}%` : "—"),
+    key: 'matchPercentage',
+    header: 'Match %',
+    getValue: (v) => (Number(v) > 0 ? `${v}%` : '—'),
   },
-  { key: "maxCap", header: "Max Cap", type: "currency", currencySymbol: "£" },
-  { key: "minDeposit", header: "Min Deposit", type: "currency", currencySymbol: "£" },
-  { key: "wagering", header: "Wagering", getValue: (v) => `${v}x` },
-  { key: "expiryDays", header: "Expiry", getValue: (v) => `${v}d` },
-  { key: "claimedCount", header: "Claimed", getValue: (v) => Number(v).toLocaleString() },
-  { key: "totalPayout", header: "Total Payout", type: "currency", currencySymbol: "£" },
-  { key: "createdAt", header: "Created", type: "date" },
-  { key: "actions", header: "Actions" },
+  { key: 'maxCap', header: 'Max Cap', type: 'currency', currencySymbol: '£' },
+  { key: 'minDeposit', header: 'Min Deposit', type: 'currency', currencySymbol: '£' },
+  { key: 'wagering', header: 'Wagering', getValue: (v) => `${v}x` },
+  { key: 'expiryDays', header: 'Expiry', getValue: (v) => `${v}d` },
+  { key: 'claimedCount', header: 'Claimed', getValue: (v) => Number(v).toLocaleString() },
+  { key: 'totalPayout', header: 'Total Payout', type: 'currency', currencySymbol: '£' },
+  { key: 'createdAt', header: 'Created', type: 'date' },
+  { key: 'actions', header: 'Actions' },
 ];
 
 const ACTIONS: TableAction[] = [
-  { label: "Edit", icon: "ri-edit-line" },
-  { label: "Duplicate", icon: "ri-file-copy-line" },
-  { label: "Pause", icon: "ri-pause-circle-line" },
-  { label: "Delete", icon: "ri-delete-bin-line" },
+  { label: 'Edit', icon: 'ri-edit-line' },
+  { label: 'Duplicate', icon: 'ri-file-copy-line' },
+  { label: 'Pause', icon: 'ri-pause-circle-line' },
+  { label: 'Delete', icon: 'ri-delete-bin-line' },
 ];
 
-const ALL_STATUSES: (BonusStatus | "All")[] = ["All", "Active", "Draft", "Paused", "Expired", "Archived"];
+const ALL_STATUSES: (BonusStatus | 'All')[] = [
+  'All',
+  'Active',
+  'Draft',
+  'Paused',
+  'Expired',
+  'Archived',
+];
 
 const getStatusChipColor = (
-  s: BonusStatus | "All",
-): "primary" | "success" | "warning" | "error" | "default" | "info" => {
-  if (s === "All") return "primary";
-  if (s === "Active") return "success";
-  if (s === "Paused") return "warning";
-  if (s === "Expired") return "error";
-  if (s === "Archived") return "info";
-  return "default";
+  s: BonusStatus | 'All',
+): 'primary' | 'success' | 'warning' | 'error' | 'default' | 'info' => {
+  if (s === 'All') return 'primary';
+  if (s === 'Active') return 'success';
+  if (s === 'Paused') return 'warning';
+  if (s === 'Expired') return 'error';
+  if (s === 'Archived') return 'info';
+  return 'default';
 };
 
 interface StatCardProps {
@@ -272,19 +280,19 @@ const StatCard = ({ label, value, color, icon }: StatCardProps) => (
     sx={{
       flex: 1,
       border: `1px solid ${alpha(color, 0.2)}`,
-      boxShadow: "none",
+      boxShadow: 'none',
       borderRadius: 2,
     }}
   >
-    <CardContent sx={{ display: "flex", alignItems: "center", gap: 2, py: "14px !important" }}>
+    <CardContent sx={{ display: 'flex', alignItems: 'center', gap: 2, py: '14px !important' }}>
       <Box
         sx={{
           width: 44,
           height: 44,
           borderRadius: 2,
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "center",
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'center',
           backgroundColor: alpha(color, 0.12),
           color,
           flexShrink: 0,
@@ -309,11 +317,11 @@ const Bonuses = () => {
   const theme = useTheme();
   const [page, setPage] = useState(0);
   const [rowsPerPage, setRowsPerPage] = useState(10);
-  const [search, setSearch] = useState("");
-  const [statusFilter, setStatusFilter] = useState<BonusStatus | "All">("All");
+  const [search, setSearch] = useState('');
+  const [statusFilter, setStatusFilter] = useState<BonusStatus | 'All'>('All');
 
   const stats = useMemo(() => {
-    const active = DUMMY_BONUSES.filter((b) => b.status === "Active");
+    const active = DUMMY_BONUSES.filter((b) => b.status === 'Active');
     return {
       total: DUMMY_BONUSES.length,
       active: active.length,
@@ -325,7 +333,7 @@ const Bonuses = () => {
   const filtered = useMemo(
     () =>
       DUMMY_BONUSES.filter((b) => {
-        const matchesStatus = statusFilter === "All" || b.status === statusFilter;
+        const matchesStatus = statusFilter === 'All' || b.status === statusFilter;
         const q = search.toLowerCase();
         const matchesSearch =
           !q ||
@@ -338,12 +346,13 @@ const Bonuses = () => {
   );
 
   const paginatedData = useMemo(
-    () => filtered.slice(page * rowsPerPage, page * rowsPerPage + rowsPerPage) as unknown as RowData[],
+    () =>
+      filtered.slice(page * rowsPerPage, page * rowsPerPage + rowsPerPage) as unknown as RowData[],
     [filtered, page, rowsPerPage],
   );
 
   const handleActionClick = (action: TableAction, row: RowData) => {
-    console.log(`${action.label}:`, row["displayName"]);
+    console.log(`${action.label}:`, row['displayName']);
   };
 
   return (
@@ -362,7 +371,7 @@ const Bonuses = () => {
 
       {/* Stat cards */}
       <Box sx={{ px: { xs: 2, md: 3 }, mb: 3 }}>
-        <Stack direction={{ xs: "column", sm: "row" }} spacing={2}>
+        <Stack direction={{ xs: 'column', sm: 'row' }} spacing={2}>
           <StatCard
             label="Total Bonuses"
             value={stats.total}
@@ -395,9 +404,9 @@ const Bonuses = () => {
         <Card
           sx={{
             borderRadius: 2,
-            boxShadow: "none",
+            boxShadow: 'none',
             border: `1px solid ${theme.palette.divider}`,
-            overflow: "clip",
+            overflow: 'clip',
           }}
         >
           {/* Toolbar */}
@@ -405,10 +414,10 @@ const Bonuses = () => {
             sx={{
               px: 2,
               py: 1.5,
-              display: "flex",
-              alignItems: "center",
+              display: 'flex',
+              alignItems: 'center',
               gap: 2,
-              flexWrap: "wrap",
+              flexWrap: 'wrap',
               borderBottom: `1px solid ${theme.palette.divider}`,
             }}
           >
@@ -424,7 +433,7 @@ const Bonuses = () => {
               slotProps={{
                 input: {
                   startAdornment: (
-                    <Box component="span" sx={{ mr: 1, color: "text.disabled", display: "flex" }}>
+                    <Box component="span" sx={{ mr: 1, color: 'text.disabled', display: 'flex' }}>
                       <i className="ri-search-line" />
                     </Box>
                   ),
@@ -434,7 +443,7 @@ const Bonuses = () => {
 
             <Divider orientation="vertical" flexItem />
 
-            <Stack direction="row" spacing={0.75} sx={{ flexWrap: "wrap" }}>
+            <Stack direction="row" spacing={0.75} sx={{ flexWrap: 'wrap' }}>
               {ALL_STATUSES.map((s) => (
                 <Chip
                   key={s}
@@ -444,16 +453,16 @@ const Bonuses = () => {
                     setStatusFilter(s);
                     setPage(0);
                   }}
-                  variant={statusFilter === s ? "filled" : "outlined"}
+                  variant={statusFilter === s ? 'filled' : 'outlined'}
                   color={getStatusChipColor(s)}
-                  sx={{ cursor: "pointer", fontWeight: statusFilter === s ? 600 : 400 }}
+                  sx={{ cursor: 'pointer', fontWeight: statusFilter === s ? 600 : 400 }}
                 />
               ))}
             </Stack>
 
-            <Box sx={{ ml: "auto" }}>
+            <Box sx={{ ml: 'auto' }}>
               <Typography variant="caption" color="text.secondary">
-                {filtered.length} result{filtered.length !== 1 ? "s" : ""}
+                {filtered.length} result{filtered.length !== 1 ? 's' : ''}
               </Typography>
             </Box>
           </Box>
@@ -477,8 +486,8 @@ const Bonuses = () => {
             noCard
             showTotalRow
             totalColumns={{
-              claimedCount: "sum",
-              totalPayout: "sum",
+              claimedCount: 'sum',
+              totalPayout: 'sum',
             }}
           />
         </Card>

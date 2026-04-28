@@ -7,22 +7,22 @@ import {
   FormControlLabel,
   Alert,
   Button,
-} from "@mui/material";
-import React from "react";
-import { DateTimePicker } from "@/components/ui/form-elements";
-import { DripStep, StepProps } from "../../types";
+} from '@mui/material';
+import React from 'react';
+import { DateTimePicker } from '@/components/ui/form-elements';
+import { type DripStep, type StepProps } from '../../types';
 
 const TIMEZONE_OPTIONS = [
-  "UTC",
-  "Player local time",
-  "UTC+0 (London)",
-  "UTC+1 (Berlin/Paris)",
-  "UTC-5 (New York)",
-  "UTC-8 (Los Angeles)",
+  'UTC',
+  'Player local time',
+  'UTC+0 (London)',
+  'UTC+1 (Berlin/Paris)',
+  'UTC-5 (New York)',
+  'UTC-8 (Los Angeles)',
 ];
 
 const CampaignScheduleStep: React.FC<StepProps> = ({ formData, onChange }) => {
-  const isDrip = formData.campaignType === "Drip sequence";
+  const isDrip = formData.campaignType === 'Drip sequence';
 
   const dripSteps: DripStep[] = formData.dripSteps || [];
 
@@ -30,34 +30,30 @@ const CampaignScheduleStep: React.FC<StepProps> = ({ formData, onChange }) => {
     const newStep: DripStep = {
       label: `Day ${dripSteps.length * 3}`,
       delay: dripSteps.length * 3,
-      time: "12:00:00",
-      purpose: "",
+      time: '12:00:00',
+      purpose: '',
     };
     const newSteps: DripStep[] = [...dripSteps, newStep];
-    onChange("dripSteps", newSteps);
+    onChange('dripSteps', newSteps);
   };
 
-  const updateDripStep = (
-    index: number,
-    key: keyof DripStep,
-    value: string | number,
-  ) => {
+  const updateDripStep = (index: number, key: keyof DripStep, value: string | number) => {
     const updated: DripStep[] = [...dripSteps];
     updated[index] = {
       ...updated[index],
       [key]: value,
     } as DripStep;
 
-    onChange("dripSteps", updated);
+    onChange('dripSteps', updated);
   };
 
   return (
     <Box
       sx={{
-        display: "grid",
+        display: 'grid',
         gridTemplateColumns: {
-          xs: "1fr",
-          md: "1fr 1fr",
+          xs: '1fr',
+          md: '1fr 1fr',
         },
         gap: 3,
       }}
@@ -67,8 +63,8 @@ const CampaignScheduleStep: React.FC<StepProps> = ({ formData, onChange }) => {
         <DateTimePicker
           name="sendDateTime"
           label="Send Date & Time"
-          value={formData.sendDateTime || ""}
-          onChange={(e) => onChange("sendDateTime", e.target.value)}
+          value={formData.sendDateTime || ''}
+          onChange={(e) => onChange('sendDateTime', e.target.value)}
         />
 
         <Alert sx={{ mt: 1 }} severity="info">
@@ -82,8 +78,8 @@ const CampaignScheduleStep: React.FC<StepProps> = ({ formData, onChange }) => {
           select
           fullWidth
           label="Time Zone"
-          value={formData.timezone || "UTC"}
-          onChange={(e) => onChange("timezone", e.target.value)}
+          value={formData.timezone || 'UTC'}
+          onChange={(e) => onChange('timezone', e.target.value)}
           size="small"
         >
           {TIMEZONE_OPTIONS.map((tz) => (
@@ -100,7 +96,7 @@ const CampaignScheduleStep: React.FC<StepProps> = ({ formData, onChange }) => {
           control={
             <Switch
               checked={formData.playerLocalTime || false}
-              onChange={(e) => onChange("playerLocalTime", e.target.checked)}
+              onChange={(e) => onChange('playerLocalTime', e.target.checked)}
             />
           }
           label="Send in Player Local Time"
@@ -113,7 +109,7 @@ const CampaignScheduleStep: React.FC<StepProps> = ({ formData, onChange }) => {
           control={
             <Switch
               checked={formData.quietHours || false}
-              onChange={(e) => onChange("quietHours", e.target.checked)}
+              onChange={(e) => onChange('quietHours', e.target.checked)}
             />
           }
           label="Enable Quiet Hours (22:00 – 08:00)"
@@ -125,8 +121,8 @@ const CampaignScheduleStep: React.FC<StepProps> = ({ formData, onChange }) => {
         <DateTimePicker
           name="expiry"
           label="Campaign Expiry"
-          value={formData.expiry || ""}
-          onChange={(e) => onChange("expiry", e.target.value)}
+          value={formData.expiry || ''}
+          onChange={(e) => onChange('expiry', e.target.value)}
         />
       </Box>
 
@@ -136,15 +132,15 @@ const CampaignScheduleStep: React.FC<StepProps> = ({ formData, onChange }) => {
           fullWidth
           type="number"
           label="Max Sends Per Player"
-          value={formData.maxSends || ""}
-          onChange={(e) => onChange("maxSends", Number(e.target.value))}
+          value={formData.maxSends || ''}
+          onChange={(e) => onChange('maxSends', Number(e.target.value))}
           size="small"
         />
       </Box>
 
       {/* DRIP SEQUENCE */}
       {isDrip && (
-        <Box sx={{ gridColumn: "1 / -1" }}>
+        <Box sx={{ gridColumn: '1 / -1' }}>
           <Typography variant="subtitle2" sx={{ mb: 2 }}>
             Drip Sequence Steps
           </Typography>
@@ -153,10 +149,10 @@ const CampaignScheduleStep: React.FC<StepProps> = ({ formData, onChange }) => {
             <Box
               key={index}
               sx={{
-                display: "grid",
+                display: 'grid',
                 gridTemplateColumns: {
-                  xs: "1fr",
-                  md: "1fr 1fr 1fr",
+                  xs: '1fr',
+                  md: '1fr 1fr 1fr',
                 },
                 gap: 2,
                 mb: 2,
@@ -166,7 +162,7 @@ const CampaignScheduleStep: React.FC<StepProps> = ({ formData, onChange }) => {
                 fullWidth
                 label="Label"
                 value={step.label}
-                onChange={(e) => updateDripStep(index, "label", e.target.value)}
+                onChange={(e) => updateDripStep(index, 'label', e.target.value)}
                 size="small"
               />
 
@@ -175,9 +171,7 @@ const CampaignScheduleStep: React.FC<StepProps> = ({ formData, onChange }) => {
                 type="number"
                 label="Delay (days)"
                 value={step.delay}
-                onChange={(e) =>
-                  updateDripStep(index, "delay", Number(e.target.value))
-                }
+                onChange={(e) => updateDripStep(index, 'delay', Number(e.target.value))}
                 size="small"
               />
 
@@ -185,18 +179,16 @@ const CampaignScheduleStep: React.FC<StepProps> = ({ formData, onChange }) => {
                 fullWidth
                 label="Send Time (HH:MM:SS)"
                 value={step.time}
-                onChange={(e) => updateDripStep(index, "time", e.target.value)}
+                onChange={(e) => updateDripStep(index, 'time', e.target.value)}
                 size="small"
               />
 
               <TextField
                 fullWidth
-                sx={{ gridColumn: "1 / -1" }}
+                sx={{ gridColumn: '1 / -1' }}
                 label="Purpose"
                 value={step.purpose}
-                onChange={(e) =>
-                  updateDripStep(index, "purpose", e.target.value)
-                }
+                onChange={(e) => updateDripStep(index, 'purpose', e.target.value)}
                 size="small"
               />
             </Box>
@@ -209,10 +201,10 @@ const CampaignScheduleStep: React.FC<StepProps> = ({ formData, onChange }) => {
       )}
 
       {/* Final Warning */}
-      <Box sx={{ gridColumn: "1 / -1" }}>
+      <Box sx={{ gridColumn: '1 / -1' }}>
         <Alert severity="warning">
-          Ensure scheduling aligns with channel best practices and user time
-          zones to maximize engagement.
+          Ensure scheduling aligns with channel best practices and user time zones to maximize
+          engagement.
         </Alert>
       </Box>
     </Box>

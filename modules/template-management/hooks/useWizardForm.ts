@@ -1,8 +1,8 @@
-"use client";
+'use client';
 
-import { useState } from "react";
-import { TEMPLATE_WIZARD_STEPS } from "../constant";
-import { TemplateFormData, TemplateFormValue } from "../types";
+import { useState } from 'react';
+import { TEMPLATE_WIZARD_STEPS } from '../constant';
+import { type TemplateFormData, type TemplateFormValue } from '../types';
 
 const useWizardForm = () => {
   const [formData, setFormData] = useState<TemplateFormData>({});
@@ -13,9 +13,7 @@ const useWizardForm = () => {
     setFormData((prev) => ({ ...prev, [key]: value }));
 
   const handleNext = () => {
-    setActiveStep((prev) =>
-      Math.min(prev + 1, TEMPLATE_WIZARD_STEPS.length - 1),
-    );
+    setActiveStep((prev) => Math.min(prev + 1, TEMPLATE_WIZARD_STEPS.length - 1));
   };
 
   const handleBack = () => {

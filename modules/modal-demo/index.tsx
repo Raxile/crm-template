@@ -1,27 +1,27 @@
-"use client";
+'use client';
 
-import { useState } from "react";
-import Box from "@mui/material/Box";
-import Button from "@mui/material/Button";
-import TextField from "@mui/material/TextField";
-import Typography from "@mui/material/Typography";
-import Stack from "@mui/material/Stack";
-import Divider from "@mui/material/Divider";
-import Chip from "@mui/material/Chip";
-import { useTheme } from "@mui/material/styles";
-import Modal, { DeleteModal, ConfirmationModal } from "@/components/ui/Modal";
+import { useState } from 'react';
+import Box from '@mui/material/Box';
+import Button from '@mui/material/Button';
+import TextField from '@mui/material/TextField';
+import Typography from '@mui/material/Typography';
+import Stack from '@mui/material/Stack';
+import Divider from '@mui/material/Divider';
+import Chip from '@mui/material/Chip';
+import { useTheme } from '@mui/material/styles';
+import Modal, { DeleteModal, ConfirmationModal } from '@/components/ui/Modal';
 
 type ActiveDemo =
-  | "basic"
-  | "confirmation"
-  | "form"
-  | "alert"
-  | "loading"
-  | "slide"
-  | "delete"
-  | "confirm-warning"
-  | "confirm-info"
-  | "confirm-error"
+  | 'basic'
+  | 'confirmation'
+  | 'form'
+  | 'alert'
+  | 'loading'
+  | 'slide'
+  | 'delete'
+  | 'confirm-warning'
+  | 'confirm-info'
+  | 'confirm-error'
   | null;
 
 export default function ModalDemo() {
@@ -52,7 +52,7 @@ export default function ModalDemo() {
   };
 
   return (
-    <Box sx={{ maxWidth: 800, mx: "auto", py: theme.spacing(5), px: theme.spacing(3) }}>
+    <Box sx={{ maxWidth: 800, mx: 'auto', py: theme.spacing(5), px: theme.spacing(3) }}>
       <Typography variant="h4" sx={{ fontWeight: 700, mb: theme.spacing(1) }}>
         Modal Component Demo
       </Typography>
@@ -62,17 +62,17 @@ export default function ModalDemo() {
 
       {/* ── Variants ── */}
       <SectionLabel label="Variants" />
-      <Stack direction="row" sx={{ flexWrap: "wrap", gap: 2, mb: theme.spacing(5) }}>
-        <Button variant="contained" onClick={open("basic")}>
+      <Stack direction="row" sx={{ flexWrap: 'wrap', gap: 2, mb: theme.spacing(5) }}>
+        <Button variant="contained" onClick={open('basic')}>
           Default
         </Button>
-        <Button variant="contained" color="warning" onClick={open("confirmation")}>
+        <Button variant="contained" color="warning" onClick={open('confirmation')}>
           Confirmation
         </Button>
-        <Button variant="contained" color="primary" onClick={open("form")}>
+        <Button variant="contained" color="primary" onClick={open('form')}>
           Form
         </Button>
-        <Button variant="contained" color="error" onClick={open("alert")}>
+        <Button variant="contained" color="error" onClick={open('alert')}>
           Alert
         </Button>
       </Stack>
@@ -81,17 +81,22 @@ export default function ModalDemo() {
 
       {/* ── Common modals ── */}
       <SectionLabel label="Common Modals" />
-      <Stack direction="row" sx={{ flexWrap: "wrap", gap: 2, mb: theme.spacing(5) }}>
-        <Button variant="contained" color="error" onClick={open("delete")}>
+      <Stack direction="row" sx={{ flexWrap: 'wrap', gap: 2, mb: theme.spacing(5) }}>
+        <Button variant="contained" color="error" onClick={open('delete')}>
           Delete Modal
         </Button>
-        <Button variant="contained" color="warning" onClick={open("confirm-warning")}>
+        <Button variant="contained" color="warning" onClick={open('confirm-warning')}>
           Confirm (Warning)
         </Button>
-        <Button variant="contained" color="info" onClick={open("confirm-info")}>
+        <Button variant="contained" color="info" onClick={open('confirm-info')}>
           Confirm (Info)
         </Button>
-        <Button variant="contained" color="error" onClick={open("confirm-error")} sx={{ opacity: 0.85 }}>
+        <Button
+          variant="contained"
+          color="error"
+          onClick={open('confirm-error')}
+          sx={{ opacity: 0.85 }}
+        >
           Confirm (Error)
         </Button>
       </Stack>
@@ -100,11 +105,11 @@ export default function ModalDemo() {
 
       {/* ── States & transitions ── */}
       <SectionLabel label="States & Transitions" />
-      <Stack direction="row" sx={{ flexWrap: "wrap", gap: 2 }}>
-        <Button variant="outlined" onClick={open("loading")}>
+      <Stack direction="row" sx={{ flexWrap: 'wrap', gap: 2 }}>
+        <Button variant="outlined" onClick={open('loading')}>
           Loading State
         </Button>
-        <Button variant="outlined" onClick={open("slide")}>
+        <Button variant="outlined" onClick={open('slide')}>
           Slide Transition
         </Button>
       </Stack>
@@ -112,7 +117,7 @@ export default function ModalDemo() {
       {/* ──────────────────────────────────────────────────────── */}
       {/* Default */}
       <Modal
-        open={active === "basic"}
+        open={active === 'basic'}
         onClose={close}
         title="What is this component?"
         maxWidth="sm"
@@ -131,7 +136,7 @@ export default function ModalDemo() {
 
       {/* Confirmation */}
       <Modal
-        open={active === "confirmation"}
+        open={active === 'confirmation'}
         onClose={close}
         title="Delete this record?"
         variant="confirmation"
@@ -162,7 +167,7 @@ export default function ModalDemo() {
 
       {/* Form */}
       <Modal
-        open={active === "form"}
+        open={active === 'form'}
         onClose={close}
         title="Edit Profile"
         variant="form"
@@ -198,7 +203,7 @@ export default function ModalDemo() {
 
       {/* Alert */}
       <Modal
-        open={active === "alert"}
+        open={active === 'alert'}
         onClose={close}
         title="Session Expired"
         variant="alert"
@@ -219,7 +224,7 @@ export default function ModalDemo() {
 
       {/* Loading overlay */}
       <Modal
-        open={active === "loading"}
+        open={active === 'loading'}
         onClose={close}
         title="Processing Request"
         loading
@@ -237,7 +242,7 @@ export default function ModalDemo() {
 
       {/* Slide transition */}
       <Modal
-        open={active === "slide"}
+        open={active === 'slide'}
         onClose={close}
         title="Slide Transition"
         transitionVariant="slide"
@@ -256,7 +261,7 @@ export default function ModalDemo() {
 
       {/* ── Common: Delete ── */}
       <DeleteModal
-        open={active === "delete"}
+        open={active === 'delete'}
         onClose={close}
         onConfirm={handleConfirm}
         loading={confirmLoading}
@@ -265,7 +270,7 @@ export default function ModalDemo() {
 
       {/* ── Common: Confirmation variants ── */}
       <ConfirmationModal
-        open={active === "confirm-warning"}
+        open={active === 'confirm-warning'}
         onClose={close}
         onConfirm={handleConfirm}
         loading={confirmLoading}
@@ -276,7 +281,7 @@ export default function ModalDemo() {
       />
 
       <ConfirmationModal
-        open={active === "confirm-info"}
+        open={active === 'confirm-info'}
         onClose={close}
         onConfirm={handleConfirm}
         loading={confirmLoading}
@@ -287,7 +292,7 @@ export default function ModalDemo() {
       />
 
       <ConfirmationModal
-        open={active === "confirm-error"}
+        open={active === 'confirm-error'}
         onClose={close}
         onConfirm={handleConfirm}
         loading={confirmLoading}

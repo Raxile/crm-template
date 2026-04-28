@@ -1,1 +1,1 @@
-export const DEMO_MODE = "DEMO_MODE"
+export const DEMO_MODE = 'DEMO_MODE';

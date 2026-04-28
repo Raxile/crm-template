@@ -1,14 +1,14 @@
-"use client";
+'use client';
 
-import { memo, useCallback } from "react";
-import FormControl from "@mui/material/FormControl";
-import FormLabel from "@mui/material/FormLabel";
-import RadioGroup from "@mui/material/RadioGroup";
-import FormControlLabel from "@mui/material/FormControlLabel";
-import Radio from "@mui/material/Radio";
-import FormHelperText from "@mui/material/FormHelperText";
-import { useTheme } from "@mui/material/styles";
-import type { CommonRadioGroupProps } from "./types";
+import { memo, useCallback } from 'react';
+import FormControl from '@mui/material/FormControl';
+import FormLabel from '@mui/material/FormLabel';
+import RadioGroup from '@mui/material/RadioGroup';
+import FormControlLabel from '@mui/material/FormControlLabel';
+import Radio from '@mui/material/Radio';
+import FormHelperText from '@mui/material/FormHelperText';
+import { useTheme } from '@mui/material/styles';
+import type { CommonRadioGroupProps } from './types';
 
 function CommonRadioGroup({
   name,
@@ -22,7 +22,7 @@ function CommonRadioGroup({
   disabled = false,
   error = false,
   helperText,
-  size = "small",
+  size = 'small',
   sx,
 }: Readonly<CommonRadioGroupProps>) {
   const theme = useTheme();
@@ -31,26 +31,20 @@ function CommonRadioGroup({
     (_: React.ChangeEvent<HTMLInputElement>, val: string) => {
       onChange?.(val);
     },
-    [onChange]
+    [onChange],
   );
 
   return (
-    <FormControl
-      component="fieldset"
-      error={error}
-      disabled={disabled}
-      required={required}
-      sx={sx}
-    >
+    <FormControl component="fieldset" error={error} disabled={disabled} required={required} sx={sx}>
       {label && (
         <FormLabel
           component="legend"
           sx={{
-            fontSize: "0.8125rem",
+            fontSize: '0.8125rem',
             color: theme.palette.text.secondary,
             mb: 0.5,
-            "&.Mui-focused": { color: theme.palette.primary.main },
-            "&.Mui-error": { color: theme.palette.error.main },
+            '&.Mui-focused': { color: theme.palette.primary.main },
+            '&.Mui-error': { color: theme.palette.error.main },
           }}
         >
           {label}
@@ -59,7 +53,7 @@ function CommonRadioGroup({
 
       <RadioGroup
         name={name}
-        value={value ?? ""}
+        value={value ?? ''}
         onChange={handleChange}
         onBlur={onBlur}
         row={row}
@@ -73,8 +67,8 @@ function CommonRadioGroup({
             control={<Radio size={size} />}
             label={opt.label}
             sx={{
-              "& .MuiFormControlLabel-label": {
-                fontSize: "0.875rem",
+              '& .MuiFormControlLabel-label': {
+                fontSize: '0.875rem',
                 color: theme.palette.text.primary,
               },
             }}

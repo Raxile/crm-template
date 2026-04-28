@@ -1,13 +1,13 @@
-"use client";
+'use client';
 
-import React from "react";
-import { DatePicker as MuiDatePicker } from "@mui/x-date-pickers/DatePicker";
-import { LocalizationProvider } from "@mui/x-date-pickers/LocalizationProvider";
-import { AdapterDayjs } from "@mui/x-date-pickers/AdapterDayjs";
-import { useTheme } from "@mui/material/styles";
-import dayjs, { Dayjs } from "dayjs";
-import utc from "dayjs/plugin/utc";
-import timezone from "dayjs/plugin/timezone";
+import React from 'react';
+import { DatePicker as MuiDatePicker } from '@mui/x-date-pickers/DatePicker';
+import { LocalizationProvider } from '@mui/x-date-pickers/LocalizationProvider';
+import { AdapterDayjs } from '@mui/x-date-pickers/AdapterDayjs';
+import { useTheme } from '@mui/material/styles';
+import dayjs, { type Dayjs } from 'dayjs';
+import utc from 'dayjs/plugin/utc';
+import timezone from 'dayjs/plugin/timezone';
 
 dayjs.extend(utc);
 dayjs.extend(timezone);
@@ -24,8 +24,8 @@ export interface DatePickerProps {
   required?: boolean;
   disabled?: boolean;
   fullWidth?: boolean;
-  variant?: "outlined" | "filled" | "standard";
-  size?: "small" | "medium";
+  variant?: 'outlined' | 'filled' | 'standard';
+  size?: 'small' | 'medium';
   format?: string;
   minDate?: string;
   maxDate?: string;
@@ -43,41 +43,37 @@ const DatePicker: React.FC<DatePickerProps> = ({
   required = false,
   disabled = false,
   fullWidth = true,
-  variant = "outlined",
-  size = "small",
-  format = "YYYY-MM-DD",
+  variant = 'outlined',
+  size = 'small',
+  format = 'YYYY-MM-DD',
   minDate,
   maxDate,
 }) => {
   const theme = useTheme();
 
   const inputStyles = {
-    "& .MuiOutlinedInput-root": {
+    '& .MuiOutlinedInput-root': {
       color: theme.palette.text.primary,
-      "& fieldset": {
+      '& fieldset': {
         borderColor: error ? theme.palette.error.main : theme.palette.divider,
       },
-      "&:hover fieldset": {
-        borderColor: error
-          ? theme.palette.error.main
-          : theme.palette.text.secondary,
+      '&:hover fieldset': {
+        borderColor: error ? theme.palette.error.main : theme.palette.text.secondary,
       },
-      "&.Mui-focused fieldset": {
-        borderColor: error
-          ? theme.palette.error.main
-          : theme.palette.primary.main,
+      '&.Mui-focused fieldset': {
+        borderColor: error ? theme.palette.error.main : theme.palette.primary.main,
       },
-      "&.Mui-disabled fieldset": {
+      '&.Mui-disabled fieldset': {
         borderColor: theme.palette.action.disabled,
       },
     },
-    "& .MuiInputLabel-root": {
+    '& .MuiInputLabel-root': {
       color: theme.palette.text.secondary,
-      "&.Mui-focused": {
+      '&.Mui-focused': {
         color: error ? theme.palette.error.main : theme.palette.primary.main,
       },
     },
-    "& .MuiFormHelperText-root": {
+    '& .MuiFormHelperText-root': {
       color: error ? theme.palette.error.main : theme.palette.text.secondary,
     },
   };
@@ -86,7 +82,7 @@ const DatePicker: React.FC<DatePickerProps> = ({
 
   const handleChange = (newValue: Dayjs | null) => {
     if (onChange) {
-      let formattedValue = "";
+      let formattedValue = '';
       if (newValue && newValue.isValid()) {
         formattedValue = newValue.utc().toISOString();
       }

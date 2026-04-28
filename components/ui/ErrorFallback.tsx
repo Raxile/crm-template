@@ -1,22 +1,13 @@
-"use client";
+'use client';
 
-import {
-  Box,
-  Button,
-  Typography,
-  Alert,
-  AlertTitle,
-  Collapse,
-  Paper,
-  alpha,
-} from "@mui/material";
-import { useTheme } from "@mui/material/styles";
-import ErrorOutlineOutlinedIcon from "@mui/icons-material/ErrorOutlineOutlined";
-import RefreshIcon from "@mui/icons-material/Refresh";
-import HomeIcon from "@mui/icons-material/Home";
-import BugReportIcon from "@mui/icons-material/BugReport";
-import { useState } from "react";
-import Link from "next/link";
+import { Box, Button, Typography, Alert, AlertTitle, Collapse, Paper, alpha } from '@mui/material';
+import { useTheme } from '@mui/material/styles';
+import ErrorOutlineOutlinedIcon from '@mui/icons-material/ErrorOutlineOutlined';
+import RefreshIcon from '@mui/icons-material/Refresh';
+import HomeIcon from '@mui/icons-material/Home';
+import BugReportIcon from '@mui/icons-material/BugReport';
+import { useState } from 'react';
+import Link from 'next/link';
 
 export interface ErrorFallbackProps {
   error: Error & { digest?: string };
@@ -38,21 +29,21 @@ export default function ErrorFallback({
   error,
   onRetry,
   showHomeButton = true,
-  title = "Something went wrong",
-  description = "An unexpected error occurred. Please try again, or return to the dashboard.",
+  title = 'Something went wrong',
+  description = 'An unexpected error occurred. Please try again, or return to the dashboard.',
 }: Readonly<ErrorFallbackProps>) {
   const theme = useTheme();
   const [showDetails, setShowDetails] = useState(false);
-  const isDev = process.env.NODE_ENV === "development";
+  const isDev = process.env.NODE_ENV === 'development';
 
   return (
     <Box
       role="alert"
       sx={{
-        display: "flex",
-        alignItems: "center",
-        justifyContent: "center",
-        minHeight: "60vh",
+        display: 'flex',
+        alignItems: 'center',
+        justifyContent: 'center',
+        minHeight: '60vh',
         p: 3,
       }}
     >
@@ -60,12 +51,12 @@ export default function ErrorFallback({
         elevation={0}
         sx={{
           maxWidth: 520,
-          width: "100%",
+          width: '100%',
           p: { xs: 3, sm: 4 },
           borderRadius: 3,
           border: `1px solid ${alpha(theme.palette.error.main, 0.25)}`,
           background: alpha(theme.palette.error.main, 0.04),
-          textAlign: "center",
+          textAlign: 'center',
         }}
       >
         {/* Icon */}
@@ -73,16 +64,16 @@ export default function ErrorFallback({
           sx={{
             width: 72,
             height: 72,
-            borderRadius: "50%",
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "center",
+            borderRadius: '50%',
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
             bgcolor: alpha(theme.palette.error.main, 0.12),
-            mx: "auto",
+            mx: 'auto',
             mb: 2.5,
           }}
         >
-          <ErrorOutlineOutlinedIcon sx={{ fontSize: 36, color: "error.main" }} />
+          <ErrorOutlineOutlinedIcon sx={{ fontSize: 36, color: 'error.main' }} />
         </Box>
 
         {/* Heading */}
@@ -100,7 +91,7 @@ export default function ErrorFallback({
           <Typography
             variant="caption"
             color="text.disabled"
-            sx={{ display: "block", mb: 2, fontFamily: "monospace" }}
+            sx={{ display: 'block', mb: 2, fontFamily: 'monospace' }}
           >
             Error ID: {error.digest}
           </Typography>
@@ -109,10 +100,10 @@ export default function ErrorFallback({
         {/* Actions */}
         <Box
           sx={{
-            display: "flex",
+            display: 'flex',
             gap: 1.5,
-            justifyContent: "center",
-            flexWrap: "wrap",
+            justifyContent: 'center',
+            flexWrap: 'wrap',
             mb: isDev ? 2.5 : 0,
           }}
         >
@@ -127,14 +118,10 @@ export default function ErrorFallback({
             </Button>
           )}
           {showHomeButton && (
-            <Link   href="/" >
-            <Button
-              variant="outlined"
-              color="inherit"
-              startIcon={<HomeIcon />}
-            >
-              Dashboard
-            </Button>
+            <Link href="/">
+              <Button variant="outlined" color="inherit" startIcon={<HomeIcon />}>
+                Dashboard
+              </Button>
             </Link>
           )}
         </Box>
@@ -146,13 +133,13 @@ export default function ErrorFallback({
               size="small"
               startIcon={<BugReportIcon />}
               onClick={() => setShowDetails((v) => !v)}
-              sx={{ color: "text.disabled", mb: 1 }}
+              sx={{ color: 'text.disabled', mb: 1 }}
             >
-              {showDetails ? "Hide" : "Show"} error details
+              {showDetails ? 'Hide' : 'Show'} error details
             </Button>
             <Collapse in={showDetails}>
-              <Alert severity="error" sx={{ textAlign: "left" }}>
-                <AlertTitle sx={{ fontFamily: "monospace", fontSize: "0.8rem" }}>
+              <Alert severity="error" sx={{ textAlign: 'left' }}>
+                <AlertTitle sx={{ fontFamily: 'monospace', fontSize: '0.8rem' }}>
                   {error.message}
                 </AlertTitle>
                 {error.stack && (
@@ -160,11 +147,11 @@ export default function ErrorFallback({
                     component="pre"
                     sx={{
                       mt: 1,
-                      fontSize: "0.7rem",
-                      whiteSpace: "pre-wrap",
-                      wordBreak: "break-word",
+                      fontSize: '0.7rem',
+                      whiteSpace: 'pre-wrap',
+                      wordBreak: 'break-word',
                       maxHeight: 200,
-                      overflow: "auto",
+                      overflow: 'auto',
                       opacity: 0.8,
                     }}
                   >

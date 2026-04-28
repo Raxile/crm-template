@@ -7,20 +7,20 @@ import {
   Switch,
   FormControlLabel,
   LinearProgress,
-} from "@mui/material";
-import React from "react";
-import { BonusFormData } from "../../hooks/useWizardForm";
+} from '@mui/material';
+import React from 'react';
+import { type BonusFormData } from '../../hooks/useWizardForm';
 
 const GAME_ROWS = [
-  { key: "slots", label: "Slots", default: 100 },
-  { key: "live", label: "Live Casino", default: 20 },
-  { key: "table", label: "Table Games", default: 10 },
-  { key: "scratch", label: "Scratch Cards", default: 50 },
-  { key: "sports", label: "Sports Betting", default: 0 },
+  { key: 'slots', label: 'Slots', default: 100 },
+  { key: 'live', label: 'Live Casino', default: 20 },
+  { key: 'table', label: 'Table Games', default: 10 },
+  { key: 'scratch', label: 'Scratch Cards', default: 50 },
+  { key: 'sports', label: 'Sports Betting', default: 0 },
 ];
 
 const Section = ({ title }: { title: string }) => (
-  <Box sx={{ gridColumn: "1 / -1", mt: 2 }}>
+  <Box sx={{ gridColumn: '1 / -1', mt: 2 }}>
     <Typography sx={{ fontWeight: 600, mb: 1 }}>{title}</Typography>
     <Divider />
   </Box>
@@ -33,11 +33,10 @@ const WageringRulesConfig = ({
   formData: BonusFormData;
   onChange: (key: keyof BonusFormData, value: BonusFormData[keyof BonusFormData]) => void;
 }) => {
-  const getContribution = (key: string, def: number) =>
-    formData.contributions?.[key] ?? def;
+  const getContribution = (key: string, def: number) => formData.contributions?.[key] ?? def;
 
   const updateContribution = (key: string, value: number) => {
-    onChange("contributions", {
+    onChange('contributions', {
       ...formData.contributions,
       [key]: value,
     });
@@ -46,10 +45,10 @@ const WageringRulesConfig = ({
   return (
     <Box
       sx={{
-        display: "grid",
+        display: 'grid',
         gridTemplateColumns: {
-          xs: "1fr",
-          md: "1fr 1fr",
+          xs: '1fr',
+          md: '1fr 1fr',
         },
         gap: 3,
       }}
@@ -61,13 +60,13 @@ const WageringRulesConfig = ({
         fullWidth
         label="Multiplier"
         size="small"
-        value={formData.multiplier || ""}
-        onChange={(e) => onChange("multiplier", Number(e.target.value))}
+        value={formData.multiplier || ''}
+        onChange={(e) => onChange('multiplier', Number(e.target.value))}
         slotProps={{ input: { endAdornment: <span>x</span> } }}
         helperText={
           formData.multiplier
             ? `Player must wager ${formData.multiplier}× the bonus amount before withdrawal.`
-            : ""
+            : ''
         }
       />
 
@@ -76,8 +75,8 @@ const WageringRulesConfig = ({
         fullWidth
         label="Applies To"
         size="small"
-        value={formData.appliesTo || ""}
-        onChange={(e) => onChange("appliesTo", e.target.value)}
+        value={formData.appliesTo || ''}
+        onChange={(e) => onChange('appliesTo', e.target.value)}
       >
         <MenuItem value="bonus">Bonus amount only</MenuItem>
         <MenuItem value="bonus_deposit">Bonus + deposit amount</MenuItem>
@@ -88,8 +87,8 @@ const WageringRulesConfig = ({
         fullWidth
         label="Maximum Bet While Active"
         size="small"
-        value={formData.maxBet || ""}
-        onChange={(e) => onChange("maxBet", e.target.value)}
+        value={formData.maxBet || ''}
+        onChange={(e) => onChange('maxBet', e.target.value)}
         slotProps={{ input: { endAdornment: <span>£</span> } }}
         helperText="Enforced at bet placement. Bets exceeding limit forfeit bonus."
       />
@@ -97,7 +96,7 @@ const WageringRulesConfig = ({
       {/* SECTION 2 */}
       <Section title="Game Contribution Weights" />
 
-      <Box sx={{ gridColumn: "1 / -1" }}>
+      <Box sx={{ gridColumn: '1 / -1' }}>
         {GAME_ROWS.map((row) => {
           const value = getContribution(row.key, row.default);
 
@@ -105,10 +104,10 @@ const WageringRulesConfig = ({
             <Box
               key={row.key}
               sx={{
-                display: "grid",
-                gridTemplateColumns: "200px 1fr 120px",
+                display: 'grid',
+                gridTemplateColumns: '200px 1fr 120px',
                 gap: 2,
-                alignItems: "center",
+                alignItems: 'center',
                 mb: 2,
               }}
             >
@@ -123,9 +122,7 @@ const WageringRulesConfig = ({
               <TextField
                 size="small"
                 value={value}
-                onChange={(e) =>
-                  updateContribution(row.key, Number(e.target.value))
-                }
+                onChange={(e) => updateContribution(row.key, Number(e.target.value))}
                 slotProps={{ input: { endAdornment: <span>%</span> } }}
               />
             </Box>
@@ -133,8 +130,8 @@ const WageringRulesConfig = ({
         })}
 
         <Typography variant="caption" color="text.secondary">
-          Games with RTP &gt; 97% are automatically capped to the Scratch Cards
-          weight. Override via the High-RTP field below.
+          Games with RTP &gt; 97% are automatically capped to the Scratch Cards weight. Override via
+          the High-RTP field below.
         </Typography>
       </Box>
 
@@ -142,8 +139,8 @@ const WageringRulesConfig = ({
         fullWidth
         label="High-RTP Contribution Override"
         size="small"
-        value={formData.highRtp || ""}
-        onChange={(e) => onChange("highRtp", e.target.value)}
+        value={formData.highRtp || ''}
+        onChange={(e) => onChange('highRtp', e.target.value)}
         slotProps={{ input: { endAdornment: <span>%</span> } }}
         helperText="Applied to games with RTP > 97%"
       />
@@ -152,8 +149,8 @@ const WageringRulesConfig = ({
         fullWidth
         label="RTP Threshold"
         size="small"
-        value={formData.rtpThreshold || ""}
-        onChange={(e) => onChange("rtpThreshold", e.target.value)}
+        value={formData.rtpThreshold || ''}
+        onChange={(e) => onChange('rtpThreshold', e.target.value)}
         slotProps={{ input: { endAdornment: <span>%</span> } }}
       />
 
@@ -161,8 +158,8 @@ const WageringRulesConfig = ({
         fullWidth
         label="Min Wager Per Session"
         size="small"
-        value={formData.minWager || ""}
-        onChange={(e) => onChange("minWager", e.target.value)}
+        value={formData.minWager || ''}
+        onChange={(e) => onChange('minWager', e.target.value)}
         slotProps={{ input: { endAdornment: <span>£</span> } }}
       />
 
@@ -174,8 +171,8 @@ const WageringRulesConfig = ({
         fullWidth
         label="Deduction Order"
         size="small"
-        value={formData.deductionOrder || ""}
-        onChange={(e) => onChange("deductionOrder", e.target.value)}
+        value={formData.deductionOrder || ''}
+        onChange={(e) => onChange('deductionOrder', e.target.value)}
       >
         <MenuItem value="bonus_first">Bonus first, then real money</MenuItem>
         <MenuItem value="real_first">Real money first, then bonus</MenuItem>
@@ -186,15 +183,11 @@ const WageringRulesConfig = ({
         fullWidth
         label="Forfeiture Rule"
         size="small"
-        value={formData.forfeitureRule || ""}
-        onChange={(e) => onChange("forfeitureRule", e.target.value)}
+        value={formData.forfeitureRule || ''}
+        onChange={(e) => onChange('forfeitureRule', e.target.value)}
       >
-        <MenuItem value="bonus_only">
-          Forfeit bonus on early withdrawal
-        </MenuItem>
-        <MenuItem value="bonus_winnings">
-          Forfeit bonus + winnings on early withdrawal
-        </MenuItem>
+        <MenuItem value="bonus_only">Forfeit bonus on early withdrawal</MenuItem>
+        <MenuItem value="bonus_winnings">Forfeit bonus + winnings on early withdrawal</MenuItem>
         <MenuItem value="partial">Allow partial withdrawal</MenuItem>
       </TextField>
 
@@ -205,7 +198,7 @@ const WageringRulesConfig = ({
         control={
           <Switch
             checked={formData.bonusFirst || false}
-            onChange={(e) => onChange("bonusFirst", e.target.checked)}
+            onChange={(e) => onChange('bonusFirst', e.target.checked)}
           />
         }
         label="Activate bonus wallet before real-money wallet"
@@ -215,7 +208,7 @@ const WageringRulesConfig = ({
         control={
           <Switch
             checked={formData.capWinnings || false}
-            onChange={(e) => onChange("capWinnings", e.target.checked)}
+            onChange={(e) => onChange('capWinnings', e.target.checked)}
           />
         }
         label="Apply maximum winnings cap on bonus-funded bets"
@@ -226,8 +219,8 @@ const WageringRulesConfig = ({
           fullWidth
           label="Maximum Winnings Cap"
           size="small"
-          value={formData.maxWinningsCap || ""}
-          onChange={(e) => onChange("maxWinningsCap", e.target.value)}
+          value={formData.maxWinningsCap || ''}
+          onChange={(e) => onChange('maxWinningsCap', e.target.value)}
           slotProps={{ input: { endAdornment: <span>£</span> } }}
           helperText="Absolute ceiling on withdrawable winnings generated while bonus is active"
         />
@@ -237,7 +230,7 @@ const WageringRulesConfig = ({
         control={
           <Switch
             checked={formData.restrictGames || false}
-            onChange={(e) => onChange("restrictGames", e.target.checked)}
+            onChange={(e) => onChange('restrictGames', e.target.checked)}
           />
         }
         label="Lock game access to eligible categories only"
@@ -247,7 +240,7 @@ const WageringRulesConfig = ({
         control={
           <Switch
             checked={formData.voidOnExcluded || false}
-            onChange={(e) => onChange("voidOnExcluded", e.target.checked)}
+            onChange={(e) => onChange('voidOnExcluded', e.target.checked)}
           />
         }
         label="Void bonus on excluded game play"

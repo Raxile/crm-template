@@ -1,7 +1,7 @@
-"use client";
+'use client';
 
-import { useEffect, useState } from "react";
-import type { FileType } from "./types";
+import { useEffect, useState } from 'react';
+import type { FileType } from './types';
 
 interface FileViewerProps {
   open: boolean;
@@ -20,21 +20,21 @@ const safeParseJson = (raw: string): string => {
 };
 
 const FileViewer = ({ open, src, type, onClose }: FileViewerProps) => {
-  const [textContent, setTextContent] = useState("");
+  const [textContent, setTextContent] = useState('');
 
   useEffect(() => {
     if (!open) return;
     const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") onClose();
+      if (e.key === 'Escape') onClose();
     };
-    window.addEventListener("keydown", onKeyDown);
-    return () => window.removeEventListener("keydown", onKeyDown);
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
   }, [open, onClose]);
 
   useEffect(() => {
     if (!open) return;
     const prev = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
+    document.body.style.overflow = 'hidden';
     return () => {
       document.body.style.overflow = prev;
     };
@@ -42,11 +42,11 @@ const FileViewer = ({ open, src, type, onClose }: FileViewerProps) => {
 
   useEffect(() => {
     if (!open) return;
-    if (type === "text" || type === "json") {
+    if (type === 'text' || type === 'json') {
       fetch(src)
         .then((res) => res.text())
         .then((txt) => setTextContent(txt))
-        .catch(() => setTextContent("Failed to load file"));
+        .catch(() => setTextContent('Failed to load file'));
     }
   }, [open, src, type]);
 
@@ -56,49 +56,49 @@ const FileViewer = ({ open, src, type, onClose }: FileViewerProps) => {
     <div
       onClick={onClose}
       style={{
-        position: "fixed",
+        position: 'fixed',
         inset: 0,
-        background: "rgba(0, 0, 0, 0.5)",
-        display: "flex",
-        alignItems: "center",
-        justifyContent: "center",
+        background: 'rgba(0, 0, 0, 0.5)',
+        display: 'flex',
+        alignItems: 'center',
+        justifyContent: 'center',
         zIndex: 9999,
       }}
     >
       <div
         onClick={(e) => e.stopPropagation()}
         style={{
-          maxWidth: "95vw",
-          maxHeight: "95vh",
+          maxWidth: '95vw',
+          maxHeight: '95vh',
           padding: 20,
-          background: "white",
+          background: 'white',
           borderRadius: 8,
-          overflow: "auto",
+          overflow: 'auto',
         }}
       >
-        {type === "image" && (
+        {type === 'image' && (
           /* eslint-disable-next-line @next/next/no-img-element */
           <img
             src={src}
             alt="preview"
-            style={{ maxWidth: "90vw", maxHeight: "90vh", objectFit: "contain" }}
+            style={{ maxWidth: '90vw', maxHeight: '90vh', objectFit: 'contain' }}
           />
         )}
-        {type === "pdf" && (
+        {type === 'pdf' && (
           <iframe
             src={src}
             title="PDF Preview"
-            style={{ width: "90vw", height: "90vh", border: "none" }}
+            style={{ width: '90vw', height: '90vh', border: 'none' }}
           />
         )}
-        {type === "text" && (
-          <pre style={{ whiteSpace: "pre-wrap", fontSize: 14 }}>{textContent}</pre>
+        {type === 'text' && (
+          <pre style={{ whiteSpace: 'pre-wrap', fontSize: 14 }}>{textContent}</pre>
         )}
-        {type === "json" && (
+        {type === 'json' && (
           <pre
             style={{
-              whiteSpace: "pre-wrap",
-              background: "#f5f5f5",
+              whiteSpace: 'pre-wrap',
+              background: '#f5f5f5',
               padding: 10,
               borderRadius: 6,
               fontSize: 14,
@@ -107,7 +107,7 @@ const FileViewer = ({ open, src, type, onClose }: FileViewerProps) => {
             {safeParseJson(textContent)}
           </pre>
         )}
-        {type === "unknown" && (
+        {type === 'unknown' && (
           <div className="text-center">
             <p>Preview not supported.</p>
             <a href={src} download className="text-blue-600 underline">

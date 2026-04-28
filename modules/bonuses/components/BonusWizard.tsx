@@ -1,14 +1,14 @@
-"use client";
+'use client';
 
-import WizardStepper, { WizardStep } from "@/components/ui/wizard-form";
-import useWizardForm from "../hooks/useWizardForm";
-import { Box, Paper } from "@mui/material";
-import PageHeader from "@/components/layout/PageHeader";
-import { BONUS_WIZARD_STEPS } from "../constants";
-import BonusTypeConfig from "./step/BonusTypeConfig";
-import WageringRulesConfig from "./step/WageringRulesConfig";
-import BonusLifecycleConfig from "./step/BonusLifecycleConfig";
-import AbusePreventionConfig from "./step/AbusePreventionConfig";
+import WizardStepper, { type WizardStep } from '@/components/ui/wizard-form';
+import useWizardForm from '../hooks/useWizardForm';
+import { Box, Paper } from '@mui/material';
+import PageHeader from '@/components/layout/PageHeader';
+import { BONUS_WIZARD_STEPS } from '../constants';
+import BonusTypeConfig from './step/BonusTypeConfig';
+import WageringRulesConfig from './step/WageringRulesConfig';
+import BonusLifecycleConfig from './step/BonusLifecycleConfig';
+import AbusePreventionConfig from './step/AbusePreventionConfig';
 
 const BonusWizard = () => {
   const {
@@ -22,10 +22,7 @@ const BonusWizard = () => {
     isLastStep,
   } = useWizardForm();
 
-  const renderStepContent = (
-    steps: WizardStep[],
-    activeStep: number,
-  ): React.ReactNode => {
+  const renderStepContent = (steps: WizardStep[], activeStep: number): React.ReactNode => {
     switch (activeStep) {
       case 0:
         return <BonusTypeConfig formData={formData} onChange={onChange} />;
@@ -34,21 +31,16 @@ const BonusWizard = () => {
       case 2:
         return <BonusLifecycleConfig formData={formData} onChange={onChange} />;
       case 3:
-        return (
-          <AbusePreventionConfig formData={formData} onChange={onChange} />
-        );
+        return <AbusePreventionConfig formData={formData} onChange={onChange} />;
       default:
         return null;
     }
   };
   return (
     <>
-      <PageHeader
-        title="Bonus"
-        description="Create and manage bonuses for targeted campaigns."
-      />
+      <PageHeader title="Bonus" description="Create and manage bonuses for targeted campaigns." />
 
-      <Paper elevation={1} sx={{ borderRadius: 2, overflow: "hidden" }}>
+      <Paper elevation={1} sx={{ borderRadius: 2, overflow: 'hidden' }}>
         <WizardStepper
           canProceed={canProceed}
           activeStep={activeStep}
@@ -58,9 +50,7 @@ const BonusWizard = () => {
           onBack={handleBack}
           onFinish={handleFinish}
         >
-          <Box sx={{ p: 3 }}>
-            {renderStepContent(BONUS_WIZARD_STEPS, activeStep)}{" "}
-          </Box>
+          <Box sx={{ p: 3 }}>{renderStepContent(BONUS_WIZARD_STEPS, activeStep)} </Box>
         </WizardStepper>
       </Paper>
     </>

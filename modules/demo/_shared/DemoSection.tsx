@@ -1,11 +1,11 @@
-"use client";
+'use client';
 
-import { memo } from "react";
-import Box from "@mui/material/Box";
-import Typography from "@mui/material/Typography";
-import Chip from "@mui/material/Chip";
-import { useTheme, alpha } from "@mui/material/styles";
-import type { ReactNode } from "react";
+import { memo } from 'react';
+import Box from '@mui/material/Box';
+import Typography from '@mui/material/Typography';
+import Chip from '@mui/material/Chip';
+import { useTheme, alpha } from '@mui/material/styles';
+import type { ReactNode } from 'react';
 
 interface DemoSectionProps {
   title: string;
@@ -17,7 +17,7 @@ function DemoSection({ title, children, badge }: Readonly<DemoSectionProps>) {
   const theme = useTheme();
   return (
     <Box sx={{ mb: 4 }}>
-      <Box sx={{ display: "flex", alignItems: "center", gap: 1, mb: 1.5 }}>
+      <Box sx={{ display: 'flex', alignItems: 'center', gap: 1, mb: 1.5 }}>
         <Typography variant="subtitle2" sx={{ color: theme.palette.text.secondary }}>
           {title}
         </Typography>

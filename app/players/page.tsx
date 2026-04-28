@@ -1,4 +1,4 @@
-import PlayersModule from "@/modules/players";
+import PlayersModule from '@/modules/players';
 
 const PlayersPage = () => <PlayersModule />;
 

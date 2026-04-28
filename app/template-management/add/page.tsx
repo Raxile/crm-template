@@ -1,5 +1,5 @@
-import React from "react";
-import TemplateWizard from "@/modules/template-management/components/TemplateWizard";
+import React from 'react';
+import TemplateWizard from '@/modules/template-management/components/TemplateWizard';
 
 const TemplateManagementAddPage = () => {
   return <TemplateWizard />;

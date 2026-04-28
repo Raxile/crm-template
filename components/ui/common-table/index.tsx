@@ -1,8 +1,8 @@
-"use client";
+'use client';
 
-import React, { useState, useRef, useEffect, startTransition } from "react";
-import type { ReactNode } from "react";
-import CopyCellContent from "./CopyCellContent";
+import React, { useState, useRef, useEffect, startTransition } from 'react';
+import type { ReactNode } from 'react';
+import CopyCellContent from './CopyCellContent';
 import {
   Card,
   Box,
@@ -17,44 +17,35 @@ import {
   Tooltip,
   useMediaQuery,
   TableSortLabel,
-} from "@mui/material";
-import KeyboardArrowDownIcon from "@mui/icons-material/KeyboardArrowDown";
-import KeyboardArrowUpIcon from "@mui/icons-material/KeyboardArrowUp";
-import tableStyles from "./table.module.css";
-import { useTheme } from "@mui/material/styles";
-import ImageViewer from "./ImageViewer";
-import { formatDate } from "@/utils";
-import PictureAsPdfIcon from "@mui/icons-material/PictureAsPdf";
-import ArticleIcon from "@mui/icons-material/Article";
-import DataObjectIcon from "@mui/icons-material/DataObject";
-import DescriptionIcon from "@mui/icons-material/Description";
-import TableChartIcon from "@mui/icons-material/TableChart";
-import InsertDriveFileIcon from "@mui/icons-material/InsertDriveFile";
-import FileViewer from "./FileViewer";
-import UnfoldMoreIcon from "@mui/icons-material/UnfoldMore";
-import { usePathname } from "next/navigation";
-import { darken, lighten } from "@mui/system";
-import type {
-  TableColumn,
-  TableAction,
-  RowData,
-  TotalConfig,
-  FileType,
-} from "./types";
+} from '@mui/material';
+import KeyboardArrowDownIcon from '@mui/icons-material/KeyboardArrowDown';
+import KeyboardArrowUpIcon from '@mui/icons-material/KeyboardArrowUp';
+import tableStyles from './table.module.css';
+import { useTheme } from '@mui/material/styles';
+import ImageViewer from './ImageViewer';
+import { formatDate } from '@/utils';
+import PictureAsPdfIcon from '@mui/icons-material/PictureAsPdf';
+import ArticleIcon from '@mui/icons-material/Article';
+import DataObjectIcon from '@mui/icons-material/DataObject';
+import DescriptionIcon from '@mui/icons-material/Description';
+import TableChartIcon from '@mui/icons-material/TableChart';
+import InsertDriveFileIcon from '@mui/icons-material/InsertDriveFile';
+import FileViewer from './FileViewer';
+import UnfoldMoreIcon from '@mui/icons-material/UnfoldMore';
+import { usePathname } from 'next/navigation';
+import { darken, lighten } from '@mui/system';
+import type { TableColumn, TableAction, RowData, TotalConfig, FileType } from './types';
 
-const formatHeaderText = (
-  headerText: unknown,
-  column?: TableColumn,
-): ReactNode => {
-  if (!headerText) return "";
-  if (typeof headerText !== "string") return String(headerText);
+const formatHeaderText = (headerText: unknown, column?: TableColumn): ReactNode => {
+  if (!headerText) return '';
+  if (typeof headerText !== 'string') return String(headerText);
   return column?.headerNotFormat
     ? headerText
     : headerText
         .toLowerCase()
         .split(/[\s_]+/)
         .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
-        .join(" ");
+        .join(' ');
 };
 
 interface TruncatedTextProps {
@@ -64,13 +55,8 @@ interface TruncatedTextProps {
   className?: string;
 }
 
-const TruncatedText = ({
-  text,
-  maxWidth = 260,
-  onClick,
-  className = "",
-}: TruncatedTextProps) => {
-  const displayText = text != null && text !== "" ? String(text) : null;
+const TruncatedText = ({ text, maxWidth = 260, onClick, className = '' }: TruncatedTextProps) => {
+  const displayText = text != null && text !== '' ? String(text) : null;
   const textRef = useRef<HTMLElement>(null);
   const [isOverflowing, setIsOverflowing] = useState(false);
 
@@ -83,8 +69,8 @@ const TruncatedText = ({
     };
 
     checkOverflow();
-    window.addEventListener("resize", checkOverflow);
-    return () => window.removeEventListener("resize", checkOverflow);
+    window.addEventListener('resize', checkOverflow);
+    return () => window.removeEventListener('resize', checkOverflow);
   }, [text, maxWidth]);
 
   if (!displayText) return <span className={className}>-</span>;
@@ -96,11 +82,11 @@ const TruncatedText = ({
       className={`text-sm ${className}`}
       sx={{
         maxWidth,
-        whiteSpace: "nowrap",
-        overflow: "hidden",
-        textOverflow: "ellipsis",
-        display: "block",
-        cursor: onClick ? "pointer" : "inherit",
+        whiteSpace: 'nowrap',
+        overflow: 'hidden',
+        textOverflow: 'ellipsis',
+        display: 'block',
+        cursor: onClick ? 'pointer' : 'inherit',
       }}
     >
       {displayText}
@@ -109,13 +95,7 @@ const TruncatedText = ({
 
   if (isOverflowing) {
     return (
-      <Tooltip
-        title={displayText}
-        placement="top-start"
-        arrow
-        enterDelay={500}
-        leaveDelay={200}
-      >
+      <Tooltip title={displayText} placement="top-start" arrow enterDelay={500} leaveDelay={200}>
         {content}
       </Tooltip>
     );
@@ -143,7 +123,7 @@ interface CommonTableProps {
   expandedHeaders?: (string | TableColumn)[] | null;
   expandedRows?: (string | number)[] | null;
   onExpandRow?: ((rowId: string | number) => void) | null;
-  sortOrder?: "asc" | "desc" | "";
+  sortOrder?: 'asc' | 'desc' | '';
   sortKey?: string;
   onSortChange?: (key: string) => void;
   tableId?: string;
@@ -163,7 +143,7 @@ const CommonTable = ({
   onRowsPerPageChange,
   onActionClick,
   stickyActions = false,
-  minWidth = "1200px",
+  minWidth = '1200px',
   loading = false,
   loadingRows = 5,
   pagination = true,
@@ -171,10 +151,10 @@ const CommonTable = ({
   expandedHeaders = null,
   expandedRows: expandedRowsProp = null,
   onExpandRow = null,
-  sortOrder = "",
-  sortKey = "",
+  sortOrder = '',
+  sortKey = '',
   onSortChange = () => {},
-  tableId = "",
+  tableId = '',
   showTotalRow = false,
   totalColumns = {},
   noCard = false,
@@ -182,16 +162,14 @@ const CommonTable = ({
   const [anchorEl, setAnchorEl] = useState<HTMLElement | null>(null);
   const [selectedRow, setSelectedRow] = useState<RowData | null>(null);
   const theme = useTheme();
-  const isMobile = useMediaQuery(theme.breakpoints.down("md"));
+  const isMobile = useMediaQuery(theme.breakpoints.down('md'));
   const scrollRef = useRef<HTMLDivElement>(null);
   const [isDragging, setIsDragging] = useState(false);
 
   const [imageViewerOpen, setImageViewerOpen] = useState(false);
-  const [imageViewerSrc, setImageViewerSrc] = useState("");
-  const [imageViewerTitle, setImageViewerTitle] = useState("");
-  const [localExpandedRows, setLocalExpandedRows] = useState<
-    (string | number)[]
-  >([]);
+  const [imageViewerSrc, setImageViewerSrc] = useState('');
+  const [imageViewerTitle, setImageViewerTitle] = useState('');
+  const [localExpandedRows, setLocalExpandedRows] = useState<(string | number)[]>([]);
   const pathname = usePathname();
 
   const STORAGE_KEY = `commonTableColumnOrder_${pathname}_${tableId}`;
@@ -203,16 +181,16 @@ const CommonTable = ({
     const config = totalColumns[columnKey];
     if (!config) return null;
 
-    if (typeof config === "function") {
+    if (typeof config === 'function') {
       return config(data);
     }
-    if (config === "sum") {
+    if (config === 'sum') {
       return data.reduce((sum, row) => {
-        const val = Number.parseFloat(String(row[columnKey] ?? ""));
+        const val = Number.parseFloat(String(row[columnKey] ?? ''));
         return sum + (Number.isNaN(val) ? 0 : val);
       }, 0);
     }
-    if (config === "count") {
+    if (config === 'count') {
       return data.length;
     }
     return null;
@@ -239,10 +217,7 @@ const CommonTable = ({
     if (moved) updated.splice(newIndex, 0, moved);
 
     setOrderedColumns(updated);
-    localStorage.setItem(
-      STORAGE_KEY,
-      JSON.stringify(updated.map((elem) => elem.key)),
-    );
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(updated.map((elem) => elem.key)));
     draggedKeyRef.current = null;
   };
 
@@ -269,8 +244,8 @@ const CommonTable = ({
       }
     };
 
-    document.addEventListener("dragover", handleDragOver);
-    return () => document.removeEventListener("dragover", handleDragOver);
+    document.addEventListener('dragover', handleDragOver);
+    return () => document.removeEventListener('dragover', handleDragOver);
   }, [isDragging, leftEdgeThreshold]);
 
   useEffect(() => {
@@ -286,8 +261,7 @@ const CommonTable = ({
       const newKeys = columns.map((c) => c.key);
 
       const isValid =
-        parsedKeys.length === newKeys.length &&
-        parsedKeys.every((key) => newKeys.includes(key));
+        parsedKeys.length === newKeys.length && parsedKeys.every((key) => newKeys.includes(key));
 
       if (!isValid) {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(newKeys));
@@ -312,26 +286,20 @@ const CommonTable = ({
     title: string;
   }>({
     open: false,
-    src: "",
-    type: "",
-    title: "",
+    src: '',
+    type: '',
+    title: '',
   });
 
-  const openFileViewer = (
-    fileUrl: string,
-    fileType: FileType | string,
-    fileName = "File",
-  ) => {
+  const openFileViewer = (fileUrl: string, fileType: FileType | string, fileName = 'File') => {
     setViewer({ open: true, src: fileUrl, type: fileType, title: fileName });
   };
 
   const closeFileViewer = () => {
-    setViewer({ open: false, src: "", type: "", title: "" });
+    setViewer({ open: false, src: '', type: '', title: '' });
   };
 
-  const expandedRows = onExpandRow
-    ? (expandedRowsProp ?? [])
-    : localExpandedRows;
+  const expandedRows = onExpandRow ? (expandedRowsProp ?? []) : localExpandedRows;
 
   const toggleExpand = (rowId: string | number) => {
     if (onExpandRow) {
@@ -339,13 +307,11 @@ const CommonTable = ({
       return;
     }
     setLocalExpandedRows((prev) =>
-      prev.includes(rowId)
-        ? prev.filter((id) => id !== rowId)
-        : [...prev, rowId],
+      prev.includes(rowId) ? prev.filter((id) => id !== rowId) : [...prev, rowId],
     );
   };
 
-  const openImageViewer = (src: string, title = "") => {
+  const openImageViewer = (src: string, title = '') => {
     setImageViewerSrc(src);
     setImageViewerTitle(title);
     setImageViewerOpen(true);
@@ -353,14 +319,11 @@ const CommonTable = ({
 
   const closeImageViewer = () => {
     setImageViewerOpen(false);
-    setImageViewerSrc("");
-    setImageViewerTitle("");
+    setImageViewerSrc('');
+    setImageViewerTitle('');
   };
 
-  const handleMenuOpen = (
-    event: React.MouseEvent<HTMLElement>,
-    row: RowData,
-  ) => {
+  const handleMenuOpen = (event: React.MouseEvent<HTMLElement>, row: RowData) => {
     setAnchorEl(event.currentTarget);
     setSelectedRow(row);
   };
@@ -378,58 +341,56 @@ const CommonTable = ({
   };
 
   const getRowActions = (row: RowData): TableAction[] =>
-    typeof actions === "function" ? actions(row) : actions;
+    typeof actions === 'function' ? actions(row) : actions;
 
   const getRowId = (row: RowData, index: number): string | number =>
-    (row["id"] as string | number | undefined) ?? index;
+    (row['id'] as string | number | undefined) ?? index;
 
   const getFileType = (url: string): FileType => {
-    const ext = url.split(".").pop()?.toLowerCase();
-    if (!ext) return "unknown";
-    if (["png", "jpg", "jpeg", "webp"].includes(ext)) return "image";
-    if (ext === "pdf") return "pdf";
-    if (["txt", "csv"].includes(ext)) return "text";
-    if (ext === "json") return "json";
-    if (["doc", "docx"].includes(ext)) return "doc";
-    if (["xls", "xlsx"].includes(ext)) return "excel";
-    return "unknown";
+    const ext = url.split('.').pop()?.toLowerCase();
+    if (!ext) return 'unknown';
+    if (['png', 'jpg', 'jpeg', 'webp'].includes(ext)) return 'image';
+    if (ext === 'pdf') return 'pdf';
+    if (['txt', 'csv'].includes(ext)) return 'text';
+    if (ext === 'json') return 'json';
+    if (['doc', 'docx'].includes(ext)) return 'doc';
+    if (['xls', 'xlsx'].includes(ext)) return 'excel';
+    return 'unknown';
   };
 
   const getFallbackIcon = (type: FileType): ReactNode => {
     switch (type) {
-      case "pdf":
-        return <PictureAsPdfIcon sx={{ fontSize: 22, color: "red" }} />;
-      case "text":
+      case 'pdf':
+        return <PictureAsPdfIcon sx={{ fontSize: 22, color: 'red' }} />;
+      case 'text':
         return <ArticleIcon sx={{ fontSize: 22 }} />;
-      case "json":
+      case 'json':
         return <DataObjectIcon sx={{ fontSize: 22 }} />;
-      case "doc":
-        return <DescriptionIcon sx={{ fontSize: 22, color: "#1a73e8" }} />;
-      case "excel":
-        return <TableChartIcon sx={{ fontSize: 22, color: "green" }} />;
+      case 'doc':
+        return <DescriptionIcon sx={{ fontSize: 22, color: '#1a73e8' }} />;
+      case 'excel':
+        return <TableChartIcon sx={{ fontSize: 22, color: 'green' }} />;
       default:
         return <InsertDriveFileIcon sx={{ fontSize: 22 }} />;
     }
   };
 
   const renderCellContent = (column: TableColumn, row: RowData): ReactNode => {
-    if (typeof column.render === "function") {
+    if (typeof column.render === 'function') {
       return column.render(row);
     }
 
     const value: unknown = row[column.key];
 
     switch (column.type) {
-      case "avatar": {
-        const avatarSrc = column.getAvatarSrc
-          ? column.getAvatarSrc(row)
-          : String(value ?? "");
+      case 'avatar': {
+        const avatarSrc = column.getAvatarSrc ? column.getAvatarSrc(row) : String(value ?? '');
         const title = column.getTitle
           ? column.getTitle(row)
-          : String(row[column.titleKey ?? ""] ?? "-");
+          : String(row[column.titleKey ?? ''] ?? '-');
         const subtitle = column.getSubtitle
           ? column.getSubtitle(row)
-          : String(row[column.subtitleKey ?? ""] ?? "-");
+          : String(row[column.subtitleKey ?? ''] ?? '-');
         const size = column.avatarSize ?? 48;
         return (
           <div className="flex items-center gap-3">
@@ -440,21 +401,19 @@ const CommonTable = ({
               style={{
                 width: size,
                 height: size,
-                borderRadius: "50%",
-                objectFit: "cover",
+                borderRadius: '50%',
+                objectFit: 'cover',
               }}
             />
             <div className="flex flex-col">
               <Typography className="text-sm font-medium">{title}</Typography>
-              <Typography className="text-xs text-gray-500">
-                {subtitle}
-              </Typography>
+              <Typography className="text-xs text-gray-500">{subtitle}</Typography>
             </div>
           </div>
         );
       }
 
-      case "image": {
+      case 'image': {
         const rawSrc = column.getSrc
           ? column.getSrc(row)
           : column.getValue
@@ -462,10 +421,10 @@ const CommonTable = ({
             : value;
         const imgTitle = column.getTitle
           ? column.getTitle(row)
-          : String(row["name"] ?? row["title"] ?? row["id"] ?? "");
-        if (!rawSrc) return "-";
-        const resolvedSrc = typeof rawSrc === "string" ? rawSrc : "";
-        if (!resolvedSrc) return "-";
+          : String(row['name'] ?? row['title'] ?? row['id'] ?? '');
+        if (!rawSrc) return '-';
+        const resolvedSrc = typeof rawSrc === 'string' ? rawSrc : '';
+        if (!resolvedSrc) return '-';
         return (
           <Box className="inline-flex items-center">
             {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -476,37 +435,35 @@ const CommonTable = ({
               style={{
                 height: 40,
                 width: 40,
-                objectFit: "cover",
+                objectFit: 'cover',
                 borderRadius: 6,
-                cursor: "zoom-in",
+                cursor: 'zoom-in',
               }}
             />
           </Box>
         );
       }
 
-      case "file": {
+      case 'file': {
         const raw = column.getSrc
           ? column.getSrc(row)
           : column.getValue
             ? column.getValue(value, row)
             : value;
 
-        if (!raw) return "-";
+        if (!raw) return '-';
 
         const isMultiple = Array.isArray(raw);
         const files: unknown[] = isMultiple ? (raw as unknown[]) : [raw];
 
         const normalize = (file: unknown): string =>
-          typeof file === "string"
-            ? file
-            : ((file as { url?: string } | null)?.url ?? "");
+          typeof file === 'string' ? file : ((file as { url?: string } | null)?.url ?? '');
 
         return (
           <Box className="flex items-center gap-2 flex-wrap">
             {files.map((file, index) => {
               const fileUrl = normalize(file);
-              const fileName = fileUrl.split("/").pop() ?? "File";
+              const fileName = fileUrl.split('/').pop() ?? 'File';
               const fileType = getFileType(fileUrl);
 
               return (
@@ -520,25 +477,25 @@ const CommonTable = ({
                   sx={{
                     width: 40,
                     height: 40,
-                    borderRadius: "6px",
-                    border: "1px solid #e0e0e0",
-                    background: "#fafafa",
-                    display: "flex",
-                    alignItems: "center",
-                    justifyContent: "center",
-                    cursor: "pointer",
-                    overflow: "hidden",
+                    borderRadius: '6px',
+                    border: '1px solid #e0e0e0',
+                    background: '#fafafa',
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    cursor: 'pointer',
+                    overflow: 'hidden',
                   }}
                 >
-                  {fileType === "image" ? (
+                  {fileType === 'image' ? (
                     // eslint-disable-next-line @next/next/no-img-element
                     <img
                       src={fileUrl}
                       alt={fileName}
                       style={{
-                        width: "100%",
-                        height: "100%",
-                        objectFit: "cover",
+                        width: '100%',
+                        height: '100%',
+                        objectFit: 'cover',
                       }}
                     />
                   ) : (
@@ -551,7 +508,7 @@ const CommonTable = ({
         );
       }
 
-      case "switch":
+      case 'switch':
         return value ? (
           <Switch
             checked={Boolean(value)}
@@ -559,25 +516,23 @@ const CommonTable = ({
             size="small"
             disabled
             sx={{
-              "& .MuiSwitch-switchBase.Mui-checked": {
-                color: "#10b981",
-                "&:hover": { backgroundColor: "rgba(16, 185, 129, 0.08)" },
+              '& .MuiSwitch-switchBase.Mui-checked': {
+                color: '#10b981',
+                '&:hover': { backgroundColor: 'rgba(16, 185, 129, 0.08)' },
               },
-              "& .MuiSwitch-switchBase.Mui-checked + .MuiSwitch-track": {
-                backgroundColor: "#10b981",
+              '& .MuiSwitch-switchBase.Mui-checked + .MuiSwitch-track': {
+                backgroundColor: '#10b981',
               },
             }}
           />
         ) : (
-          "-"
+          '-'
         );
 
-      case "toggle":
+      case 'toggle':
         return (
           <Switch
-            checked={Boolean(
-              column.getValue ? column.getValue(value, row) : value,
-            )}
+            checked={Boolean(column.getValue ? column.getValue(value, row) : value)}
             onChange={(event) => {
               if (column.onToggle) {
                 column.onToggle(row, event.target.checked);
@@ -586,86 +541,65 @@ const CommonTable = ({
             color="primary"
             size="small"
             sx={{
-              "& .MuiSwitch-switchBase.Mui-checked": {
-                color: "#ffffff",
-                "&:hover": { backgroundColor: "rgba(156, 39, 176, 0.08)" },
+              '& .MuiSwitch-switchBase.Mui-checked': {
+                color: '#ffffff',
+                '&:hover': { backgroundColor: 'rgba(156, 39, 176, 0.08)' },
               },
-              "& .MuiSwitch-switchBase.Mui-checked + .MuiSwitch-track": {
-                backgroundColor: "#9c27b0",
+              '& .MuiSwitch-switchBase.Mui-checked + .MuiSwitch-track': {
+                backgroundColor: '#9c27b0',
               },
-              "& .MuiSwitch-thumb": { boxShadow: "0 2px 4px rgba(0,0,0,0.2)" },
+              '& .MuiSwitch-thumb': { boxShadow: '0 2px 4px rgba(0,0,0,0.2)' },
             }}
           />
         );
 
-      case "chip":
+      case 'chip':
         return (
           <Chip
             className="capitalize text-xs"
             variant="filled"
-            color={
-              column.getColor
-                ? (column.getColor(value, row) as "default")
-                : "default"
-            }
-            label={String(
-              column.getValue
-                ? (column.getValue(value, row) ?? "-")
-                : (value ?? "-"),
-            )}
+            color={column.getColor ? (column.getColor(value, row) as 'default') : 'default'}
+            label={String(column.getValue ? (column.getValue(value, row) ?? '-') : (value ?? '-'))}
             size="small"
           />
         );
 
-      case "badges":
+      case 'badges':
         return (
           <Chip
             className="capitalize text-xs"
             variant="filled"
-            color={value ? "success" : "default"}
-            label={value === true ? "Yes" : "No"}
+            color={value ? 'success' : 'default'}
+            label={value === true ? 'Yes' : 'No'}
             size="small"
           />
         );
 
-      case "currency":
+      case 'currency':
         return (
           <Typography className="text-sm font-medium">
-            {value
-              ? `${column.currencySymbol ?? ""}${Number(value).toFixed(2)}`
-              : "-"}
+            {value ? `${column.currencySymbol ?? ''}${Number(value).toFixed(2)}` : '-'}
           </Typography>
         );
 
-      case "date":
+      case 'date':
         return (
           <Typography className="text-sm">
             {column.getValue
               ? formatDate(
-                  column.getValue(value, row) as
-                    | string
-                    | number
-                    | Date
-                    | null
-                    | undefined,
-                ) || "-"
-              : formatDate(
-                  value as string | number | Date | null | undefined,
-                ) || "-"}
+                  column.getValue(value, row) as string | number | Date | null | undefined,
+                ) || '-'
+              : formatDate(value as string | number | Date | null | undefined) || '-'}
           </Typography>
         );
 
-      case "text":
+      case 'text':
         return (
           <TruncatedText
             {...(column.onClick ? { onClick: () => column.onClick!(row) } : {})}
             text={column.getValue ? column.getValue(value, row) : value}
-            maxWidth={
-              typeof column.maxWidth === "number" ? column.maxWidth : 260
-            }
-            className={
-              column.onClick ? "cursor-pointer text-blue-600 underline" : ""
-            }
+            maxWidth={typeof column.maxWidth === 'number' ? column.maxWidth : 260}
+            className={column.onClick ? 'cursor-pointer text-blue-600 underline' : ''}
           />
         );
 
@@ -673,9 +607,7 @@ const CommonTable = ({
         return (
           <TruncatedText
             text={column.getValue ? column.getValue(value, row) : value}
-            maxWidth={
-              typeof column.maxWidth === "number" ? column.maxWidth : 260
-            }
+            maxWidth={typeof column.maxWidth === 'number' ? column.maxWidth : 260}
           />
         );
     }
@@ -683,30 +615,28 @@ const CommonTable = ({
 
   const stickyStyle = stickyActions
     ? {
-        position: "sticky" as const,
+        position: 'sticky' as const,
         right: 0,
         background: theme.palette.background.paper,
         zIndex: 10,
-        boxShadow: "-2px 0 4px rgba(0,0,0,0.1)",
+        boxShadow: '-2px 0 4px rgba(0,0,0,0.1)',
       }
     : {};
 
   const stickyCellStyle = stickyActions
     ? {
-        position: "sticky" as const,
+        position: 'sticky' as const,
         right: 0,
         background: theme.palette.background.paper,
         zIndex: 10,
-        boxShadow: "-2px 0 4px rgba(0,0,0,0.1)",
+        boxShadow: '-2px 0 4px rgba(0,0,0,0.1)',
       }
     : {};
 
   const getColumnSizeStyle = (column: TableColumn): React.CSSProperties => {
     if (column.maxWidth) {
       const maxWidthValue =
-        typeof column.maxWidth === "number"
-          ? `${column.maxWidth}px`
-          : column.maxWidth;
+        typeof column.maxWidth === 'number' ? `${column.maxWidth}px` : column.maxWidth;
       return {
         maxWidth: maxWidthValue,
         minWidth: maxWidthValue,
@@ -726,15 +656,11 @@ const CommonTable = ({
             size="small"
             sx={{
               color:
-                theme.palette.mode === "dark"
-                  ? theme.palette.grey[300]
-                  : theme.palette.grey[600],
-              "&:hover": {
+                theme.palette.mode === 'dark' ? theme.palette.grey[300] : theme.palette.grey[600],
+              '&:hover': {
                 backgroundColor: theme.palette.action.hover,
                 color:
-                  theme.palette.mode === "dark"
-                    ? theme.palette.grey[100]
-                    : theme.palette.grey[800],
+                  theme.palette.mode === 'dark' ? theme.palette.grey[100] : theme.palette.grey[800],
               },
             }}
             onClick={(e) => handleMenuOpen(e, row)}
@@ -755,13 +681,11 @@ const CommonTable = ({
               disabled={!!action.disabled}
               sx={{
                 color:
-                  theme.palette.mode === "dark"
-                    ? theme.palette.grey[300]
-                    : theme.palette.grey[600],
-                "&:hover": {
+                  theme.palette.mode === 'dark' ? theme.palette.grey[300] : theme.palette.grey[600],
+                '&:hover': {
                   backgroundColor: theme.palette.action.hover,
                   color:
-                    theme.palette.mode === "dark"
+                    theme.palette.mode === 'dark'
                       ? theme.palette.grey[100]
                       : theme.palette.grey[800],
                 },
@@ -781,26 +705,21 @@ const CommonTable = ({
       return (
         <TableSortLabel
           active={sortKey === column.key}
-          direction={(sortOrder as "asc" | "desc") || "asc"}
+          direction={(sortOrder as 'asc' | 'desc') || 'asc'}
           onClick={() => onSortChange(column.key)}
           hideSortIcon={sortKey !== column.key}
         >
           <Box
             sx={{
-              display: "inline-flex",
-              alignItems: "center",
+              display: 'inline-flex',
+              alignItems: 'center',
               gap: 0.5,
-              color:
-                sortKey === column.key
-                  ? "primary.main"
-                  : "text.secondary",
+              color: sortKey === column.key ? 'primary.main' : 'text.secondary',
               fontWeight: sortKey === column.key ? 600 : 400,
             }}
           >
             {formatHeaderText(column.header, column)}
-            {sortKey !== column.key && (
-              <UnfoldMoreIcon fontSize="small" sx={{ opacity: 0.4 }} />
-            )}
+            {sortKey !== column.key && <UnfoldMoreIcon fontSize="small" sx={{ opacity: 0.4 }} />}
           </Box>
         </TableSortLabel>
       );
@@ -812,14 +731,14 @@ const CommonTable = ({
   };
 
   const renderLoadingCell = (column: TableColumn): ReactNode => {
-    if (column.key === "actions") {
+    if (column.key === 'actions') {
       return (
         <Box className="flex justify-center">
           <Skeleton variant="circular" width={24} height={24} />
         </Box>
       );
     }
-    if (column.type === "avatar") {
+    if (column.type === 'avatar') {
       return (
         <div className="flex items-center gap-3">
           <Skeleton
@@ -838,11 +757,11 @@ const CommonTable = ({
   };
 
   const renderDataCell = (column: TableColumn, row: RowData): ReactNode => {
-    if (column.key === "actions") return renderActions(row);
+    if (column.key === 'actions') return renderActions(row);
     if (column.isCopy) {
       const rawVal = column.getValue
-        ? (column.getValue(row[column.key], row) ?? "")
-        : (row[column.key] ?? "");
+        ? (column.getValue(row[column.key], row) ?? '')
+        : (row[column.key] ?? '');
       return <CopyCellContent value={safeToString(rawVal)} />;
     }
     return renderCellContent(column, row);
@@ -853,12 +772,9 @@ const CommonTable = ({
       <table className={tableStyles.table}>
         <thead>
           <tr>
-            {(
-              expandedHeaders ??
-              Object.keys(carouselData[0] ?? {}).slice(0, 8)
-            ).map((header) => (
-              <th key={typeof header === "string" ? header : header.key}>
-                {typeof header === "string"
+            {(expandedHeaders ?? Object.keys(carouselData[0] ?? {}).slice(0, 8)).map((header) => (
+              <th key={typeof header === 'string' ? header : header.key}>
+                {typeof header === 'string'
                   ? formatHeaderText(header)
                   : formatHeaderText(header.header)}
               </th>
@@ -867,12 +783,12 @@ const CommonTable = ({
         </thead>
         <tbody>
           {carouselData.map((item, itemIndex) => (
-            <tr key={`carousel-${safeToString(item["id"] ?? itemIndex)}`}>
+            <tr key={`carousel-${safeToString(item['id'] ?? itemIndex)}`}>
               {(expandedHeaders ?? Object.keys(item ?? {}).slice(0, 8)).map((header) => {
-                const key = typeof header === "string" ? header : header.key;
+                const key = typeof header === 'string' ? header : header.key;
                 return (
                   <td key={key} className="!plb-1">
-                    {typeof header === "object"
+                    {typeof header === 'object'
                       ? renderCellContent(header, item)
                       : safeToString(item[key])}
                   </td>
@@ -894,9 +810,9 @@ const CommonTable = ({
               key={column.key}
               className="!plb-1"
               style={{
-                ...(column.key === "actions" ? stickyCellStyle : {}),
+                ...(column.key === 'actions' ? stickyCellStyle : {}),
                 ...getColumnSizeStyle(column),
-                ...(column.key === "actions" ? {} : { overflow: "hidden" }),
+                ...(column.key === 'actions' ? {} : { overflow: 'hidden' }),
               }}
             >
               {renderLoadingCell(column)}
@@ -932,8 +848,7 @@ const CommonTable = ({
           <tr>
             {carouselKey && (
               <td style={{ width: 48 }}>
-                {isCarouselArray &&
-                (carouselData as unknown[]).length > 0 ? (
+                {isCarouselArray && (carouselData as unknown[]).length > 0 ? (
                   <IconButton size="small" onClick={() => toggleExpand(rowId)}>
                     {expandedRows.includes(rowId) ? (
                       <KeyboardArrowUpIcon />
@@ -949,9 +864,9 @@ const CommonTable = ({
                 key={column.key}
                 className="!plb-1"
                 style={{
-                  ...(column.key === "actions" ? stickyCellStyle : {}),
+                  ...(column.key === 'actions' ? stickyCellStyle : {}),
                   ...getColumnSizeStyle(column),
-                  ...(column.key === "actions" ? {} : { overflow: "hidden" }),
+                  ...(column.key === 'actions' ? {} : { overflow: 'hidden' }),
                   ...getMuiColor(column.getColumnsColor?.(row[column.key], row)),
                 }}
               >
@@ -976,37 +891,31 @@ const CommonTable = ({
   };
 
   const safeToString = (v: unknown): string => {
-    if (v == null) return "-";
-    if (typeof v === "string") return v;
-    if (typeof v === "object") return JSON.stringify(v);
+    if (v == null) return '-';
+    if (typeof v === 'string') return v;
+    if (typeof v === 'object') return JSON.stringify(v);
     return `${v as string | number | boolean}`;
   };
 
   const getMuiColor = (colorType: string | undefined): React.CSSProperties => {
-    if (!colorType) return { color: "inherit" };
+    if (!colorType) return { color: 'inherit' };
 
     const palette = theme.palette as unknown as Record<string, unknown>;
     const paletteEntry = palette[colorType];
-    if (
-      !paletteEntry ||
-      typeof paletteEntry !== "object" ||
-      !("main" in paletteEntry)
-    ) {
-      return { color: "inherit" };
+    if (!paletteEntry || typeof paletteEntry !== 'object' || !('main' in paletteEntry)) {
+      return { color: 'inherit' };
     }
 
     const mainColor = (paletteEntry as { main: string }).main;
-    const isDark = theme.palette.mode === "dark";
-    const background = isDark
-      ? darken(mainColor, 0.6)
-      : lighten(mainColor, 0.85);
+    const isDark = theme.palette.mode === 'dark';
+    const background = isDark ? darken(mainColor, 0.6) : lighten(mainColor, 0.85);
 
     return { backgroundColor: background, color: mainColor };
   };
 
   const content = (
     <>
-      <div style={{ overflowX: "auto", position: "relative" }} ref={scrollRef}>
+      <div style={{ overflowX: 'auto', position: 'relative' }} ref={scrollRef}>
         <table className={tableStyles.table} style={{ minWidth }}>
           <thead>
             <tr>
@@ -1014,31 +923,25 @@ const CommonTable = ({
               {orderedColumns.map((column) => (
                 <th
                   key={column.key}
-                  draggable={column.key !== "actions"}
-                  onDragStart={() =>
-                    column.key !== "actions" && handleDragStart(column.key)
-                  }
-                  onDragOver={(e) =>
-                    column.key !== "actions" && e.preventDefault()
-                  }
+                  draggable={column.key !== 'actions'}
+                  onDragStart={() => column.key !== 'actions' && handleDragStart(column.key)}
+                  onDragOver={(e) => column.key !== 'actions' && e.preventDefault()}
                   onDragEnd={handleDragEnd}
-                  onDrop={() =>
-                    column.key !== "actions" && handleDrop(column.key)
-                  }
+                  onDrop={() => column.key !== 'actions' && handleDrop(column.key)}
                   style={{
-                    ...(column.key === "actions" ? stickyStyle : {}),
+                    ...(column.key === 'actions' ? stickyStyle : {}),
                     ...getColumnSizeStyle(column),
-                    cursor: column.key === "actions" ? "default" : "grab",
-                    userSelect: "none",
+                    cursor: column.key === 'actions' ? 'default' : 'grab',
+                    userSelect: 'none',
                   }}
                   onMouseDown={(e) => {
-                    if (column.key !== "actions") {
-                      e.currentTarget.style.cursor = "grabbing";
+                    if (column.key !== 'actions') {
+                      e.currentTarget.style.cursor = 'grabbing';
                     }
                   }}
                   onMouseUp={(e) => {
-                    if (column.key !== "actions") {
-                      e.currentTarget.style.cursor = "grab";
+                    if (column.key !== 'actions') {
+                      e.currentTarget.style.cursor = 'grab';
                     }
                   }}
                 >
@@ -1047,30 +950,25 @@ const CommonTable = ({
               ))}
             </tr>
           </thead>
-          <tbody>
-            {renderTbodyContent()}
-          </tbody>
+          <tbody>{renderTbodyContent()}</tbody>
           {showTotalRow && data.length > 0 && (
             <tfoot>
               <tr
                 style={{
-                  background:
-                    theme.palette.mode === "dark" ? "#1e1e1e" : "#fafafa",
+                  background: theme.palette.mode === 'dark' ? '#1e1e1e' : '#fafafa',
                   borderTop: `2px solid ${theme.palette.divider}`,
                 }}
               >
                 {carouselKey && <td />}
                 {orderedColumns.map((column, index) => {
                   const total = getTotal(column.key);
-                  let footCell: ReactNode = "";
+                  let footCell: ReactNode = '';
                   if (index === 0) {
                     footCell = <strong>Total</strong>;
                   } else if (total !== null) {
                     footCell = (
                       <strong>
-                        {column.type === "currency"
-                          ? `₹${Number(total).toFixed(2)}`
-                          : total}
+                        {column.type === 'currency' ? `₹${Number(total).toFixed(2)}` : total}
                       </strong>
                     );
                   }
@@ -1078,12 +976,11 @@ const CommonTable = ({
                     <td
                       key={column.key}
                       style={{
-                        padding: "10px 12px",
+                        padding: '10px 12px',
                         fontWeight: 600,
-                        fontSize: "0.875rem",
-                        textAlign:
-                          column.type === "currency" ? "right" : "left",
-                        ...(column.key === "actions" ? stickyCellStyle : {}),
+                        fontSize: '0.875rem',
+                        textAlign: column.type === 'currency' ? 'right' : 'left',
+                        ...(column.key === 'actions' ? stickyCellStyle : {}),
                       }}
                     >
                       {footCell}
@@ -1098,32 +995,30 @@ const CommonTable = ({
       {pagination && totalRows > 0 && (
         <Box
           sx={{
-            display: "flex",
-            justifyContent: "space-between",
-            alignItems: "center",
+            display: 'flex',
+            justifyContent: 'space-between',
+            alignItems: 'center',
             p: 1,
             borderTop: (theme) => `1px solid ${theme.palette.divider}`,
           }}
         >
-          <Box sx={{ display: "flex", alignItems: "center", gap: 1 }}>
+          <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
             <Typography variant="body2">Rows per page:</Typography>
             <Box
               component="select"
               value={rowsPerPage}
-              onChange={(e) =>
-                onRowsPerPageChange?.(Number.parseInt(e.target.value, 10))
-              }
+              onChange={(e) => onRowsPerPageChange?.(Number.parseInt(e.target.value, 10))}
               disabled={loading}
               sx={(theme) => ({
                 border: `1px solid ${theme.palette.divider}`,
                 borderRadius: 1,
                 px: 1,
                 py: 0.5,
-                fontSize: "0.875rem",
+                fontSize: '0.875rem',
                 color: theme.palette.text.primary,
                 backgroundColor: theme.palette.background.paper,
-                outline: "none",
-                cursor: loading ? "not-allowed" : "pointer",
+                outline: 'none',
+                cursor: loading ? 'not-allowed' : 'pointer',
               })}
             >
               <option value={10}>10</option>
@@ -1133,9 +1028,9 @@ const CommonTable = ({
             </Box>
           </Box>
 
-          <Typography variant="body2" sx={{ color: "text.secondary" }}>
+          <Typography variant="body2" sx={{ color: 'text.secondary' }}>
             {loading ? (
-              <Box sx={{ display: "flex", alignItems: "center", gap: 1 }}>
+              <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
                 <CircularProgress size={16} />
                 <span>Loading...</span>
               </Box>
@@ -1147,7 +1042,7 @@ const CommonTable = ({
             )}
           </Typography>
 
-          <Box sx={{ display: "flex", alignItems: "center", gap: 0.5 }}>
+          <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.5 }}>
             <IconButton
               disabled={page === 0 || loading}
               onClick={() => onPageChange?.(page - 1)}
@@ -1157,9 +1052,7 @@ const CommonTable = ({
             </IconButton>
 
             <IconButton
-              disabled={
-                page >= Math.ceil(totalRows / rowsPerPage) - 1 || loading
-              }
+              disabled={page >= Math.ceil(totalRows / rowsPerPage) - 1 || loading}
               onClick={() => onPageChange?.(page + 1)}
               size="small"
             >
@@ -1173,15 +1066,12 @@ const CommonTable = ({
         anchorEl={anchorEl}
         open={Boolean(anchorEl)}
         onClose={handleMenuClose}
-        anchorOrigin={{ vertical: "bottom", horizontal: "right" }}
-        transformOrigin={{ vertical: "top", horizontal: "right" }}
+        anchorOrigin={{ vertical: 'bottom', horizontal: 'right' }}
+        transformOrigin={{ vertical: 'top', horizontal: 'right' }}
       >
         {selectedRow &&
           getRowActions(selectedRow).map((action) => (
-            <MenuItem
-              key={action.label}
-              onClick={() => handleActionClick(action, selectedRow)}
-            >
+            <MenuItem key={action.label} onClick={() => handleActionClick(action, selectedRow)}>
               <i className={`${action.icon} mr-2`} />
               {action.label}
             </MenuItem>
@@ -1206,7 +1096,7 @@ const CommonTable = ({
   );
 
   if (noCard) return content;
-  return <Card sx={{ overflow: "clip" }}>{content}</Card>;
+  return <Card sx={{ overflow: 'clip' }}>{content}</Card>;
 };
 
 export default CommonTable;

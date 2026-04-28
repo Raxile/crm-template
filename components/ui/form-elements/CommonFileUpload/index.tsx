@@ -1,17 +1,17 @@
-"use client";
+'use client';
 
-import { memo, useRef, useCallback, useState } from "react";
-import Box from "@mui/material/Box";
-import Typography from "@mui/material/Typography";
-import IconButton from "@mui/material/IconButton";
-import FormHelperText from "@mui/material/FormHelperText";
-import LinearProgress from "@mui/material/LinearProgress";
-import Chip from "@mui/material/Chip";
-import { useTheme, alpha } from "@mui/material/styles";
-import CloudUploadIcon from "@mui/icons-material/CloudUpload";
-import InsertDriveFileIcon from "@mui/icons-material/InsertDriveFile";
-import CloseIcon from "@mui/icons-material/Close";
-import type { FileItem, CommonFileUploadProps } from "./types";
+import { memo, useRef, useCallback, useState } from 'react';
+import Box from '@mui/material/Box';
+import Typography from '@mui/material/Typography';
+import IconButton from '@mui/material/IconButton';
+import FormHelperText from '@mui/material/FormHelperText';
+import LinearProgress from '@mui/material/LinearProgress';
+import Chip from '@mui/material/Chip';
+import { useTheme, alpha } from '@mui/material/styles';
+import CloudUploadIcon from '@mui/icons-material/CloudUpload';
+import InsertDriveFileIcon from '@mui/icons-material/InsertDriveFile';
+import CloseIcon from '@mui/icons-material/Close';
+import type { FileItem, CommonFileUploadProps } from './types';
 
 function formatBytes(bytes: number): string {
   if (bytes < 1024) return `${bytes} B`;
@@ -28,7 +28,7 @@ function buildFileItem(file: File, maxSizeBytes?: number): FileItem {
   }
 
   const item: FileItem = { id, file };
-  if (file.type.startsWith("image/")) item.preview = URL.createObjectURL(file);
+  if (file.type.startsWith('image/')) item.preview = URL.createObjectURL(file);
   if (error) item.error = error;
   return item;
 }
@@ -61,7 +61,7 @@ function CommonFileUpload({
       const newItems = toProcess.map((f) => buildFileItem(f, maxSizeBytes));
       onChange?.(multiple ? [...value, ...newItems] : newItems.slice(0, 1));
     },
-    [value, onChange, multiple, maxFiles, maxSizeBytes]
+    [value, onChange, multiple, maxFiles, maxSizeBytes],
   );
 
   const handleRemove = useCallback(
@@ -74,15 +74,15 @@ function CommonFileUpload({
         });
       onChange?.(next);
     },
-    [value, onChange]
+    [value, onChange],
   );
 
   const handleInputChange = useCallback(
     (e: React.ChangeEvent<HTMLInputElement>) => {
       if (e.target.files) addFiles(Array.from(e.target.files));
-      e.target.value = "";
+      e.target.value = '';
     },
-    [addFiles]
+    [addFiles],
   );
 
   const handleDrop = useCallback(
@@ -92,7 +92,7 @@ function CommonFileUpload({
       if (disabled) return;
       addFiles(Array.from(e.dataTransfer.files));
     },
-    [disabled, addFiles]
+    [disabled, addFiles],
   );
 
   const handleDragOver = useCallback((e: React.DragEvent<HTMLDivElement>) => {
@@ -108,18 +108,16 @@ function CommonFileUpload({
     ? theme.palette.error.main
     : isDragging
       ? theme.palette.primary.main
-      : theme.palette.border?.default ?? theme.palette.divider;
+      : (theme.palette.border?.default ?? theme.palette.divider);
 
   return (
-    <Box sx={{ width: fullWidth ? "100%" : "auto", ...sx }}>
+    <Box sx={{ width: fullWidth ? '100%' : 'auto', ...sx }}>
       {label && (
         <Typography
           variant="body2"
           sx={{
             mb: 0.75,
-            color: error
-              ? theme.palette.error.main
-              : theme.palette.text.secondary,
+            color: error ? theme.palette.error.main : theme.palette.text.secondary,
           }}
         >
           {label}
@@ -136,10 +134,10 @@ function CommonFileUpload({
         <Box
           role="button"
           tabIndex={disabled ? -1 : 0}
-          aria-label={`Upload ${multiple ? "files" : "file"}`}
+          aria-label={`Upload ${multiple ? 'files' : 'file'}`}
           onClick={() => !disabled && inputRef.current?.click()}
           onKeyDown={(e) => {
-            if (e.key === "Enter" || e.key === " ") {
+            if (e.key === 'Enter' || e.key === ' ') {
               e.preventDefault();
               inputRef.current?.click();
             }
@@ -152,36 +150,27 @@ function CommonFileUpload({
             border: `1.5px dashed ${borderColor}`,
             borderRadius: `${Number(theme.shape.borderRadius)}px`,
             p: 3,
-            display: "flex",
-            flexDirection: "column",
-            alignItems: "center",
+            display: 'flex',
+            flexDirection: 'column',
+            alignItems: 'center',
             gap: 1,
-            cursor: disabled ? "not-allowed" : "pointer",
-            backgroundColor: isDragging
-              ? alpha(theme.palette.primary.main, 0.06)
-              : "transparent",
-            transition: "all 0.2s ease",
-            "&:hover": disabled
-              ? {}
-              : { borderColor: theme.palette.primary.main },
-            "&:focus-visible": {
+            cursor: disabled ? 'not-allowed' : 'pointer',
+            backgroundColor: isDragging ? alpha(theme.palette.primary.main, 0.06) : 'transparent',
+            transition: 'all 0.2s ease',
+            '&:hover': disabled ? {} : { borderColor: theme.palette.primary.main },
+            '&:focus-visible': {
               outline: `2px solid ${theme.palette.primary.main}`,
               outlineOffset: 2,
             },
           }}
         >
-          <CloudUploadIcon
-            sx={{ fontSize: 36, color: theme.palette.primary.main, opacity: 0.7 }}
-          />
+          <CloudUploadIcon sx={{ fontSize: 36, color: theme.palette.primary.main, opacity: 0.7 }} />
           <Typography
             variant="body2"
-            sx={{ color: theme.palette.text.secondary, textAlign: "center" }}
+            sx={{ color: theme.palette.text.secondary, textAlign: 'center' }}
           >
-            Drag & drop {multiple ? "files" : "a file"} here, or{" "}
-            <Box
-              component="span"
-              sx={{ color: theme.palette.primary.main, fontWeight: 600 }}
-            >
+            Drag & drop {multiple ? 'files' : 'a file'} here, or{' '}
+            <Box component="span" sx={{ color: theme.palette.primary.main, fontWeight: 600 }}>
               browse
             </Box>
           </Typography>
@@ -192,7 +181,7 @@ function CommonFileUpload({
                 maxSizeBytes && `Max size: ${formatBytes(maxSizeBytes)}`,
               ]
                 .filter(Boolean)
-                .join(" · ")}
+                .join(' · ')}
             </Typography>
           )}
         </Box>
@@ -206,26 +195,26 @@ function CommonFileUpload({
         accept={accept}
         disabled={disabled}
         onChange={handleInputChange}
-        style={{ display: "none" }}
+        style={{ display: 'none' }}
         aria-hidden
       />
 
       {/* ── File list ──────────────────────────────────────────────────────── */}
       {value.length > 0 && (
-        <Box sx={{ mt: 1.5, display: "flex", flexDirection: "column", gap: 1 }}>
+        <Box sx={{ mt: 1.5, display: 'flex', flexDirection: 'column', gap: 1 }}>
           {value.map((item) => (
             <Box
               key={item.id}
               sx={{
-                display: "flex",
-                alignItems: "center",
+                display: 'flex',
+                alignItems: 'center',
                 gap: 1.5,
                 p: 1,
                 borderRadius: `${Number(theme.shape.borderRadius) * 0.8}px`,
                 border: `1px solid ${
                   item.error
                     ? theme.palette.error.main
-                    : theme.palette.border?.default ?? theme.palette.divider
+                    : (theme.palette.border?.default ?? theme.palette.divider)
                 }`,
                 backgroundColor: item.error
                   ? alpha(theme.palette.error.main, 0.05)
@@ -240,7 +229,7 @@ function CommonFileUpload({
                   style={{
                     width: 40,
                     height: 40,
-                    objectFit: "cover",
+                    objectFit: 'cover',
                     borderRadius: 4,
                     flexShrink: 0,
                   }}
@@ -257,23 +246,18 @@ function CommonFileUpload({
                   noWrap
                   sx={{
                     fontWeight: 500,
-                    color: item.error
-                      ? theme.palette.error.main
-                      : theme.palette.text.primary,
+                    color: item.error ? theme.palette.error.main : theme.palette.text.primary,
                   }}
                 >
                   {item.file.name}
                 </Typography>
-                <Typography
-                  variant="caption"
-                  sx={{ color: theme.palette.text.disabled }}
-                >
+                <Typography variant="caption" sx={{ color: theme.palette.text.disabled }}>
                   {formatBytes(item.file.size)}
                 </Typography>
                 {item.error && (
                   <Typography
                     variant="caption"
-                    sx={{ display: "block", color: theme.palette.error.main }}
+                    sx={{ display: 'block', color: theme.palette.error.main }}
                   >
                     {item.error}
                   </Typography>
@@ -288,13 +272,13 @@ function CommonFileUpload({
                 )}
               </Box>
 
-              <Box sx={{ display: "flex", alignItems: "center", gap: 0.5 }}>
+              <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.5 }}>
                 {!item.error && (
                   <Chip
                     label="Ready"
                     size="small"
                     color="success"
-                    sx={{ fontSize: "0.65rem", height: 18 }}
+                    sx={{ fontSize: '0.65rem', height: 18 }}
                   />
                 )}
                 <IconButton

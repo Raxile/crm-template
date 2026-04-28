@@ -1,14 +1,14 @@
-"use client";
+'use client';
 
-import { memo, useState, useCallback } from "react";
-import TextField from "@mui/material/TextField";
-import InputAdornment from "@mui/material/InputAdornment";
-import IconButton from "@mui/material/IconButton";
-import VisibilityIcon from "@mui/icons-material/Visibility";
-import VisibilityOffIcon from "@mui/icons-material/VisibilityOff";
-import ClearIcon from "@mui/icons-material/Clear";
-import { useDebouncedCallback } from "../hooks/useDebounce";
-import type { CommonInputProps } from "./types";
+import { memo, useState, useCallback } from 'react';
+import TextField from '@mui/material/TextField';
+import InputAdornment from '@mui/material/InputAdornment';
+import IconButton from '@mui/material/IconButton';
+import VisibilityIcon from '@mui/icons-material/Visibility';
+import VisibilityOffIcon from '@mui/icons-material/VisibilityOff';
+import ClearIcon from '@mui/icons-material/Clear';
+import { useDebouncedCallback } from '../hooks/useDebounce';
+import type { CommonInputProps } from './types';
 
 function CommonInput({
   name,
@@ -17,7 +17,7 @@ function CommonInput({
   defaultValue,
   onChange,
   onBlur,
-  type = "text",
+  type = 'text',
   placeholder,
   required = false,
   disabled = false,
@@ -27,7 +27,7 @@ function CommonInput({
   error = false,
   helperText,
   fullWidth = true,
-  size = "small",
+  size = 'small',
   prefix,
   suffix,
   showClear = false,
@@ -52,23 +52,22 @@ function CommonInput({
         fireDebounced(e.target.value);
       }
     },
-    [onChange, debounceMs, onDebouncedChange, fireDebounced]
+    [onChange, debounceMs, onDebouncedChange, fireDebounced],
   );
 
   const handleClear = useCallback(() => {
     const syntheticEvent = {
-      target: { name, value: "" },
+      target: { name, value: '' },
     } as React.ChangeEvent<HTMLInputElement>;
     onChange?.(syntheticEvent);
-    onDebouncedChange?.("");
+    onDebouncedChange?.('');
   }, [name, onChange, onDebouncedChange]);
 
-  const resolvedType =
-    type === "password" ? (showPassword ? "text" : "password") : type;
+  const resolvedType = type === 'password' ? (showPassword ? 'text' : 'password') : type;
 
   const endAdornmentContent = (() => {
     const nodes: React.ReactNode[] = [];
-    if (showClear && value !== "" && value !== undefined && value !== null) {
+    if (showClear && value !== '' && value !== undefined && value !== null) {
       nodes.push(
         <IconButton
           key="clear"
@@ -78,24 +77,24 @@ function CommonInput({
           aria-label="clear input"
         >
           <ClearIcon sx={{ fontSize: 16 }} />
-        </IconButton>
+        </IconButton>,
       );
     }
-    if (type === "password") {
+    if (type === 'password') {
       nodes.push(
         <IconButton
           key="toggle"
           onClick={() => setShowPassword((p) => !p)}
           size="small"
           tabIndex={-1}
-          aria-label={showPassword ? "hide password" : "show password"}
+          aria-label={showPassword ? 'hide password' : 'show password'}
         >
           {showPassword ? (
             <VisibilityOffIcon sx={{ fontSize: 18 }} />
           ) : (
             <VisibilityIcon sx={{ fontSize: 18 }} />
           )}
-        </IconButton>
+        </IconButton>,
       );
     }
     if (suffix) nodes.push(<span key="suffix">{suffix}</span>);
@@ -106,7 +105,7 @@ function CommonInput({
     <TextField
       name={name}
       label={label}
-      {...(isControlled ? { value: value ?? "" } : { defaultValue })}
+      {...(isControlled ? { value: value ?? '' } : { defaultValue })}
       onChange={handleChange}
       onBlur={onBlur}
       type={resolvedType}

@@ -1,9 +1,9 @@
-"use client";
+'use client';
 
-import { memo, useMemo } from "react";
-import Autocomplete from "@mui/material/Autocomplete";
-import TextField from "@mui/material/TextField";
-import type { SelectOption, CommonSelectProps } from "./types";
+import { memo, useMemo } from 'react';
+import Autocomplete from '@mui/material/Autocomplete';
+import TextField from '@mui/material/TextField';
+import type { SelectOption, CommonSelectProps } from './types';
 
 function byValue(options: SelectOption[], val: string | number) {
   return options.find((o) => o.value === val);
@@ -23,10 +23,10 @@ function CommonSelect({
   error = false,
   helperText,
   fullWidth = true,
-  size = "small",
+  size = 'small',
   loading = false,
-  loadingText = "Loading…",
-  noOptionsText = "No options",
+  loadingText = 'Loading…',
+  noOptionsText = 'No options',
   renderOption,
   onInputChange,
   sx,
@@ -38,16 +38,11 @@ function CommonSelect({
 
   const multiValue = useMemo<SelectOption[]>(() => {
     if (!multiple || !Array.isArray(value)) return [];
-    return value
-      .map((v) => byValue(options, v))
-      .filter((o): o is SelectOption => !!o);
+    return value.map((v) => byValue(options, v)).filter((o): o is SelectOption => !!o);
   }, [multiple, value, options]);
 
   const optionRenderer = renderOption
-    ? (
-        props: React.HTMLAttributes<HTMLLIElement> & { key?: React.Key },
-        option: SelectOption
-      ) => {
+    ? (props: React.HTMLAttributes<HTMLLIElement> & { key?: React.Key }, option: SelectOption) => {
         const { key, ...rest } = props;
         return (
           <li key={key} {...rest}>
@@ -60,13 +55,9 @@ function CommonSelect({
   const commonProps = {
     options,
     onBlur,
-    onInputChange: (
-      _: React.SyntheticEvent,
-      v: string
-    ) => onInputChange?.(v),
+    onInputChange: (_: React.SyntheticEvent, v: string) => onInputChange?.(v),
     getOptionLabel: (o: SelectOption) => o.label,
-    isOptionEqualToValue: (o: SelectOption, v: SelectOption) =>
-      o.value === v.value,
+    isOptionEqualToValue: (o: SelectOption, v: SelectOption) => o.value === v.value,
     getOptionDisabled: (o: SelectOption) => !!o.disabled,
     disabled,
     loading,
@@ -96,9 +87,7 @@ function CommonSelect({
         {...commonProps}
         multiple
         value={multiValue}
-        onChange={(_, newValue) =>
-          onChange?.((newValue as SelectOption[]).map((o) => o.value))
-        }
+        onChange={(_, newValue) => onChange?.((newValue as SelectOption[]).map((o) => o.value))}
         renderInput={textField}
       />
     );
@@ -108,9 +97,7 @@ function CommonSelect({
     <Autocomplete
       {...commonProps}
       value={singleValue}
-      onChange={(_, newValue) =>
-        onChange?.((newValue as SelectOption | null)?.value ?? null)
-      }
+      onChange={(_, newValue) => onChange?.((newValue as SelectOption | null)?.value ?? null)}
       renderInput={textField}
     />
   );

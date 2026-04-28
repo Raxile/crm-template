@@ -1,15 +1,7 @@
-"use client";
+'use client';
 
-import React from "react";
-import {
-  Box,
-  Typography,
-  Stack,
-  Button,
-  Chip,
-  useTheme,
-  alpha,
-} from "@mui/material";
+import React from 'react';
+import { Box, Typography, Stack, Button, Chip } from '@mui/material';
 
 interface PageHeaderProps {
   title: string;
@@ -30,8 +22,6 @@ const PageHeader: React.FC<PageHeaderProps> = ({
   extra,
   tag,
 }) => {
-  const theme = useTheme();
-
   return (
     <Box
       sx={{
@@ -41,16 +31,16 @@ const PageHeader: React.FC<PageHeaderProps> = ({
       }}
     >
       <Stack
-        direction={{ xs: "column", md: "row" }}
+        direction={{ xs: 'column', md: 'row' }}
         spacing={2}
         sx={{
-          justifyContent: "space-between",
-          alignItems: { xs: "flex-start", md: "center" },
+          justifyContent: 'space-between',
+          alignItems: { xs: 'flex-start', md: 'center' },
         }}
       >
         {/* LEFT */}
         <Box>
-          <Stack direction="row" spacing={1} sx={{ alignItems: "center" }}>
+          <Stack direction="row" spacing={1} sx={{ alignItems: 'center' }}>
             <Typography
               variant="h5"
               sx={{
@@ -81,16 +71,11 @@ const PageHeader: React.FC<PageHeaderProps> = ({
         </Box>
 
         {/* RIGHT */}
-        <Stack direction="row" spacing={1.5} sx={{ alignItems: "center" }}>
+        <Stack direction="row" spacing={1.5} sx={{ alignItems: 'center' }}>
           {extra}
 
           {actionLabel && (
-            <Button
-              variant="contained"
-              onClick={onActionClick}
-              startIcon={actionIcon}
-              size={"small"}
-            >
+            <Button variant="contained" onClick={onActionClick} startIcon={actionIcon} size="small">
               {actionLabel}
             </Button>
           )}

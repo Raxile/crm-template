@@ -1,13 +1,13 @@
-"use client";
+'use client';
 
 // Must be a Client Component to access theme colors via useTheme().
 // Still acts as the global catch-all 404 for all unmatched URLs.
 
-import { Box, Button, Typography, alpha } from "@mui/material";
-import { useTheme } from "@mui/material/styles";
-import Link from "next/link";
-import HomeIcon from "@mui/icons-material/Home";
-import BackButton from "../components/ui/BackButton";
+import { Box, Button, Typography, alpha } from '@mui/material';
+import { useTheme } from '@mui/material/styles';
+import Link from 'next/link';
+import HomeIcon from '@mui/icons-material/Home';
+import BackButton from '../components/ui/BackButton';
 
 export default function NotFound() {
   const theme = useTheme();
@@ -15,12 +15,12 @@ export default function NotFound() {
   return (
     <Box
       sx={{
-        display: "flex",
-        alignItems: "center",
-        justifyContent: "center",
-        minHeight: "80vh",
+        display: 'flex',
+        alignItems: 'center',
+        justifyContent: 'center',
+        minHeight: '80vh',
         p: 3,
-        textAlign: "center",
+        textAlign: 'center',
       }}
     >
       <Box sx={{ maxWidth: 480 }}>
@@ -28,16 +28,16 @@ export default function NotFound() {
         <Typography
           component="p"
           sx={{
-            fontSize: { xs: "7rem", md: "10rem" },
+            fontSize: { xs: '7rem', md: '10rem' },
             fontWeight: 800,
             lineHeight: 1,
-            letterSpacing: "-0.04em",
+            letterSpacing: '-0.04em',
             background: `linear-gradient(135deg, ${theme.palette.primary.main} 0%, ${theme.palette.secondary.main} 100%)`,
-            WebkitBackgroundClip: "text",
-            WebkitTextFillColor: "transparent",
-            backgroundClip: "text",
+            WebkitBackgroundClip: 'text',
+            WebkitTextFillColor: 'transparent',
+            backgroundClip: 'text',
             mb: 1,
-            userSelect: "none",
+            userSelect: 'none',
           }}
         >
           404
@@ -47,21 +47,17 @@ export default function NotFound() {
           Page not found
         </Typography>
 
-        <Typography
-          variant="body1"
-          color="text.secondary"
-          sx={{ mb: 4, lineHeight: 1.7 }}
-        >
-          The page you&apos;re looking for doesn&apos;t exist or has been moved.
-          Check the URL or navigate back to the dashboard.
+        <Typography variant="body1" color="text.secondary" sx={{ mb: 4, lineHeight: 1.7 }}>
+          The page you&apos;re looking for doesn&apos;t exist or has been moved. Check the URL or
+          navigate back to the dashboard.
         </Typography>
 
         <Box
           sx={{
-            display: "flex",
+            display: 'flex',
             gap: 1.5,
-            justifyContent: "center",
-            flexWrap: "wrap",
+            justifyContent: 'center',
+            flexWrap: 'wrap',
           }}
         >
           <Link href="/">

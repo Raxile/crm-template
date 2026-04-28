@@ -1,4 +1,4 @@
-import PlayerDetailModule from "@/modules/players/detail";
+import PlayerDetailModule from '@/modules/players/detail';
 
 interface PageProps {
   params: Promise<{ id: string }>;

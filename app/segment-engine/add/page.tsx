@@ -1,10 +1,8 @@
-import React from 'react'
-import SegmentWizard from '../../../modules/segment-engine/components/SegmentWizard'
+import React from 'react';
+import SegmentWizard from '../../../modules/segment-engine/components/SegmentWizard';
 
 const SegmentEngineAdd = () => {
-  return (
-   <SegmentWizard />
-  )
-}
+  return <SegmentWizard />;
+};
 
-export default SegmentEngineAdd
+export default SegmentEngineAdd;

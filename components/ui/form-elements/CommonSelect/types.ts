@@ -1,5 +1,5 @@
-import type { ReactNode } from "react";
-import type { SxProps, Theme } from "@mui/material";
+import type { ReactNode } from 'react';
+import type { SxProps, Theme } from '@mui/material';
 
 export interface SelectOption {
   label: string;
@@ -24,7 +24,7 @@ export interface CommonSelectProps {
   error?: boolean | undefined;
   helperText?: string | undefined;
   fullWidth?: boolean | undefined;
-  size?: "small" | "medium" | undefined;
+  size?: 'small' | 'medium' | undefined;
 
   loading?: boolean | undefined;
   loadingText?: string | undefined;

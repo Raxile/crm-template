@@ -1,16 +1,16 @@
-"use client";
+'use client';
 
 /**
  * Example usage of the Modal component.
  * This file is for reference only — not imported anywhere.
  */
 
-import { useState } from "react";
-import Button from "@mui/material/Button";
-import TextField from "@mui/material/TextField";
-import Stack from "@mui/material/Stack";
-import Typography from "@mui/material/Typography";
-import Modal from "./Modal";
+import { useState } from 'react';
+import Button from '@mui/material/Button';
+import TextField from '@mui/material/TextField';
+import Stack from '@mui/material/Stack';
+import Typography from '@mui/material/Typography';
+import Modal from './Modal';
 
 // ── 1. Basic informational modal ────────────────────────────────────────────
 
@@ -78,9 +78,7 @@ export function ConfirmationModalExample() {
           </>
         }
       >
-        <Typography>
-          This action cannot be undone. The item will be permanently removed.
-        </Typography>
+        <Typography>This action cannot be undone. The item will be permanently removed.</Typography>
       </Modal>
     </>
   );

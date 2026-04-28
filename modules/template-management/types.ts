@@ -1,18 +1,13 @@
-export type TemplateChannel =
-  | "Email"
-  | "SMS"
-  | "Push notification"
-  | "In-app message"
-  | "WhatsApp";
+export type TemplateChannel = 'Email' | 'SMS' | 'Push notification' | 'In-app message' | 'WhatsApp';
 
 export type TemplateCategory =
-  | "Promotional"
-  | "Transactional"
-  | "Lifecycle"
-  | "Re-engagement"
-  | "Welcome";
+  | 'Promotional'
+  | 'Transactional'
+  | 'Lifecycle'
+  | 'Re-engagement'
+  | 'Welcome';
 
-export type ContentViewMode = "WYSIWYG" | "HTML / JSON";
+export type ContentViewMode = 'WYSIWYG' | 'HTML / JSON';
 
 export interface TemplateFormData {
   // Section 1 — Template Identity
