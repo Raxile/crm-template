@@ -173,11 +173,12 @@ export const REFRESH_COLOR_MAP: Record<RefreshType, string> = {
 
 export const COLUMNS: TableColumn[] = [
   { key: 'id', header: 'Segment ID', type: 'text', isCopy: true },
-  { key: 'name', header: 'Segment Name', type: 'text', maxWidth: 240 },
+  { key: 'name', header: 'Segment Name', type: 'text', maxWidth: 240, isSortable: true },
   {
     key: 'segmentType',
     header: 'Type',
     type: 'chip',
+    isSortable: true,
     getValue: (v) => TYPE_LABEL_MAP[v as SegmentType] ?? String(v),
     getColor: (v) => TYPE_COLOR_MAP[v as SegmentType] ?? 'default',
   },
@@ -185,33 +186,38 @@ export const COLUMNS: TableColumn[] = [
     key: 'status',
     header: 'Status',
     type: 'chip',
+    isSortable: true,
     getColor: (v) => STATUS_COLOR_MAP[v as SegmentStatus] ?? 'default',
   },
-  { key: 'owner', header: 'Owner', type: 'text' },
-  { key: 'productVertical', header: 'Vertical', type: 'text' },
+  { key: 'owner', header: 'Owner', type: 'text', isSortable: true },
+  { key: 'productVertical', header: 'Vertical', type: 'text', isSortable: true },
   {
     key: 'refreshType',
     header: 'Refresh',
     type: 'chip',
+    isSortable: true,
     getColor: (v) => REFRESH_COLOR_MAP[v as RefreshType] ?? 'default',
   },
   {
     key: 'playerCount',
     header: 'Players',
+    isSortable: true,
     getValue: (v) => Number(v).toLocaleString(),
   },
   {
     key: 'entryRate',
     header: 'Entry Rate',
+    isSortable: true,
     getValue: (v) => (Number(v) > 0 ? `${v}%` : '—'),
   },
   {
     key: 'exitRate',
     header: 'Exit Rate',
+    isSortable: true,
     getValue: (v) => (Number(v) > 0 ? `${v}%` : '—'),
   },
-  { key: 'lastRefreshed', header: 'Last Refreshed', type: 'date' },
-  { key: 'createdAt', header: 'Created', type: 'date' },
+  { key: 'lastRefreshed', header: 'Last Refreshed', type: 'date', isSortable: true },
+  { key: 'createdAt', header: 'Created', type: 'date', isSortable: true },
   { key: 'actions', header: 'Actions' },
 ];
 
