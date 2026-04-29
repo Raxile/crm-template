@@ -1,33 +1,19 @@
 'use client';
 
-import { useState, useMemo } from 'react';
-import AddIcon from '@mui/icons-material/Add';
 import PageHeader from '@/components/layout/PageHeader';
-import {
-  Box,
-  Button,
-  Card,
-  CardContent,
-  Chip,
-  Divider,
-  Stack,
-  TextField,
-  Typography,
-  useTheme,
-  alpha,
-} from '@mui/material';
-import Link from 'next/link';
+import { Box, Card, CardContent, Chip, Stack, Typography, useTheme, alpha } from '@mui/material';
+import DataToolbar from '@/components/ui/data-toolbar/DataToolbar';
 import CommonTable from '@/components/ui/common-table';
-import type { TableAction, RowData } from '@/components/ui/common-table/types';
-import type { StatCardProps, SegmentStatus } from './types';
+import DeleteModal from '@/components/ui/Modal/DeleteModal';
+import type { StatCardProps } from './types';
 import {
-  DUMMY_SEGMENTS,
-  TYPE_LABEL_MAP,
   COLUMNS,
   ACTIONS,
   ALL_STATUSES,
   getStatusChipColor,
+  SEGMENT_FILTER_CONFIG,
 } from './constant/segments';
+import useSegment from './hooks/useSegment';
 
 const StatCard = ({ label, value, color, icon }: StatCardProps) => (
   <Card
@@ -76,59 +62,39 @@ const StatCard = ({ label, value, color, icon }: StatCardProps) => (
 
 const SegmentEngine = () => {
   const theme = useTheme();
-  const [page, setPage] = useState(0);
-  const [rowsPerPage, setRowsPerPage] = useState(10);
-  const [search, setSearch] = useState('');
-  const [statusFilter, setStatusFilter] = useState<SegmentStatus | 'All'>('All');
-
-  const stats = useMemo(() => {
-    const active = DUMMY_SEGMENTS.filter((s) => s.status === 'Active');
-    return {
-      total: DUMMY_SEGMENTS.length,
-      active: active.length,
-      realTime: DUMMY_SEGMENTS.filter((s) => s.refreshType === 'Real-time').length,
-      totalPlayers: active.reduce((sum, s) => sum + s.playerCount, 0),
-    };
-  }, []);
-
-  const filtered = useMemo(
-    () =>
-      DUMMY_SEGMENTS.filter((s) => {
-        const matchesStatus = statusFilter === 'All' || s.status === statusFilter;
-        const q = search.toLowerCase();
-        const matchesSearch =
-          !q ||
-          s.name.toLowerCase().includes(q) ||
-          s.id.toLowerCase().includes(q) ||
-          s.owner.toLowerCase().includes(q) ||
-          TYPE_LABEL_MAP[s.segmentType].toLowerCase().includes(q);
-        return matchesStatus && matchesSearch;
-      }),
-    [search, statusFilter],
-  );
-
-  const paginatedData = useMemo(
-    () =>
-      filtered.slice(page * rowsPerPage, page * rowsPerPage + rowsPerPage) as unknown as RowData[],
-    [filtered, page, rowsPerPage],
-  );
-
-  const handleActionClick = (action: TableAction, row: RowData) => {
-    console.warn(`${action.label}:`, row['name']);
-  };
+  const {
+    page,
+    rowsPerPage,
+    statusFilter,
+    filterState,
+    deleteRow,
+    hiddenColumns,
+    sortKey,
+    sortOrder,
+    stats,
+    filtered,
+    paginatedData,
+    setPage,
+    setRowsPerPage,
+    setSearch,
+    setStatusFilter,
+    setFilterState,
+    setHiddenColumns,
+    setDeleteRow,
+    handleSortChange,
+    handleSortApply,
+    handleApplyFilters,
+    handleResetFilters,
+    handleActionClick,
+    handleDeleteConfirm,
+    navigateToAdd,
+  } = useSegment();
 
   return (
     <>
       <PageHeader
         title="Segment Engine"
         description="Create and manage user segments for targeted campaigns."
-        extra={
-          <Link href="/segment-engine/add">
-            <Button variant="contained" startIcon={<AddIcon />} size="small">
-              Create Segment
-            </Button>
-          </Link>
-        }
       />
 
       {/* Stat cards */}
@@ -171,11 +137,29 @@ const SegmentEngine = () => {
             overflow: 'clip',
           }}
         >
-          {/* Toolbar */}
+          <DataToolbar
+            onNewTicket={navigateToAdd}
+            onSearch={(text) => {
+              setSearch(text);
+              setPage(0);
+            }}
+            columns={COLUMNS}
+            onHiddenColumnsChange={setHiddenColumns}
+            onSortChange={handleSortApply}
+            sortKey={sortKey}
+            sortOrder={sortOrder}
+            filterConfig={SEGMENT_FILTER_CONFIG}
+            filterState={filterState}
+            setFilterState={setFilterState}
+            onApplyFilters={handleApplyFilters}
+            onResetFilters={handleResetFilters}
+          />
+
+          {/* Status filter + result count */}
           <Box
             sx={{
               px: 2,
-              py: 1.5,
+              py: 1,
               display: 'flex',
               alignItems: 'center',
               gap: 2,
@@ -183,28 +167,6 @@ const SegmentEngine = () => {
               borderBottom: `1px solid ${theme.palette.divider}`,
             }}
           >
-            <TextField
-              size="small"
-              placeholder="Search segments…"
-              value={search}
-              onChange={(e) => {
-                setSearch(e.target.value);
-                setPage(0);
-              }}
-              sx={{ width: 260 }}
-              slotProps={{
-                input: {
-                  startAdornment: (
-                    <Box component="span" sx={{ mr: 1, color: 'text.disabled', display: 'flex' }}>
-                      <i className="ri-search-line" />
-                    </Box>
-                  ),
-                },
-              }}
-            />
-
-            <Divider orientation="vertical" flexItem />
-
             <Stack direction="row" spacing={0.75} sx={{ flexWrap: 'wrap' }}>
               {ALL_STATUSES.map((s) => (
                 <Chip
@@ -217,14 +179,10 @@ const SegmentEngine = () => {
                   }}
                   variant={statusFilter === s ? 'filled' : 'outlined'}
                   color={getStatusChipColor(s)}
-                  sx={{
-                    cursor: 'pointer',
-                    fontWeight: statusFilter === s ? 600 : 400,
-                  }}
+                  sx={{ cursor: 'pointer', fontWeight: statusFilter === s ? 600 : 400 }}
                 />
               ))}
             </Stack>
-
             <Box sx={{ ml: 'auto' }}>
               <Typography variant="caption" color="text.secondary">
                 {filtered.length} result{filtered.length !== 1 ? 's' : ''}
@@ -233,7 +191,7 @@ const SegmentEngine = () => {
           </Box>
 
           <CommonTable
-            columns={COLUMNS}
+            columns={COLUMNS.filter((c) => !hiddenColumns.includes(c.key))}
             data={paginatedData}
             actions={ACTIONS}
             onActionClick={handleActionClick}
@@ -245,6 +203,9 @@ const SegmentEngine = () => {
               setRowsPerPage(rpp);
               setPage(0);
             }}
+            sortKey={sortKey}
+            sortOrder={sortOrder}
+            onSortChange={handleSortChange}
             stickyActions
             minWidth="1500px"
             tableId="segment-listing"
@@ -256,6 +217,14 @@ const SegmentEngine = () => {
           />
         </Card>
       </Box>
+
+      <DeleteModal
+        open={!!deleteRow}
+        onClose={() => setDeleteRow(null)}
+        onConfirm={handleDeleteConfirm}
+        title="Delete Segment"
+        {...(deleteRow?.['name'] ? { itemName: deleteRow['name'] as string } : {})}
+      />
     </>
   );
 };

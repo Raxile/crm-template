@@ -107,7 +107,12 @@ function Modal({
             ...titleSx,
           }}
         >
-          <Typography variant="h6" color={titleColor} sx={{ fontWeight: 600, lineHeight: 1.3 }}>
+          <Typography
+            component="span"
+            variant="h6"
+            color={titleColor}
+            sx={{ fontWeight: 600, lineHeight: 1.3 }}
+          >
             {title}
           </Typography>
 

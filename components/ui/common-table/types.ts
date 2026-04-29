@@ -55,4 +55,5 @@ export interface TableAction {
   label: string;
   icon: string;
   disabled?: boolean;
+  getHref?: (row: RowData) => string;
 }

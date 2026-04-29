@@ -36,6 +36,7 @@ function CommonInput({
   maxRows,
   debounceMs,
   onDebouncedChange,
+  slotProps,
   sx,
 }: Readonly<CommonInputProps>) {
   const isControlled = value !== undefined;
@@ -122,7 +123,9 @@ function CommonInput({
       autoFocus={autoFocus}
       autoComplete={autoComplete}
       slotProps={{
+        ...slotProps,
         input: {
+          ...slotProps?.input,
           readOnly,
           startAdornment: prefix ? (
             <InputAdornment position="start">{prefix}</InputAdornment>
