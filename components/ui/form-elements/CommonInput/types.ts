@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
 import type { SxProps, Theme } from '@mui/material';
+import type { TextFieldProps } from '@mui/material/TextField';
 
 export type InputType = 'text' | 'password' | 'number' | 'email' | 'tel' | 'url' | 'search';
 
@@ -34,5 +35,6 @@ export interface CommonInputProps {
   debounceMs?: number | undefined;
   onDebouncedChange?: ((value: string) => void) | undefined;
 
+  slotProps?: TextFieldProps['slotProps'] | undefined;
   sx?: SxProps<Theme> | undefined;
 }

@@ -82,7 +82,7 @@ const SmsPreview: React.FC<{ formData: TemplateFormData }> = ({ formData }) => {
         sx={{
           width: 240,
           border: `3px solid ${theme.palette.grey[800]}`,
-          borderRadius: 4,
+          borderRadius: 1,
           overflow: 'hidden',
           backgroundColor: theme.palette.grey[100],
         }}

@@ -30,6 +30,7 @@ const TemplateWizard: React.FC<TemplateWizardProps> = ({ type }) => {
 
   const {
     formData,
+    errors,
     activeStep,
     steps,
     isLastStep,
@@ -43,14 +44,15 @@ const TemplateWizard: React.FC<TemplateWizardProps> = ({ type }) => {
   const renderStepContent = () => {
     switch (activeStep) {
       case 0:
-        return <BasicInfoStep formData={formData} onChange={onChange} />;
+        return <BasicInfoStep formData={formData} onChange={onChange} errors={errors} />;
       case 1:
-        return <ContentStep formData={formData} onChange={onChange} />;
+        return <ContentStep formData={formData} onChange={onChange} errors={errors} />;
       case 2:
-        if (type === 'popup') return <DesignStep formData={formData} onChange={onChange} />;
+        if (type === 'popup')
+          return <DesignStep formData={formData} onChange={onChange} errors={errors} />;
         if (type === 'sms' || type === 'push')
-          return <SettingsStep formData={formData} onChange={onChange} />;
-        return null; // email step 2 = preview-only, no extra form
+          return <SettingsStep formData={formData} onChange={onChange} errors={errors} />;
+        return null;
       default:
         return null;
     }

@@ -25,7 +25,7 @@ const SectionLabel: React.FC<{ label: string }> = ({ label }) => (
   </Typography>
 );
 
-const DesignStep: React.FC<StepProps> = ({ formData, onChange }) => {
+const DesignStep: React.FC<StepProps> = ({ formData, onChange, errors }) => {
   const meta = formData.metadata;
 
   const patch = (partial: Partial<PopupMetadata>) => {
@@ -44,6 +44,8 @@ const DesignStep: React.FC<StepProps> = ({ formData, onChange }) => {
           value={meta.width}
           onChange={(e) => patch({ width: Number(e.target.value) })}
           slotProps={{ htmlInput: { min: 100 } }}
+          error={!!errors['metadata.width']}
+          helperText={errors['metadata.width']}
         />
         <TextField
           label="Height (px)"
@@ -52,6 +54,8 @@ const DesignStep: React.FC<StepProps> = ({ formData, onChange }) => {
           value={meta.height}
           onChange={(e) => patch({ height: Number(e.target.value) })}
           slotProps={{ htmlInput: { min: 100 } }}
+          error={!!errors['metadata.height']}
+          helperText={errors['metadata.height']}
         />
         <TextField
           select

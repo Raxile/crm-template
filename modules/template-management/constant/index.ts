@@ -91,12 +91,12 @@ export const TEMPLATE_WIZARD_STEPS: Record<TemplateType, WizardStep[]> = {
   email: [
     { label: 'Basic Info', description: 'Name, event type, sender, and toggles' },
     { label: 'Content', description: 'Subject and HTML body per language' },
-    { label: 'Preview', description: 'Review before saving' },
+    // { label: 'Preview', description: 'Review before saving' },
   ],
   sms: [
     { label: 'Basic Info', description: 'Name, category, and toggles' },
     { label: 'Message', description: 'SMS text per language (max 160 chars)' },
-    { label: 'Settings', description: 'Unicode and character limit' },
+    // { label: 'Settings', description: 'Unicode and character limit' },
   ],
   popup: [
     { label: 'Basic Info', description: 'Name, category, and toggles' },

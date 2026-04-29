@@ -5,44 +5,7 @@ import React from 'react';
 import { PUSH_ACTION_TYPES, PUSH_PRIORITIES } from '../../constant';
 import type { PushMetadata, StepProps } from '../../types';
 
-const SettingsStep: React.FC<StepProps> = ({ formData, onChange }) => {
-  if (formData.type === 'sms') {
-    return (
-      <Box sx={{ display: 'flex', flexDirection: 'column', gap: 3 }}>
-        <Typography variant="body2" color="text.secondary">
-          Configure encoding and length limits for your SMS template.
-        </Typography>
-        <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', md: '1fr 1fr' }, gap: 2 }}>
-          <TextField
-            label="Max Length (chars)"
-            type="number"
-            size="small"
-            value={formData.maxLength}
-            onChange={(e) => onChange('maxLength', Number(e.target.value))}
-            slotProps={{ htmlInput: { min: 1, max: 1600 } }}
-          />
-        </Box>
-        <FormControlLabel
-          control={
-            <Switch
-              checked={formData.unicode}
-              onChange={(e) => onChange('unicode', e.target.checked)}
-              color="primary"
-            />
-          }
-          label={
-            <Box>
-              <Typography variant="body2">Unicode Encoding</Typography>
-              <Typography variant="caption" color="text.secondary">
-                Enables special characters. Reduces max length from 160 to 70 per segment.
-              </Typography>
-            </Box>
-          }
-        />
-      </Box>
-    );
-  }
-
+const SettingsStep: React.FC<StepProps> = ({ formData, onChange, errors: _errors }) => {
   if (formData.type === 'push') {
     const meta = formData.pushMetadata;
     const patch = (partial: Partial<PushMetadata>) => {

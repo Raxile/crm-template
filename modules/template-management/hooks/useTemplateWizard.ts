@@ -96,7 +96,9 @@ const useTemplateWizard = (type: TemplateType) => {
     setFormData((prev) => ({ ...prev, [key]: value }));
     setErrors((prev) => {
       const next = { ...prev };
-      delete next[key as string];
+      Object.keys(next).forEach((k) => {
+        if (k === key || k.startsWith(`${String(key)}.`)) delete next[k];
+      });
       return next;
     });
   }, []);

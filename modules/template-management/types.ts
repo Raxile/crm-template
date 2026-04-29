@@ -200,6 +200,7 @@ export type TemplateFormValue =
 export interface StepProps {
   formData: TemplateFormData;
   onChange: (key: keyof TemplateFormData, value: TemplateFormValue) => void;
+  errors: Record<string, string>;
 }
 
 export interface ValidationResult {
