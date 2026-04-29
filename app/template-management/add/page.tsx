@@ -1,8 +1,7 @@
-import React from 'react';
-import TemplateWizard from '@/modules/template-management/components/TemplateWizard';
+import { redirect } from 'next/navigation';
 
 const TemplateManagementAddPage = () => {
-  return <TemplateWizard />;
+  redirect('/template-management');
 };
 
 export default TemplateManagementAddPage;

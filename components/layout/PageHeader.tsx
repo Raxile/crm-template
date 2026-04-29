@@ -25,7 +25,6 @@ const PageHeader: React.FC<PageHeaderProps> = ({
   return (
     <Box
       sx={{
-        mb: 3,
         px: { xs: 2, md: 3 },
         py: 2.5,
       }}
