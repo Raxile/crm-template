@@ -3,15 +3,16 @@
 import WizardStepper, { type WizardStep } from '@/components/ui/wizard-form';
 import { SEGMENTATION_WIZARD_STEPS } from '../constant';
 import useWizardForm from '../hooks/useWizardForm';
-import { Box, Paper } from '@mui/material';
+import { Alert, Box, Paper, Snackbar } from '@mui/material';
 import PageHeader from '@/components/layout/PageHeader';
 import SegmentIdentity from './steps/SegmentIdentity';
 import SegmentType from './steps/SegmentType';
 import SegmentCondition from './steps/SegmentCondition';
 import SegmentDeliveryStep from './steps/SegmentDeliveryStep';
 import SegmentOptionsComplianceStep from './steps/SegmentOptionsComplianceStep';
+import type { SearchParams } from '@/types';
 
-const SegmentWizard = () => {
+const SegmentWizard = ({ id, query }: { id?: string; query?: SearchParams }) => {
   const {
     formData,
     onChange,
@@ -21,7 +22,9 @@ const SegmentWizard = () => {
     handleNext,
     canProceed,
     isLastStep,
-  } = useWizardForm();
+    snackbar,
+    closeSnackbar,
+  } = useWizardForm(id, query);
   const renderStepContent = (steps: WizardStep[], activeStep: number): React.ReactNode => {
     switch (activeStep) {
       case 0:
@@ -60,6 +63,17 @@ const SegmentWizard = () => {
           <Box sx={{ p: 3 }}>{renderStepContent(SEGMENTATION_WIZARD_STEPS, activeStep)} </Box>
         </WizardStepper>
       </Paper>
+
+      <Snackbar
+        open={snackbar.open}
+        autoHideDuration={3000}
+        onClose={closeSnackbar}
+        anchorOrigin={{ vertical: 'bottom', horizontal: 'center' }}
+      >
+        <Alert onClose={closeSnackbar} severity={snackbar.severity} sx={{ width: '100%' }}>
+          {snackbar.message}
+        </Alert>
+      </Snackbar>
     </>
   );
 };

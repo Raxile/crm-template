@@ -1,5 +1,9 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
+import { useRouter } from 'next/navigation';
 import { SEGMENTATION_WIZARD_STEPS } from '../constant';
+import { DUMMY_SEGMENTS } from '../constant/segments';
+import type { Segment } from '../types';
+import type { SearchParams } from '@/types';
 
 // ─────────────────────────────────────────────────────────────────────────────
 // Typed form data — one field per wizard step input
@@ -80,8 +84,19 @@ export type SegmentFormData = SegmentIdentityData &
   SegmentDeliveryData &
   SegmentOptionsData;
 
-/** @deprecated Use SegmentFormData */
-export type WizardFormData = SegmentFormData;
+const segmentToFormData = (segment: Segment): SegmentFormData => ({
+  name: segment.name,
+  owner: segment.owner,
+  productVertical: segment.productVertical,
+  segmentType: segment.segmentType,
+  refreshType: segment.refreshType,
+});
+
+export interface SnackbarState {
+  open: boolean;
+  message: string;
+  severity: 'success' | 'error' | 'info' | 'warning';
+}
 
 export interface UseWizardFormReturn {
   formData: SegmentFormData;
@@ -92,12 +107,27 @@ export interface UseWizardFormReturn {
   handleFinish: () => void;
   canProceed: boolean;
   isLastStep: boolean;
+  snackbar: SnackbarState;
+  closeSnackbar: () => void;
 }
 
-const useWizardForm = (): UseWizardFormReturn => {
+const useWizardForm = (id?: string, query?: SearchParams): UseWizardFormReturn => {
+  const router = useRouter();
+  const copyId = typeof query?.copy === 'string' ? query.copy : undefined;
+
+  console.log(query);
+
   const [formData, setFormData] = useState<SegmentFormData>({});
+
   const [activeStep, setActiveStep] = useState<number>(0);
+  const [snackbar, setSnackbar] = useState<SnackbarState>({
+    open: false,
+    message: '',
+    severity: 'success',
+  });
   const canProceed = true;
+
+  const closeSnackbar = () => setSnackbar((prev) => ({ ...prev, open: false }));
 
   const changeFormData = (key: keyof SegmentFormData, value: string | number | boolean) =>
     setFormData((prev) => ({ ...prev, [key]: value }));
@@ -110,8 +140,23 @@ const useWizardForm = (): UseWizardFormReturn => {
     setActiveStep((prev) => Math.max(prev - 1, 0));
   };
 
+  useEffect(() => {
+    const sourceId = id ?? copyId;
+    if (!sourceId) return;
+
+    // Wrapped in Promise so setState is called asynchronously — replace with
+    // a real fetch/API call here when the backend is ready.
+    Promise.resolve(DUMMY_SEGMENTS.find((s) => s.id === sourceId)).then((segment) => {
+      if (!segment) return;
+      const data = segmentToFormData(segment);
+      setFormData(copyId ? { ...data, name: `${data?.name} (copy)` } : data);
+    });
+  }, [id, copyId]);
+
   const handleFinish = () => {
-    console.log(formData);
+    // TODO: replace with real API call
+    setSnackbar({ open: true, message: 'Segment saved successfully.', severity: 'success' });
+    setTimeout(() => router.push('/segment-engine'), 1500);
   };
 
   const isLastStep = activeStep === SEGMENTATION_WIZARD_STEPS.length - 1;
@@ -125,6 +170,8 @@ const useWizardForm = (): UseWizardFormReturn => {
     canProceed,
     isLastStep,
     handleFinish,
+    snackbar,
+    closeSnackbar,
   };
 };
 

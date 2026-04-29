@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState, useRef, useEffect, startTransition } from 'react';
+import Link from 'next/link';
 import type { ReactNode } from 'react';
 import CopyCellContent from './CopyCellContent';
 import {
@@ -674,28 +675,35 @@ const CommonTable = ({
 
     return (
       <div className="flex items-center gap-2">
-        {rowActions.map((action) => (
-          <Tooltip key={action.label} title={action.label} arrow>
-            <IconButton
-              size="small"
-              disabled={!!action.disabled}
-              sx={{
-                color:
-                  theme.palette.mode === 'dark' ? theme.palette.grey[300] : theme.palette.grey[600],
-                '&:hover': {
-                  backgroundColor: theme.palette.action.hover,
+        {rowActions.map((action) => {
+          const href = action.getHref?.(row);
+          return (
+            <Tooltip key={action.label} title={action.label} arrow>
+              <IconButton
+                size="small"
+                disabled={!!action.disabled}
+                sx={{
                   color:
                     theme.palette.mode === 'dark'
-                      ? theme.palette.grey[100]
-                      : theme.palette.grey[800],
-                },
-              }}
-              onClick={() => handleActionClick(action, row)}
-            >
-              <i className={`${action.icon} text-sm`} />
-            </IconButton>
-          </Tooltip>
-        ))}
+                      ? theme.palette.grey[300]
+                      : theme.palette.grey[600],
+                  '&:hover': {
+                    backgroundColor: theme.palette.action.hover,
+                    color:
+                      theme.palette.mode === 'dark'
+                        ? theme.palette.grey[100]
+                        : theme.palette.grey[800],
+                  },
+                }}
+                {...(href
+                  ? { component: Link, href }
+                  : { onClick: () => handleActionClick(action, row) })}
+              >
+                <i className={`${action.icon} text-sm`} />
+              </IconButton>
+            </Tooltip>
+          );
+        })}
       </div>
     );
   };
@@ -1070,12 +1078,21 @@ const CommonTable = ({
         transformOrigin={{ vertical: 'top', horizontal: 'right' }}
       >
         {selectedRow &&
-          getRowActions(selectedRow).map((action) => (
-            <MenuItem key={action.label} onClick={() => handleActionClick(action, selectedRow)}>
-              <i className={`${action.icon} mr-2`} />
-              {action.label}
-            </MenuItem>
-          ))}
+          getRowActions(selectedRow).map((action) => {
+            const href = action.getHref?.(selectedRow);
+            return (
+              <MenuItem
+                key={action.label}
+                disabled={!!action.disabled}
+                {...(href
+                  ? { component: Link, href, onClick: handleMenuClose }
+                  : { onClick: () => handleActionClick(action, selectedRow) })}
+              >
+                <i className={`${action.icon} mr-2`} />
+                {action.label}
+              </MenuItem>
+            );
+          })}
       </Menu>
 
       <ImageViewer

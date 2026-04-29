@@ -216,9 +216,13 @@ export const COLUMNS: TableColumn[] = [
 ];
 
 export const ACTIONS: TableAction[] = [
-  { label: 'View', icon: 'ri-eye-line' },
-  { label: 'Edit', icon: 'ri-edit-line' },
-  { label: 'Duplicate', icon: 'ri-file-copy-line' },
+  { label: 'View', icon: 'ri-eye-line', getHref: (row) => `/segment-engine/${row?.id}` },
+  { label: 'Edit', icon: 'ri-edit-line', getHref: (row) => `/segment-engine/edit/${row?.id}` },
+  {
+    label: 'Duplicate',
+    icon: 'ri-file-copy-line',
+    getHref: (row) => `/segment-engine/add?copy=${row?.id}`,
+  },
   { label: 'Delete', icon: 'ri-delete-bin-line' },
 ];
 
