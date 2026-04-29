@@ -39,12 +39,21 @@ export interface ColumnOption {
   isSortable?: boolean;
 }
 
+import type { FilterFieldConfig, FilterState } from '../../filter-panel/types';
+
 export interface DataToolbarProps {
   onNewTicket?: () => void;
   onSearch?: (text: string) => void;
   columns?: ColumnOption[];
   onHiddenColumnsChange?: (hiddenKeys: string[]) => void;
+  sortKey?: string;
+  sortOrder?: 'asc' | 'desc' | '';
   onSortChange?: (key: string, order: 'asc' | 'desc' | '') => void;
+  filterConfig?: FilterFieldConfig[];
+  filterState?: FilterState;
+  setFilterState?: (state: FilterState) => void;
+  onApplyFilters?: (filters: FilterState) => void;
+  onResetFilters?: () => void;
 }
 
 export interface SortPopoverProps {

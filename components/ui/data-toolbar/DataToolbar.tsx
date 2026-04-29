@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState, useCallback, useEffect, useLayoutEffect, useRef } from 'react';
+import React, { useState, useCallback, useEffect, useLayoutEffect, useMemo, useRef } from 'react';
 import {
   Box,
   Button,
@@ -28,10 +28,11 @@ import ActionButton from './ActionButton';
 import SearchInput from './SearchInput';
 import SortPopover from './SortPopover';
 import ToolbarPopover from './ToolbarPopover';
-import { FILTER_OPTIONS } from './constant';
+import { FilterPanel } from '../filter-panel';
+import type { FilterState } from '../filter-panel/types';
 import type { DataToolbarProps, MoreAction } from './types/data-toolbar';
 
-// ─── More actions (JSX icons kept here to avoid a .tsx constant file) ─────────
+// ─── More actions ─────────────────────────────────────────────────────────────
 
 const MORE_ACTIONS: MoreAction[] = [
   { id: 'export', label: 'Export as CSV', icon: <FileDownloadOutlined fontSize="small" /> },
@@ -44,6 +45,14 @@ function toggleItem(arr: string[], id: string): string[] {
   return arr.includes(id) ? arr.filter((x) => x !== id) : [...arr, id];
 }
 
+function countActiveFilters(state: FilterState): number {
+  return Object.values(state).filter((v) => {
+    if (v === null || v === undefined || v === '') return false;
+    if (Array.isArray(v)) return v.length > 0;
+    return true;
+  }).length;
+}
+
 // ─── DataToolbar ──────────────────────────────────────────────────────────────
 
 const DataToolbar: React.FC<DataToolbarProps> = ({
@@ -51,25 +60,28 @@ const DataToolbar: React.FC<DataToolbarProps> = ({
   onSearch,
   columns = [],
   onHiddenColumnsChange,
+  sortKey: appliedSortKey = '',
+  sortOrder: appliedSortOrder = '',
   onSortChange,
+  filterConfig = [],
+  filterState = {},
+  setFilterState,
+  onApplyFilters,
+  onResetFilters,
 }) => {
   const theme = useTheme();
 
   const [searchText, setSearchText] = useState('');
-  const [activeFilters, setActiveFilters] = useState<string[]>(['status_active', 'priority_high']);
   const [hiddenColumns, setHiddenColumns] = useState<string[]>([]);
-  const [appliedSortKey, setAppliedSortKey] = useState('');
-  const [appliedSortOrder, setAppliedSortOrder] = useState<'asc' | 'desc' | ''>('');
-
-  const [filterAnchor, setFilterAnchor] = useState<HTMLElement | null>(null);
+  const [filterOpen, setFilterOpen] = useState(false);
   const [hideAnchor, setHideAnchor] = useState<HTMLElement | null>(null);
   const [sortAnchor, setSortAnchor] = useState<HTMLElement | null>(null);
   const [moreAnchor, setMoreAnchor] = useState<HTMLElement | null>(null);
 
   const sortableColumns = columns.filter((c) => c.isSortable);
+  const activeFilterCount = useMemo(() => countActiveFilters(filterState), [filterState]);
 
-  // Keep a stable ref so the effect below doesn't re-fire when the parent
-  // re-renders and passes a new inline function reference for onSearch.
+  // Stable ref for onSearch to avoid re-firing the search effect on every render
   const onSearchRef = useRef(onSearch);
   useLayoutEffect(() => {
     onSearchRef.current = onSearch;
@@ -78,8 +90,6 @@ const DataToolbar: React.FC<DataToolbarProps> = ({
   useEffect(() => {
     onSearchRef.current?.(searchText);
   }, [searchText]); // intentionally omits onSearch — use ref above
-
-  const toggleFilter = useCallback((id: string) => setActiveFilters((p) => toggleItem(p, id)), []);
 
   const toggleHide = useCallback(
     (key: string) => {
@@ -91,6 +101,17 @@ const DataToolbar: React.FC<DataToolbarProps> = ({
     },
     [onHiddenColumnsChange],
   );
+
+  const handleApplyFilters = useCallback(
+    (filters: FilterState) => {
+      onApplyFilters?.(filters);
+    },
+    [onApplyFilters],
+  );
+
+  const handleResetFilters = useCallback(() => {
+    onResetFilters?.();
+  }, [onResetFilters]);
 
   const itemSx = { borderRadius: 1, mx: 0.5, gap: 1, py: 0.75 };
 
@@ -131,13 +152,16 @@ const DataToolbar: React.FC<DataToolbarProps> = ({
       <Stack direction="row" sx={{ alignItems: 'center', gap: 0.25 }}>
         <SearchInput value={searchText} onChange={setSearchText} />
         <Divider orientation="vertical" flexItem sx={{ mx: 0.5, my: 0.75 }} />
+
+        {/* Filter — opens the right-side FilterPanel drawer */}
         <ActionButton
           icon={<FilterList sx={{ fontSize: 16 }} />}
           label="Filter"
-          count={activeFilters.length}
-          active={activeFilters.length > 0}
-          onClick={(e) => setFilterAnchor(e.currentTarget)}
+          count={activeFilterCount}
+          active={activeFilterCount > 0}
+          onClick={() => setFilterOpen(true)}
         />
+
         <ActionButton
           icon={<VisibilityOff sx={{ fontSize: 16 }} />}
           label="Hide"
@@ -168,35 +192,18 @@ const DataToolbar: React.FC<DataToolbarProps> = ({
         </Tooltip>
       </Stack>
 
-      {/* Filter */}
-      <ToolbarPopover
-        anchorEl={filterAnchor}
-        open={Boolean(filterAnchor)}
-        onClose={() => setFilterAnchor(null)}
-        title="Filter by"
-        minWidth={250}
-      >
-        {FILTER_OPTIONS.map((opt) => (
-          <MenuItem key={opt.id} onClick={() => toggleFilter(opt.id)} dense sx={itemSx}>
-            <Checkbox
-              size="small"
-              checked={activeFilters.includes(opt.id)}
-              sx={{ p: 0 }}
-              disableRipple
-            />
-            <ListItemText
-              primary={opt.label}
-              secondary={opt.group}
-              slotProps={{
-                primary: { sx: { fontSize: '0.8125rem' } },
-                secondary: { sx: { fontSize: '0.7rem' } },
-              }}
-            />
-          </MenuItem>
-        ))}
-      </ToolbarPopover>
+      {/* Filter Panel (right drawer) */}
+      <FilterPanel
+        open={filterOpen}
+        onClose={() => setFilterOpen(false)}
+        onApply={handleApplyFilters}
+        onReset={handleResetFilters}
+        filterConfig={filterConfig}
+        filterState={filterState}
+        setFilterState={setFilterState ?? (() => {})}
+      />
 
-      {/* Hide fields */}
+      {/* Hide columns */}
       <ToolbarPopover
         anchorEl={hideAnchor}
         open={Boolean(hideAnchor)}
@@ -233,16 +240,8 @@ const DataToolbar: React.FC<DataToolbarProps> = ({
         columns={sortableColumns}
         appliedKey={appliedSortKey}
         appliedOrder={appliedSortOrder}
-        onSave={(key, order) => {
-          setAppliedSortKey(key);
-          setAppliedSortOrder(order);
-          onSortChange?.(key, order);
-        }}
-        onReset={() => {
-          setAppliedSortKey('');
-          setAppliedSortOrder('');
-          onSortChange?.('', '');
-        }}
+        onSave={(key, order) => onSortChange?.(key, order)}
+        onReset={() => onSortChange?.('', '')}
       />
 
       {/* More */}

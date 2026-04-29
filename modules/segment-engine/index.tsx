@@ -6,7 +6,13 @@ import DataToolbar from '@/components/ui/data-toolbar/DataToolbar';
 import CommonTable from '@/components/ui/common-table';
 import DeleteModal from '@/components/ui/Modal/DeleteModal';
 import type { StatCardProps } from './types';
-import { COLUMNS, ACTIONS, ALL_STATUSES, getStatusChipColor } from './constant/segments';
+import {
+  COLUMNS,
+  ACTIONS,
+  ALL_STATUSES,
+  getStatusChipColor,
+  SEGMENT_FILTER_CONFIG,
+} from './constant/segments';
 import useSegment from './hooks/useSegment';
 
 const StatCard = ({ label, value, color, icon }: StatCardProps) => (
@@ -60,6 +66,7 @@ const SegmentEngine = () => {
     page,
     rowsPerPage,
     statusFilter,
+    filterState,
     deleteRow,
     hiddenColumns,
     sortKey,
@@ -71,10 +78,13 @@ const SegmentEngine = () => {
     setRowsPerPage,
     setSearch,
     setStatusFilter,
+    setFilterState,
     setHiddenColumns,
     setDeleteRow,
     handleSortChange,
     handleSortApply,
+    handleApplyFilters,
+    handleResetFilters,
     handleActionClick,
     handleDeleteConfirm,
     navigateToAdd,
@@ -136,6 +146,13 @@ const SegmentEngine = () => {
             columns={COLUMNS}
             onHiddenColumnsChange={setHiddenColumns}
             onSortChange={handleSortApply}
+            sortKey={sortKey}
+            sortOrder={sortOrder}
+            filterConfig={SEGMENT_FILTER_CONFIG}
+            filterState={filterState}
+            setFilterState={setFilterState}
+            onApplyFilters={handleApplyFilters}
+            onResetFilters={handleResetFilters}
           />
 
           {/* Status filter + result count */}

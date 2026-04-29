@@ -51,13 +51,13 @@ const SortPopover: React.FC<SortPopoverProps> = ({
       onClose={onClose}
       anchorOrigin={{ vertical: 'bottom', horizontal: 'left' }}
       transformOrigin={{ vertical: 'top', horizontal: 'left' }}
-      TransitionProps={{
-        onEnter: () => {
-          setPendingKey(appliedKey);
-          setPendingOrder(appliedOrder === 'desc' ? 'desc' : 'asc');
-        },
-      }}
       slotProps={{
+        transition: {
+          onEnter: () => {
+            setPendingKey(appliedKey);
+            setPendingOrder(appliedOrder === 'desc' ? 'desc' : 'asc');
+          },
+        },
         paper: {
           elevation: 6,
           sx: {

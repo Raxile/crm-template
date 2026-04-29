@@ -1,4 +1,5 @@
 import type { TableColumn, TableAction } from '@/components/ui/common-table/types';
+import type { FilterFieldConfig } from '@/components/ui/filter-panel/types';
 import type { Segment, SegmentType, SegmentStatus, RefreshType } from '../types';
 
 export const DUMMY_SEGMENTS: Segment[] = [
@@ -238,6 +239,56 @@ export const ALL_STATUSES: (SegmentStatus | 'All')[] = [
   'Draft',
   'Paused',
   'Archived',
+];
+
+export const SEGMENT_FILTER_CONFIG: FilterFieldConfig[] = [
+  {
+    key: 'owner',
+    label: 'Owner',
+    type: 'text',
+    placeholder: 'Search by owner…',
+  },
+  {
+    key: 'segmentType',
+    label: 'Type',
+    type: 'checkbox',
+    options: [
+      { value: 'rule_based', label: 'Rule-based' },
+      { value: 'ai_based', label: 'AI-based' },
+      { value: 'real_time', label: 'Real-time' },
+    ],
+  },
+  {
+    key: 'productVertical',
+    label: 'Product Vertical',
+    type: 'select',
+    options: [
+      { value: 'Casino', label: 'Casino' },
+      { value: 'Sports', label: 'Sports' },
+      { value: 'All', label: 'All' },
+    ],
+  },
+  {
+    key: 'refreshType',
+    label: 'Refresh Type',
+    type: 'checkbox',
+    options: [
+      { value: 'Real-time', label: 'Real-time' },
+      { value: 'Daily', label: 'Daily' },
+      { value: 'Weekly', label: 'Weekly' },
+      { value: 'Static', label: 'Static' },
+    ],
+  },
+  {
+    key: 'createdFrom',
+    label: 'Created From',
+    type: 'date',
+  },
+  {
+    key: 'createdTo',
+    label: 'Created To',
+    type: 'date',
+  },
 ];
 
 export const getStatusChipColor = (

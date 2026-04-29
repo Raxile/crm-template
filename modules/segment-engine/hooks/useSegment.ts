@@ -1,6 +1,7 @@
 import { useState, useMemo, useCallback } from 'react';
 import { useRouter } from 'next/navigation';
 import type { TableAction, RowData } from '@/components/ui/common-table/types';
+import type { FilterState } from '@/components/ui/filter-panel/types';
 import type { SegmentStatus } from '../types';
 import { DUMMY_SEGMENTS, TYPE_LABEL_MAP } from '../constant/segments';
 
@@ -16,6 +17,7 @@ export interface UseSegmentReturn {
   rowsPerPage: number;
   search: string;
   statusFilter: SegmentStatus | 'All';
+  filterState: FilterState;
   deleteRow: RowData | null;
   hiddenColumns: string[];
   sortKey: string;
@@ -27,10 +29,13 @@ export interface UseSegmentReturn {
   setRowsPerPage: (rpp: number) => void;
   setSearch: (text: string) => void;
   setStatusFilter: (status: SegmentStatus | 'All') => void;
+  setFilterState: (state: FilterState) => void;
   setHiddenColumns: (keys: string[]) => void;
   setDeleteRow: (row: RowData | null) => void;
   handleSortChange: (key: string) => void;
   handleSortApply: (key: string, order: 'asc' | 'desc' | '') => void;
+  handleApplyFilters: (filters: FilterState) => void;
+  handleResetFilters: () => void;
   handleActionClick: (action: TableAction, row: RowData) => void;
   handleDeleteConfirm: () => void;
   navigateToAdd: () => void;
@@ -44,6 +49,7 @@ const useSegment = (): UseSegmentReturn => {
   const [rowsPerPage, setRowsPerPage] = useState(10);
   const [search, setSearch] = useState('');
   const [statusFilter, setStatusFilter] = useState<SegmentStatus | 'All'>('All');
+  const [filterState, setFilterState] = useState<FilterState>({});
   const [segments, setSegments] = useState(DUMMY_SEGMENTS);
   const [deleteRow, setDeleteRow] = useState<RowData | null>(null);
   const [hiddenColumns, setHiddenColumns] = useState<string[]>([]);
@@ -71,9 +77,36 @@ const useSegment = (): UseSegmentReturn => {
           s.id.toLowerCase().includes(q) ||
           s.owner.toLowerCase().includes(q) ||
           TYPE_LABEL_MAP[s.segmentType].toLowerCase().includes(q);
-        return matchesStatus && matchesSearch;
+
+        const f = filterState;
+        const matchesOwner =
+          !f.owner || s.owner.toLowerCase().includes(String(f.owner).toLowerCase());
+        const matchesType =
+          !Array.isArray(f.segmentType) ||
+          f.segmentType.length === 0 ||
+          f.segmentType.includes(s.segmentType);
+        const matchesVertical = !f.productVertical || s.productVertical === f.productVertical;
+        const matchesRefresh =
+          !Array.isArray(f.refreshType) ||
+          f.refreshType.length === 0 ||
+          f.refreshType.includes(s.refreshType);
+        const matchesCreatedFrom =
+          !f.createdFrom || new Date(s.createdAt) >= new Date(String(f.createdFrom));
+        const matchesCreatedTo =
+          !f.createdTo || new Date(s.createdAt) <= new Date(String(f.createdTo));
+
+        return (
+          matchesStatus &&
+          matchesSearch &&
+          matchesOwner &&
+          matchesType &&
+          matchesVertical &&
+          matchesRefresh &&
+          matchesCreatedFrom &&
+          matchesCreatedTo
+        );
       }),
-    [segments, search, statusFilter],
+    [segments, search, statusFilter, filterState],
   );
 
   const sorted = useMemo(() => {
@@ -115,6 +148,16 @@ const useSegment = (): UseSegmentReturn => {
     setSortOrder(order);
   }, []);
 
+  const handleApplyFilters = useCallback((filters: FilterState) => {
+    setFilterState(filters);
+    setPage(0);
+  }, []);
+
+  const handleResetFilters = useCallback(() => {
+    setFilterState({});
+    setPage(0);
+  }, []);
+
   const handleActionClick = useCallback(
     (action: TableAction, row: RowData) => {
       if (action.label === 'Delete') {
@@ -147,6 +190,7 @@ const useSegment = (): UseSegmentReturn => {
     rowsPerPage,
     search,
     statusFilter,
+    filterState,
     deleteRow,
     hiddenColumns,
     sortKey,
@@ -158,10 +202,13 @@ const useSegment = (): UseSegmentReturn => {
     setRowsPerPage,
     setSearch,
     setStatusFilter,
+    setFilterState,
     setHiddenColumns,
     setDeleteRow,
     handleSortChange,
     handleSortApply,
+    handleApplyFilters,
+    handleResetFilters,
     handleActionClick,
     handleDeleteConfirm,
     navigateToAdd,
