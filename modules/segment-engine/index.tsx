@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useMemo } from 'react';
+import { useState, useMemo, useCallback } from 'react';
 import AddIcon from '@mui/icons-material/Add';
 import PageHeader from '@/components/layout/PageHeader';
 import {
@@ -18,6 +18,7 @@ import {
 } from '@mui/material';
 import Link from 'next/link';
 import CommonTable from '@/components/ui/common-table';
+import DeleteModal from '@/components/ui/Modal/DeleteModal';
 import type { TableAction, RowData } from '@/components/ui/common-table/types';
 import type { StatCardProps, SegmentStatus } from './types';
 import {
@@ -80,20 +81,22 @@ const SegmentEngine = () => {
   const [rowsPerPage, setRowsPerPage] = useState(10);
   const [search, setSearch] = useState('');
   const [statusFilter, setStatusFilter] = useState<SegmentStatus | 'All'>('All');
+  const [segments, setSegments] = useState(DUMMY_SEGMENTS);
+  const [deleteRow, setDeleteRow] = useState<RowData | null>(null);
 
   const stats = useMemo(() => {
-    const active = DUMMY_SEGMENTS.filter((s) => s.status === 'Active');
+    const active = segments.filter((s) => s.status === 'Active');
     return {
-      total: DUMMY_SEGMENTS.length,
+      total: segments.length,
       active: active.length,
-      realTime: DUMMY_SEGMENTS.filter((s) => s.refreshType === 'Real-time').length,
+      realTime: segments.filter((s) => s.refreshType === 'Real-time').length,
       totalPlayers: active.reduce((sum, s) => sum + s.playerCount, 0),
     };
-  }, []);
+  }, [segments]);
 
   const filtered = useMemo(
     () =>
-      DUMMY_SEGMENTS.filter((s) => {
+      segments.filter((s) => {
         const matchesStatus = statusFilter === 'All' || s.status === statusFilter;
         const q = search.toLowerCase();
         const matchesSearch =
@@ -104,7 +107,7 @@ const SegmentEngine = () => {
           TYPE_LABEL_MAP[s.segmentType].toLowerCase().includes(q);
         return matchesStatus && matchesSearch;
       }),
-    [search, statusFilter],
+    [segments, search, statusFilter],
   );
 
   const paginatedData = useMemo(
@@ -113,9 +116,23 @@ const SegmentEngine = () => {
     [filtered, page, rowsPerPage],
   );
 
-  const handleActionClick = (action: TableAction, row: RowData) => {
-    console.warn(`${action.label}:`, row['name']);
-  };
+  const handleActionClick = useCallback(
+    (action: TableAction, row: RowData) => {
+      if (action.label === 'Delete') {
+        setDeleteRow(row);
+        return;
+      }
+      console.warn(`${action.label}:`, row['name']);
+    },
+    [segments],
+  );
+
+  const handleDeleteConfirm = useCallback(() => {
+    if (deleteRow) {
+      setSegments((prev) => prev.filter((s) => s.id !== deleteRow['id']));
+    }
+    setDeleteRow(null);
+  }, [deleteRow]);
 
   return (
     <>
@@ -256,6 +273,14 @@ const SegmentEngine = () => {
           />
         </Card>
       </Box>
+
+      <DeleteModal
+        open={!!deleteRow}
+        onClose={() => setDeleteRow(null)}
+        onConfirm={handleDeleteConfirm}
+        title="Delete Segment"
+        {...(deleteRow?.['name'] ? { itemName: deleteRow['name'] as string } : {})}
+      />
     </>
   );
 };
