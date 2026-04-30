@@ -27,6 +27,7 @@ import PersonIcon from '@mui/icons-material/Person';
 import SettingsIcon from '@mui/icons-material/Settings';
 import LogoutIcon from '@mui/icons-material/Logout';
 import KeyboardArrowDownIcon from '@mui/icons-material/KeyboardArrowDown';
+import { useRouter } from 'next/navigation';
 import { useColorMode } from '../theme/ThemeRegistry';
 
 // ─── Types ────────────────────────────────────────────────────────────────────
@@ -276,6 +277,7 @@ const MENU_ITEMS = [
 
 function UserMenu({ user }: Readonly<UserMenuProps>) {
   const theme = useTheme();
+  const router = useRouter();
   const [anchor, setAnchor] = useState<HTMLElement | null>(null);
   const open = Boolean(anchor);
   const isDark = theme.palette.mode === 'dark';
@@ -285,6 +287,11 @@ function UserMenu({ user }: Readonly<UserMenuProps>) {
   }, []);
 
   const handleClose = useCallback(() => setAnchor(null), []);
+
+  const handleLogout = useCallback(async () => {
+    await fetch('/api/auth/logout', { method: 'POST' });
+    router.push('/login');
+  }, [router]);
 
   const idleTriggerBorder = isDark ? 'rgba(255,255,255,0.08)' : 'rgba(0,0,0,0.09)';
   const triggerBorderColor = open ? alpha(theme.palette.primary.main, 0.35) : idleTriggerBorder;
@@ -444,6 +451,7 @@ function UserMenu({ user }: Readonly<UserMenuProps>) {
         {/* Logout */}
         <Box sx={{ py: 0.75 }}>
           <MenuItem
+            onClick={handleLogout}
             sx={{
               mx: 0.75,
               borderRadius: '8px',
