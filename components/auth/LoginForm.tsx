@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import { useRouter } from 'next/navigation';
 import {
   Box,
   Card,
@@ -13,6 +14,7 @@ import {
   IconButton,
   CircularProgress,
   Link,
+  Alert,
   alpha,
   useTheme,
 } from '@mui/material';
@@ -26,6 +28,7 @@ import { tigLogo } from '@/assets/png';
 interface FormErrors {
   email?: string;
   password?: string;
+  server?: string;
 }
 
 function LogoMark() {
@@ -105,6 +108,7 @@ function LogoMark() {
 
 export default function LoginForm() {
   const theme = useTheme();
+  const router = useRouter();
   const isDark = theme.palette.mode === 'dark';
 
   const [email, setEmail] = useState('');
@@ -134,8 +138,23 @@ export default function LoginForm() {
     }
     setErrors({});
     setLoading(true);
-    await new Promise((resolve) => setTimeout(resolve, 2000));
-    setLoading(false);
+    try {
+      const res = await fetch('/api/auth/login', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email, password }),
+      });
+      if (!res.ok) {
+        const data = await res.json();
+        setErrors({ server: data.message ?? 'Login failed. Please try again.' });
+        return;
+      }
+      router.push('/');
+    } catch {
+      setErrors({ server: 'Network error. Please try again.' });
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (
@@ -286,6 +305,13 @@ export default function LoginForm() {
               Forgot password?
             </Link>
           </Box>
+
+          {/* Server error */}
+          {errors.server && (
+            <Alert severity="error" sx={{ mb: 2, borderRadius: '10px', fontSize: '0.85rem' }}>
+              {errors.server}
+            </Alert>
+          )}
 
           {/* CTA */}
           <Button

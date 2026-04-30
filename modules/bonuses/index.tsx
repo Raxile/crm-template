@@ -1,24 +1,14 @@
 'use client';
 
-import { useState, useMemo } from 'react';
-import AddIcon from '@mui/icons-material/Add';
+import { useState, useMemo, useCallback } from 'react';
+import { useRouter } from 'next/navigation';
 import PageHeader from '@/components/layout/PageHeader';
-import {
-  Box,
-  Button,
-  Card,
-  CardContent,
-  Chip,
-  Divider,
-  Stack,
-  TextField,
-  Typography,
-  useTheme,
-  alpha,
-} from '@mui/material';
-import Link from 'next/link';
+import { Box, Card, CardContent, Chip, Stack, Typography, useTheme, alpha } from '@mui/material';
 import CommonTable from '@/components/ui/common-table';
+import DataToolbar from '@/components/ui/data-toolbar/DataToolbar';
+import DeleteModal from '@/components/ui/Modal/DeleteModal';
 import type { TableColumn, TableAction, RowData } from '@/components/ui/common-table/types';
+import type { FilterState, FilterFieldConfig } from '@/components/ui/filter-panel/types';
 
 type BonusType = 'WELCOME' | 'DEPOSIT' | 'FREE_SPINS' | 'CASHBACK' | 'REFERRAL' | 'RELOAD' | 'VIP';
 type BonusStatus = 'Active' | 'Draft' | 'Paused' | 'Expired' | 'Archived';
@@ -212,11 +202,12 @@ const TYPE_COLOR_MAP: Record<BonusType, string> = {
 
 const COLUMNS: TableColumn[] = [
   { key: 'id', header: 'Bonus ID', type: 'text', isCopy: true },
-  { key: 'displayName', header: 'Bonus Name', type: 'text', maxWidth: 220 },
+  { key: 'displayName', header: 'Bonus Name', type: 'text', maxWidth: 220, isSortable: true },
   {
     key: 'bonusType',
     header: 'Type',
     type: 'chip',
+    isSortable: true,
     getValue: (v) => TYPE_LABEL_MAP[v as BonusType] ?? String(v),
     getColor: (v) => TYPE_COLOR_MAP[v as BonusType] ?? 'default',
   },
@@ -224,20 +215,39 @@ const COLUMNS: TableColumn[] = [
     key: 'status',
     header: 'Status',
     type: 'chip',
+    isSortable: true,
     getColor: (v) => STATUS_COLOR_MAP[v as BonusStatus] ?? 'default',
   },
   {
     key: 'matchPercentage',
     header: 'Match %',
+    isSortable: true,
     getValue: (v) => (Number(v) > 0 ? `${v}%` : '—'),
   },
-  { key: 'maxCap', header: 'Max Cap', type: 'currency', currencySymbol: '£' },
-  { key: 'minDeposit', header: 'Min Deposit', type: 'currency', currencySymbol: '£' },
-  { key: 'wagering', header: 'Wagering', getValue: (v) => `${v}x` },
-  { key: 'expiryDays', header: 'Expiry', getValue: (v) => `${v}d` },
-  { key: 'claimedCount', header: 'Claimed', getValue: (v) => Number(v).toLocaleString() },
-  { key: 'totalPayout', header: 'Total Payout', type: 'currency', currencySymbol: '£' },
-  { key: 'createdAt', header: 'Created', type: 'date' },
+  { key: 'maxCap', header: 'Max Cap', type: 'currency', currencySymbol: '£', isSortable: true },
+  {
+    key: 'minDeposit',
+    header: 'Min Deposit',
+    type: 'currency',
+    currencySymbol: '£',
+    isSortable: true,
+  },
+  { key: 'wagering', header: 'Wagering', isSortable: true, getValue: (v) => `${v}x` },
+  { key: 'expiryDays', header: 'Expiry', isSortable: true, getValue: (v) => `${v}d` },
+  {
+    key: 'claimedCount',
+    header: 'Claimed',
+    isSortable: true,
+    getValue: (v) => Number(v).toLocaleString(),
+  },
+  {
+    key: 'totalPayout',
+    header: 'Total Payout',
+    type: 'currency',
+    currencySymbol: '£',
+    isSortable: true,
+  },
+  { key: 'createdAt', header: 'Created', type: 'date', isSortable: true },
   { key: 'actions', header: 'Actions' },
 ];
 
@@ -267,6 +277,32 @@ const getStatusChipColor = (
   if (s === 'Archived') return 'info';
   return 'default';
 };
+
+const BONUS_FILTER_CONFIG: FilterFieldConfig[] = [
+  { key: 'displayName', label: 'Bonus Name', type: 'text', placeholder: 'Search by name…' },
+  {
+    key: 'bonusType',
+    label: 'Bonus Type',
+    type: 'checkbox',
+    options: [
+      { value: 'WELCOME', label: 'Welcome' },
+      { value: 'DEPOSIT', label: 'Deposit' },
+      { value: 'FREE_SPINS', label: 'Free Spins' },
+      { value: 'CASHBACK', label: 'Cashback' },
+      { value: 'REFERRAL', label: 'Referral' },
+      { value: 'RELOAD', label: 'Reload' },
+      { value: 'VIP', label: 'VIP' },
+    ],
+  },
+  {
+    key: 'wageringMax',
+    label: 'Max Wagering',
+    type: 'number',
+    placeholder: 'e.g. 30',
+  },
+  { key: 'createdFrom', label: 'Created From', type: 'date' },
+  { key: 'createdTo', label: 'Created To', type: 'date' },
+];
 
 interface StatCardProps {
   label: string;
@@ -315,24 +351,32 @@ const StatCard = ({ label, value, color, icon }: StatCardProps) => (
 
 const Bonuses = () => {
   const theme = useTheme();
+  const router = useRouter();
+
   const [page, setPage] = useState(0);
   const [rowsPerPage, setRowsPerPage] = useState(10);
   const [search, setSearch] = useState('');
   const [statusFilter, setStatusFilter] = useState<BonusStatus | 'All'>('All');
+  const [filterState, setFilterState] = useState<FilterState>({});
+  const [hiddenColumns, setHiddenColumns] = useState<string[]>([]);
+  const [sortKey, setSortKey] = useState('');
+  const [sortOrder, setSortOrder] = useState<'asc' | 'desc' | ''>('');
+  const [bonuses, setBonuses] = useState(DUMMY_BONUSES);
+  const [deleteRow, setDeleteRow] = useState<RowData | null>(null);
 
   const stats = useMemo(() => {
-    const active = DUMMY_BONUSES.filter((b) => b.status === 'Active');
+    const active = bonuses.filter((b) => b.status === 'Active');
     return {
-      total: DUMMY_BONUSES.length,
+      total: bonuses.length,
       active: active.length,
       totalPayout: active.reduce((s, b) => s + b.totalPayout, 0),
-      totalClaimed: DUMMY_BONUSES.reduce((s, b) => s + b.claimedCount, 0),
+      totalClaimed: bonuses.reduce((s, b) => s + b.claimedCount, 0),
     };
-  }, []);
+  }, [bonuses]);
 
   const filtered = useMemo(
     () =>
-      DUMMY_BONUSES.filter((b) => {
+      bonuses.filter((b) => {
         const matchesStatus = statusFilter === 'All' || b.status === statusFilter;
         const q = search.toLowerCase();
         const matchesSearch =
@@ -340,33 +384,103 @@ const Bonuses = () => {
           b.displayName.toLowerCase().includes(q) ||
           b.id.toLowerCase().includes(q) ||
           TYPE_LABEL_MAP[b.bonusType].toLowerCase().includes(q);
-        return matchesStatus && matchesSearch;
+
+        const f = filterState;
+        const matchesName =
+          !f.displayName ||
+          b.displayName.toLowerCase().includes(String(f.displayName).toLowerCase());
+        const matchesType =
+          !Array.isArray(f.bonusType) ||
+          f.bonusType.length === 0 ||
+          f.bonusType.includes(b.bonusType);
+        const matchesWagering = !f.wageringMax || b.wagering <= Number(f.wageringMax);
+        const matchesCreatedFrom =
+          !f.createdFrom || new Date(b.createdAt) >= new Date(String(f.createdFrom));
+        const matchesCreatedTo =
+          !f.createdTo || new Date(b.createdAt) <= new Date(String(f.createdTo));
+
+        return (
+          matchesStatus &&
+          matchesSearch &&
+          matchesName &&
+          matchesType &&
+          matchesWagering &&
+          matchesCreatedFrom &&
+          matchesCreatedTo
+        );
       }),
-    [search, statusFilter],
+    [bonuses, search, statusFilter, filterState],
   );
+
+  const sorted = useMemo(() => {
+    if (!sortKey || !sortOrder) return filtered;
+    return [...filtered].sort((a, b) => {
+      const av = a[sortKey as keyof typeof a];
+      const bv = b[sortKey as keyof typeof b];
+      const cmp =
+        typeof av === 'number' && typeof bv === 'number'
+          ? av - bv
+          : String(av ?? '').localeCompare(String(bv ?? ''));
+      return sortOrder === 'asc' ? cmp : -cmp;
+    });
+  }, [filtered, sortKey, sortOrder]);
 
   const paginatedData = useMemo(
     () =>
-      filtered.slice(page * rowsPerPage, page * rowsPerPage + rowsPerPage) as unknown as RowData[],
-    [filtered, page, rowsPerPage],
+      sorted.slice(page * rowsPerPage, page * rowsPerPage + rowsPerPage) as unknown as RowData[],
+    [sorted, page, rowsPerPage],
   );
 
-  const handleActionClick = (action: TableAction, row: RowData) => {
-    console.log(`${action.label}:`, row['displayName']);
-  };
+  const handleSortChange = useCallback(
+    (key: string) => {
+      if (key !== sortKey) {
+        setSortKey(key);
+        setSortOrder('asc');
+      } else if (sortOrder === 'asc') {
+        setSortOrder('desc');
+      } else {
+        setSortKey('');
+        setSortOrder('');
+      }
+    },
+    [sortKey, sortOrder],
+  );
+
+  const handleSortApply = useCallback((key: string, order: 'asc' | 'desc' | '') => {
+    setSortKey(key);
+    setSortOrder(order);
+  }, []);
+
+  const handleApplyFilters = useCallback((filters: FilterState) => {
+    setFilterState(filters);
+    setPage(0);
+  }, []);
+
+  const handleResetFilters = useCallback(() => {
+    setFilterState({});
+    setPage(0);
+  }, []);
+
+  const navigateToAdd = useCallback(() => router.push('/bonuses/add'), [router]);
+
+  const handleActionClick = useCallback((action: TableAction, row: RowData) => {
+    if (action.label === 'Delete') {
+      setDeleteRow(row);
+    }
+  }, []);
+
+  const handleDeleteConfirm = useCallback(() => {
+    if (deleteRow) {
+      setBonuses((prev) => prev.filter((b) => b.id !== deleteRow['id']));
+    }
+    setDeleteRow(null);
+  }, [deleteRow]);
 
   return (
     <>
       <PageHeader
         title="Bonuses"
         description="Create, manage, and track promotional bonuses to boost engagement and player retention."
-        extra={
-          <Link href="/bonuses/add">
-            <Button variant="contained" startIcon={<AddIcon />} size="small">
-              Create Bonus
-            </Button>
-          </Link>
-        }
       />
 
       {/* Stat cards */}
@@ -409,11 +523,29 @@ const Bonuses = () => {
             overflow: 'clip',
           }}
         >
-          {/* Toolbar */}
+          <DataToolbar
+            onNewTicket={navigateToAdd}
+            onSearch={(text) => {
+              setSearch(text);
+              setPage(0);
+            }}
+            columns={COLUMNS}
+            onHiddenColumnsChange={setHiddenColumns}
+            onSortChange={handleSortApply}
+            sortKey={sortKey}
+            sortOrder={sortOrder}
+            filterConfig={BONUS_FILTER_CONFIG}
+            filterState={filterState}
+            setFilterState={setFilterState}
+            onApplyFilters={handleApplyFilters}
+            onResetFilters={handleResetFilters}
+          />
+
+          {/* Status filter + result count */}
           <Box
             sx={{
               px: 2,
-              py: 1.5,
+              py: 1,
               display: 'flex',
               alignItems: 'center',
               gap: 2,
@@ -421,28 +553,6 @@ const Bonuses = () => {
               borderBottom: `1px solid ${theme.palette.divider}`,
             }}
           >
-            <TextField
-              size="small"
-              placeholder="Search bonuses…"
-              value={search}
-              onChange={(e) => {
-                setSearch(e.target.value);
-                setPage(0);
-              }}
-              sx={{ width: 260 }}
-              slotProps={{
-                input: {
-                  startAdornment: (
-                    <Box component="span" sx={{ mr: 1, color: 'text.disabled', display: 'flex' }}>
-                      <i className="ri-search-line" />
-                    </Box>
-                  ),
-                },
-              }}
-            />
-
-            <Divider orientation="vertical" flexItem />
-
             <Stack direction="row" spacing={0.75} sx={{ flexWrap: 'wrap' }}>
               {ALL_STATUSES.map((s) => (
                 <Chip
@@ -459,7 +569,6 @@ const Bonuses = () => {
                 />
               ))}
             </Stack>
-
             <Box sx={{ ml: 'auto' }}>
               <Typography variant="caption" color="text.secondary">
                 {filtered.length} result{filtered.length !== 1 ? 's' : ''}
@@ -468,7 +577,7 @@ const Bonuses = () => {
           </Box>
 
           <CommonTable
-            columns={COLUMNS}
+            columns={COLUMNS.filter((c) => !hiddenColumns.includes(c.key))}
             data={paginatedData}
             actions={ACTIONS}
             onActionClick={handleActionClick}
@@ -480,6 +589,9 @@ const Bonuses = () => {
               setRowsPerPage(rpp);
               setPage(0);
             }}
+            sortKey={sortKey}
+            sortOrder={sortOrder}
+            onSortChange={handleSortChange}
             stickyActions
             minWidth="1400px"
             tableId="bonus-listing"
@@ -492,6 +604,14 @@ const Bonuses = () => {
           />
         </Card>
       </Box>
+
+      <DeleteModal
+        open={!!deleteRow}
+        onClose={() => setDeleteRow(null)}
+        onConfirm={handleDeleteConfirm}
+        title="Delete Bonus"
+        {...(deleteRow?.['displayName'] ? { itemName: deleteRow['displayName'] as string } : {})}
+      />
     </>
   );
 };

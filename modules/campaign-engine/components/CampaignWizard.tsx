@@ -11,8 +11,9 @@ import CampaignAudienceStep from './steps/CampaignAudienceStep';
 import CampaignChannelsStep from './steps/CampaignChannelsStep';
 import CampaignABTestStep from './steps/CampaignABTestStep';
 import CampaignScheduleStep from './steps/CampaignScheduleStep';
+import type { SearchParams } from '@/types';
 
-const CampaignWizard = () => {
+const CampaignWizard = ({ id, query }: { id?: string; query?: SearchParams }) => {
   const {
     formData,
     onChange,
@@ -22,7 +23,7 @@ const CampaignWizard = () => {
     handleNext,
     canProceed,
     isLastStep,
-  } = useWizardForm();
+  } = useWizardForm(id, query);
 
   const renderStepContent = (steps: WizardStep[], activeStep: number): React.ReactNode => {
     switch (activeStep) {
@@ -43,8 +44,8 @@ const CampaignWizard = () => {
   return (
     <>
       <PageHeader
-        title="Segment Engine"
-        description="Create and manage user segments for targeted campaigns."
+        title={id ? 'Edit Campaign' : query?.copy ? 'Copy Campaign' : 'Create Campaign'}
+        description="Create and manage targeted campaigns across channels."
       />
       <Paper elevation={1} sx={{ borderRadius: 2, overflow: 'hidden' }}>
         <WizardStepper
