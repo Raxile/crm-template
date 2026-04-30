@@ -1,147 +1,16 @@
 'use client';
 
-import { useState, useMemo } from 'react';
-import AddIcon from '@mui/icons-material/Add';
+import { useState, useMemo, useCallback } from 'react';
+import { useRouter } from 'next/navigation';
 import PageHeader from '@/components/layout/PageHeader';
-import {
-  Box,
-  Button,
-  Card,
-  CardContent,
-  Chip,
-  Divider,
-  InputAdornment,
-  Stack,
-  TextField,
-  Typography,
-  useTheme,
-  alpha,
-} from '@mui/material';
-import Link from 'next/link';
+import { Box, Card, CardContent, Chip, Stack, Typography, useTheme, alpha } from '@mui/material';
 import CommonTable from '@/components/ui/common-table';
+import DataToolbar from '@/components/ui/data-toolbar/DataToolbar';
+import DeleteModal from '@/components/ui/Modal/DeleteModal';
 import type { TableColumn, TableAction, RowData } from '@/components/ui/common-table/types';
+import type { FilterState, FilterFieldConfig } from '@/components/ui/filter-panel/types';
 import type { CampaignStatus, CampaignType } from './types';
-
-interface Campaign {
-  id: number;
-  campaignName: string;
-  campaignType: CampaignType;
-  status: CampaignStatus;
-  owner: string;
-  segment: string;
-  channels: string;
-  sentCount: number;
-  openRate: number;
-  createdAt: string;
-  scheduledAt: string;
-}
-
-const DUMMY_CAMPAIGNS: Campaign[] = [
-  {
-    id: 1,
-    campaignName: 'Welcome Bonus Blast',
-    campaignType: 'One-shot broadcast',
-    status: 'Active',
-    owner: 'Alice Martin',
-    segment: 'New Registrations',
-    channels: 'Email, Push',
-    sentCount: 12400,
-    openRate: 38.2,
-    createdAt: '2025-03-01T09:00:00Z',
-    scheduledAt: '2025-03-05T10:00:00Z',
-  },
-  {
-    id: 2,
-    campaignName: 'Deposit Drip Sequence',
-    campaignType: 'Drip sequence',
-    status: 'Active',
-    owner: 'Bob Chen',
-    segment: 'Inactive Depositors',
-    channels: 'Email, SMS',
-    sentCount: 8750,
-    openRate: 45.1,
-    createdAt: '2025-03-10T11:30:00Z',
-    scheduledAt: '2025-03-12T08:00:00Z',
-  },
-  {
-    id: 3,
-    campaignName: 'VIP Reactivation A/B',
-    campaignType: 'A/B test',
-    status: 'Paused',
-    owner: 'Clara Díaz',
-    segment: 'VIP Churned',
-    channels: 'Email',
-    sentCount: 3200,
-    openRate: 52.7,
-    createdAt: '2025-02-20T14:00:00Z',
-    scheduledAt: '2025-02-25T09:00:00Z',
-  },
-  {
-    id: 4,
-    campaignName: 'Weekend Promo Push',
-    campaignType: 'Recurring',
-    status: 'Active',
-    owner: 'David Kim',
-    segment: 'All Players',
-    channels: 'Push',
-    sentCount: 31000,
-    openRate: 22.4,
-    createdAt: '2025-01-15T08:00:00Z',
-    scheduledAt: '2025-01-20T17:00:00Z',
-  },
-  {
-    id: 5,
-    campaignName: 'Churn Trigger Alert',
-    campaignType: 'Triggered / event-based',
-    status: 'Active',
-    owner: 'Eva Rossi',
-    segment: 'At-Risk Players',
-    channels: 'SMS, Push',
-    sentCount: 5680,
-    openRate: 61.3,
-    createdAt: '2025-03-18T10:00:00Z',
-    scheduledAt: '2025-03-18T10:00:00Z',
-  },
-  {
-    id: 6,
-    campaignName: 'Spring Reload Offer',
-    campaignType: 'One-shot broadcast',
-    status: 'Draft',
-    owner: 'Felix Wang',
-    segment: 'Depositors – Last 90 Days',
-    channels: 'Email',
-    sentCount: 0,
-    openRate: 0,
-    createdAt: '2025-04-01T13:00:00Z',
-    scheduledAt: '2025-04-10T12:00:00Z',
-  },
-  {
-    id: 7,
-    campaignName: 'Birthday Free Spin',
-    campaignType: 'Triggered / event-based',
-    status: 'Active',
-    owner: 'Grace Liu',
-    segment: 'All Players',
-    channels: 'Email, SMS',
-    sentCount: 940,
-    openRate: 73.5,
-    createdAt: '2025-01-05T09:00:00Z',
-    scheduledAt: '2025-01-05T09:00:00Z',
-  },
-  {
-    id: 8,
-    campaignName: 'Loyalty Points Reminder',
-    campaignType: 'Recurring',
-    status: 'Archived',
-    owner: 'Hiro Tanaka',
-    segment: 'Loyalty Members',
-    channels: 'Push',
-    sentCount: 21500,
-    openRate: 29.8,
-    createdAt: '2024-12-01T08:00:00Z',
-    scheduledAt: '2024-12-01T08:00:00Z',
-  },
-];
+import { DUMMY_CAMPAIGNS } from './constant/campaigns';
 
 const STATUS_COLOR_MAP: Record<CampaignStatus, 'success' | 'warning' | 'error' | 'default'> = {
   Active: 'success',
@@ -159,37 +28,44 @@ const TYPE_COLOR_MAP: Record<CampaignType, string> = {
 };
 
 const COLUMNS: TableColumn[] = [
-  { key: 'id', header: 'Campaign Id', type: 'text' },
-  { key: 'campaignName', header: 'Campaign Name', type: 'text', maxWidth: 220 },
+  { key: 'id', header: 'Campaign Id', type: 'text', isCopy: true },
+  { key: 'campaignName', header: 'Campaign Name', type: 'text', maxWidth: 220, isSortable: true },
   {
     key: 'campaignType',
     header: 'Type',
     type: 'chip',
+    isSortable: true,
     getColor: (value) => TYPE_COLOR_MAP[value as CampaignType] ?? 'default',
   },
   {
     key: 'status',
     header: 'Status',
     type: 'chip',
+    isSortable: true,
     getColor: (value) => STATUS_COLOR_MAP[value as CampaignStatus] ?? 'default',
   },
-  { key: 'owner', header: 'Owner', type: 'text' },
-  { key: 'segment', header: 'Segment', type: 'text', maxWidth: 200 },
+  { key: 'owner', header: 'Owner', type: 'text', isSortable: true },
+  { key: 'segment', header: 'Segment', type: 'text', maxWidth: 200, isSortable: true },
   { key: 'channels', header: 'Channels', type: 'text' },
   {
     key: 'sentCount',
     header: 'Sent',
+    isSortable: true,
     getValue: (v) => Number(v).toLocaleString(),
   },
-  { key: 'openRate', header: 'Open Rate', getValue: (v) => `${v}%` },
-  { key: 'createdAt', header: 'Created', type: 'date' },
-  { key: 'scheduledAt', header: 'Scheduled', type: 'date' },
+  { key: 'openRate', header: 'Open Rate', isSortable: true, getValue: (v) => `${v}%` },
+  { key: 'createdAt', header: 'Created', type: 'date', isSortable: true },
+  { key: 'scheduledAt', header: 'Scheduled', type: 'date', isSortable: true },
   { key: 'actions', header: 'Actions' },
 ];
 
 const ACTIONS: TableAction[] = [
-  { label: 'Edit', icon: 'ri-edit-line' },
-  { label: 'Duplicate', icon: 'ri-file-copy-line' },
+  { label: 'Edit', icon: 'ri-edit-line', getHref: (row) => `/campaign-engine/edit/${row?.id}` },
+  {
+    label: 'Duplicate',
+    icon: 'ri-file-copy-line',
+    getHref: (row) => `/campaign-engine/add?copy=${row?.id}`,
+  },
   { label: 'Pause', icon: 'ri-pause-circle-line' },
   { label: 'Delete', icon: 'ri-delete-bin-line' },
 ];
@@ -205,6 +81,34 @@ const getStatusChipColor = (
   if (s === 'Archived') return 'error';
   return 'default';
 };
+
+const CAMPAIGN_FILTER_CONFIG: FilterFieldConfig[] = [
+  { key: 'owner', label: 'Owner', type: 'text', placeholder: 'Search by owner…' },
+  {
+    key: 'campaignType',
+    label: 'Campaign Type',
+    type: 'checkbox',
+    options: [
+      { value: 'One-shot broadcast', label: 'One-shot broadcast' },
+      { value: 'Drip sequence', label: 'Drip sequence' },
+      { value: 'A/B test', label: 'A/B test' },
+      { value: 'Recurring', label: 'Recurring' },
+      { value: 'Triggered / event-based', label: 'Triggered / event-based' },
+    ],
+  },
+  {
+    key: 'channels',
+    label: 'Channel',
+    type: 'checkbox',
+    options: [
+      { value: 'Email', label: 'Email' },
+      { value: 'SMS', label: 'SMS' },
+      { value: 'Push', label: 'Push' },
+    ],
+  },
+  { key: 'createdFrom', label: 'Created From', type: 'date' },
+  { key: 'createdTo', label: 'Created To', type: 'date' },
+];
 
 interface StatCardProps {
   label: string;
@@ -222,14 +126,7 @@ const StatCard = ({ label, value, color, icon }: StatCardProps) => (
       borderRadius: 2,
     }}
   >
-    <CardContent
-      sx={{
-        display: 'flex',
-        alignItems: 'center',
-        gap: 2,
-        py: '14px !important',
-      }}
-    >
+    <CardContent sx={{ display: 'flex', alignItems: 'center', gap: 2, py: '14px !important' }}>
       <Box
         sx={{
           width: 44,
@@ -260,24 +157,32 @@ const StatCard = ({ label, value, color, icon }: StatCardProps) => (
 
 const CampaignEngine = () => {
   const theme = useTheme();
+  const router = useRouter();
+
   const [page, setPage] = useState(0);
   const [rowsPerPage, setRowsPerPage] = useState(10);
   const [search, setSearch] = useState('');
   const [statusFilter, setStatusFilter] = useState<CampaignStatus | 'All'>('All');
+  const [filterState, setFilterState] = useState<FilterState>({});
+  const [hiddenColumns, setHiddenColumns] = useState<string[]>([]);
+  const [sortKey, setSortKey] = useState('');
+  const [sortOrder, setSortOrder] = useState<'asc' | 'desc' | ''>('');
+  const [campaigns, setCampaigns] = useState(DUMMY_CAMPAIGNS);
+  const [deleteRow, setDeleteRow] = useState<RowData | null>(null);
 
   const stats = useMemo(
     () => ({
-      total: DUMMY_CAMPAIGNS.length,
-      active: DUMMY_CAMPAIGNS.filter((c) => c.status === 'Active').length,
-      paused: DUMMY_CAMPAIGNS.filter((c) => c.status === 'Paused').length,
-      draft: DUMMY_CAMPAIGNS.filter((c) => c.status === 'Draft').length,
+      total: campaigns.length,
+      active: campaigns.filter((c) => c.status === 'Active').length,
+      paused: campaigns.filter((c) => c.status === 'Paused').length,
+      draft: campaigns.filter((c) => c.status === 'Draft').length,
     }),
-    [],
+    [campaigns],
   );
 
   const filtered = useMemo(
     () =>
-      DUMMY_CAMPAIGNS.filter((c) => {
+      campaigns.filter((c) => {
         const matchesStatus = statusFilter === 'All' || c.status === statusFilter;
         const q = search.toLowerCase();
         const matchesSearch =
@@ -285,33 +190,112 @@ const CampaignEngine = () => {
           c.campaignName.toLowerCase().includes(q) ||
           c.owner.toLowerCase().includes(q) ||
           c.segment.toLowerCase().includes(q);
-        return matchesStatus && matchesSearch;
+
+        const f = filterState;
+        const matchesOwner =
+          !f.owner || c.owner.toLowerCase().includes(String(f.owner).toLowerCase());
+        const matchesType =
+          !Array.isArray(f.campaignType) ||
+          f.campaignType.length === 0 ||
+          f.campaignType.includes(c.campaignType);
+        const matchesChannel =
+          !Array.isArray(f.channels) ||
+          f.channels.length === 0 ||
+          f.channels.some((ch) => c.channels.includes(ch));
+        const matchesCreatedFrom =
+          !f.createdFrom || new Date(c.createdAt) >= new Date(String(f.createdFrom));
+        const matchesCreatedTo =
+          !f.createdTo || new Date(c.createdAt) <= new Date(String(f.createdTo));
+
+        return (
+          matchesStatus &&
+          matchesSearch &&
+          matchesOwner &&
+          matchesType &&
+          matchesChannel &&
+          matchesCreatedFrom &&
+          matchesCreatedTo
+        );
       }),
-    [search, statusFilter],
+    [campaigns, search, statusFilter, filterState],
   );
+
+  const sorted = useMemo(() => {
+    if (!sortKey || !sortOrder) return filtered;
+    return [...filtered].sort((a, b) => {
+      const av = a[sortKey as keyof typeof a];
+      const bv = b[sortKey as keyof typeof b];
+      const cmp =
+        typeof av === 'number' && typeof bv === 'number'
+          ? av - bv
+          : String(av ?? '').localeCompare(String(bv ?? ''));
+      return sortOrder === 'asc' ? cmp : -cmp;
+    });
+  }, [filtered, sortKey, sortOrder]);
 
   const paginatedData = useMemo(
     () =>
-      filtered.slice(page * rowsPerPage, page * rowsPerPage + rowsPerPage) as unknown as RowData[],
-    [filtered, page, rowsPerPage],
+      sorted.slice(page * rowsPerPage, page * rowsPerPage + rowsPerPage) as unknown as RowData[],
+    [sorted, page, rowsPerPage],
   );
 
-  const handleActionClick = (action: TableAction, row: RowData) => {
-    console.log(`${action.label}:`, row['campaignName']);
-  };
+  const handleSortChange = useCallback(
+    (key: string) => {
+      if (key !== sortKey) {
+        setSortKey(key);
+        setSortOrder('asc');
+      } else if (sortOrder === 'asc') {
+        setSortOrder('desc');
+      } else {
+        setSortKey('');
+        setSortOrder('');
+      }
+    },
+    [sortKey, sortOrder],
+  );
+
+  const handleSortApply = useCallback((key: string, order: 'asc' | 'desc' | '') => {
+    setSortKey(key);
+    setSortOrder(order);
+  }, []);
+
+  const handleApplyFilters = useCallback((filters: FilterState) => {
+    setFilterState(filters);
+    setPage(0);
+  }, []);
+
+  const handleResetFilters = useCallback(() => {
+    setFilterState({});
+    setPage(0);
+  }, []);
+
+  const navigateToAdd = useCallback(() => router.push('/campaign-engine/add'), [router]);
+
+  const handleActionClick = useCallback(
+    (action: TableAction, row: RowData) => {
+      if (action.label === 'Delete') {
+        setDeleteRow(row);
+      } else if (action.label === 'Edit') {
+        router.push(`/campaign-engine/edit/${String(row['id'])}`);
+      } else if (action.label === 'Duplicate') {
+        router.push(`/campaign-engine/add?copy=${String(row['id'])}`);
+      }
+    },
+    [router],
+  );
+
+  const handleDeleteConfirm = useCallback(() => {
+    if (deleteRow) {
+      setCampaigns((prev) => prev.filter((c) => c.id !== deleteRow['id']));
+    }
+    setDeleteRow(null);
+  }, [deleteRow]);
 
   return (
     <>
       <PageHeader
         title="Campaign Engine"
         description="Create and manage targeted campaigns across channels."
-        extra={
-          <Link href="/campaign-engine/add">
-            <Button variant="contained" startIcon={<AddIcon />} size="small">
-              Create Campaign
-            </Button>
-          </Link>
-        }
       />
 
       {/* Stat cards */}
@@ -354,11 +338,29 @@ const CampaignEngine = () => {
             overflow: 'clip',
           }}
         >
-          {/* Toolbar */}
+          <DataToolbar
+            onNewTicket={navigateToAdd}
+            onSearch={(text) => {
+              setSearch(text);
+              setPage(0);
+            }}
+            columns={COLUMNS}
+            onHiddenColumnsChange={setHiddenColumns}
+            onSortChange={handleSortApply}
+            sortKey={sortKey}
+            sortOrder={sortOrder}
+            filterConfig={CAMPAIGN_FILTER_CONFIG}
+            filterState={filterState}
+            setFilterState={setFilterState}
+            onApplyFilters={handleApplyFilters}
+            onResetFilters={handleResetFilters}
+          />
+
+          {/* Status filter + result count */}
           <Box
             sx={{
               px: 2,
-              py: 1.5,
+              py: 1,
               display: 'flex',
               alignItems: 'center',
               gap: 2,
@@ -366,31 +368,6 @@ const CampaignEngine = () => {
               borderBottom: `1px solid ${theme.palette.divider}`,
             }}
           >
-            <TextField
-              size="small"
-              placeholder="Search campaigns…"
-              value={search}
-              onChange={(e) => {
-                setSearch(e.target.value);
-                setPage(0);
-              }}
-              sx={{ width: 260 }}
-              slotProps={{
-                input: {
-                  startAdornment: (
-                    <InputAdornment position="start">
-                      <i
-                        className="ri-search-line"
-                        style={{ color: theme.palette.text.disabled }}
-                      />
-                    </InputAdornment>
-                  ),
-                },
-              }}
-            />
-
-            <Divider orientation="vertical" flexItem />
-
             <Stack direction="row" spacing={0.75} sx={{ flexWrap: 'wrap' }}>
               {ALL_STATUSES.map((s) => (
                 <Chip
@@ -403,14 +380,10 @@ const CampaignEngine = () => {
                   }}
                   variant={statusFilter === s ? 'filled' : 'outlined'}
                   color={getStatusChipColor(s)}
-                  sx={{
-                    cursor: 'pointer',
-                    fontWeight: statusFilter === s ? 600 : 400,
-                  }}
+                  sx={{ cursor: 'pointer', fontWeight: statusFilter === s ? 600 : 400 }}
                 />
               ))}
             </Stack>
-
             <Box sx={{ ml: 'auto' }}>
               <Typography variant="caption" color="text.secondary">
                 {filtered.length} result{filtered.length !== 1 ? 's' : ''}
@@ -419,7 +392,7 @@ const CampaignEngine = () => {
           </Box>
 
           <CommonTable
-            columns={COLUMNS}
+            columns={COLUMNS.filter((c) => !hiddenColumns.includes(c.key))}
             data={paginatedData}
             actions={ACTIONS}
             onActionClick={handleActionClick}
@@ -431,6 +404,9 @@ const CampaignEngine = () => {
               setRowsPerPage(rpp);
               setPage(0);
             }}
+            sortKey={sortKey}
+            sortOrder={sortOrder}
+            onSortChange={handleSortChange}
             stickyActions
             minWidth="1300px"
             tableId="campaign-listing"
@@ -448,6 +424,14 @@ const CampaignEngine = () => {
           />
         </Card>
       </Box>
+
+      <DeleteModal
+        open={!!deleteRow}
+        onClose={() => setDeleteRow(null)}
+        onConfirm={handleDeleteConfirm}
+        title="Delete Campaign"
+        {...(deleteRow?.['campaignName'] ? { itemName: deleteRow['campaignName'] as string } : {})}
+      />
     </>
   );
 };
